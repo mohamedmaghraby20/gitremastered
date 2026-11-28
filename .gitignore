@@ -1,11 +1,6 @@
 # .gitignore for GitRemastered
 # Lists files Git should never track. Each rule says why.
 
-# --- Personal ---
-
-# The maintainer's own study notes. Students never get these.
-study/
-
 # --- Large or local-only files ---
 
 # Personal PDF copy of Pro Git (18 MB). The course reads the text source in vendor/progit2 instead.
@@ -19,10 +14,6 @@ node_modules/
 
 # --- Factory tools ---
 
-# Third-party skills installed by `npx skills` (MIT, from addyosmani/agent-skills). Kept local:
-# skills-lock.json is committed, so anyone can reinstall the same versions with `npx skills`.
-.agents/skills/
-
 # `npx skills` also puts Windows links (junctions) here that point into .agents/skills.
 # Git handles those links badly, so we ignore them.
 .claude/skills/*
@@ -34,6 +25,14 @@ node_modules/
 
 # Claude Code settings for this machine only (may hold personal permissions).
 .claude/settings.local.json
+
+# --- Editor ---
+
+# VS Code: ignore personal files (debug setups with local paths, own preferences).
+# Exceptions: the recommended extensions and the shared project settings are committed.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
 # --- Operating system clutter ---
 
