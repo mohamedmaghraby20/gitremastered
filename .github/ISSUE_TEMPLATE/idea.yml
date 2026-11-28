@@ -1,0 +1,19 @@
+# idea.yml: the form for suggesting a new feature or lesson.
+
+name: Idea
+description: Suggest a new feature, lesson or improvement.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve?
+      description: Who needs it, and what is hard for them today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true

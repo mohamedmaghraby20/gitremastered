@@ -1,0 +1,37 @@
+# lesson-error.yml: the form for reporting a mistake in a lesson, quiz or challenge.
+
+name: Lesson error
+description: A lesson, quiz or challenge is wrong, unclear or out of date.
+labels: [lesson]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Which lesson?
+      description: The lesson title as shown in the app.
+      placeholder: "Undoing things"
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Lesson text
+        - Quiz
+        - Challenge
+        - Command page or glossary
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      description: Quote the sentence or step if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say?
+      description: Optional. A link to Pro Git or the Git docs helps.

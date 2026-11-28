@@ -1,0 +1,44 @@
+# bug.yml: the form for reporting something in the app that doesn't work.
+
+name: Bug
+description: Something in the app doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-you-did
+    attributes:
+      label: What did you do?
+      description: The steps, one per line, so someone else can do the same.
+      placeholder: |
+        1. Opened the lesson "First commit"
+        2. Typed git commit -m "start" in the terminal
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the error message or a screenshot if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: what-you-expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
