@@ -343,7 +343,7 @@ The command index reads `content/commands/<command-id>.md` (one page per command
 
 ## Style
 
-- Follow `CLAUDE.md`: short, plain words, one idea per paragraph.
+- Short, plain words, one idea per paragraph.
 - Cite Pro Git (or the official Git docs) for every claim, in your own words. Never copy long passages.
 - When the book shows an older command, teach today's and add a `compare` block.
 - Use the book's names: **working tree** (also called the working directory), **staging area** (also called the index), **repository** (the `.git` directory). Say the other name once, where it first matters.

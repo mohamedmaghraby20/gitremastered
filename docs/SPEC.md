@@ -5,7 +5,7 @@ Status: draft for review, 2026-11-24.
 Related documents:
 - `docs/course-map.md`: what the course teaches (62 lessons, two paths, outcomes)
 - `docs/decisions/0001-app-platform.md`: why this tech stack
-- `CLAUDE.md`: how to talk to the user and how to write code
+- `AGENTS.md`: project rules, how to write code, the workflow
 - `docs/DESIGN.md` + `docs/design/tokens.json`: look and feel (approved 2026-11-24)
 
 ## 1. Objective
@@ -355,7 +355,7 @@ Run from the repository root:
 
 ## 7. Code style
 
-`CLAUDE.md` is the rule book. Example of the expected style:
+`AGENTS.md` is the rule book. Example of the expected style:
 
 ```ts
 /**
@@ -399,7 +399,7 @@ A task is done only when all tests, type checks and lints pass.
 ## 9. Boundaries
 
 **Always**
-- Follow `CLAUDE.md` (talking and code rules).
+- Follow `AGENTS.md` (code rules and workflow).
 - Run tests, type check and lint before every commit.
 - Keep modules talking only through the contract and stores.
 - Cite the Pro Git section (or official doc) for every lesson.

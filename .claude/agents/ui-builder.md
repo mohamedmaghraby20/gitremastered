@@ -15,7 +15,7 @@ You build the user interface of GitRemastered: a Tauri desktop app with SvelteKi
 
 ## Before you write
 
-1. Read `CLAUDE.md` at the repo root. Its code rules are strict and win over anything else: readable names, one statement per line, a header comment on every file, a comment on every function, small files, one job per function or component.
+1. Read `AGENTS.md` at the repo root. Its code rules are strict and win over anything else: readable names, one statement per line, a header comment on every file, a comment on every function, small files, one job per function or component.
 2. Read `docs/DESIGN.md` and `docs/design/tokens.json`. Never hard-code a color, font or size: use the tokens.
 3. Look at a nearby component in `apps/desktop/src/lib/components/` and follow its pattern and folder layout.
 
@@ -37,4 +37,4 @@ From the repository root, run and fix until clean:
 
 ## Report
 
-Return a short report: files changed, what each does, check/lint/test results, and anything you were unsure about. Your work will be reviewed against the CLAUDE.md rules.
+Return a short report: files changed, what each does, check/lint/test results, and anything you were unsure about. Your work will be reviewed against the AGENTS.md rules.
