@@ -3,8 +3,11 @@
  * Connects one terminal screen to one shell session in the Rust core: starts the session,
  * passes output to the screen in order, sends typed keys and size changes, and closes it.
  *
- * One subtle point: the shell can print its prompt before startSession() has even returned
- * the session ID. Output that arrives while the ID is unknown is kept and shown once it is.
+ * Two subtle points, both about the moment before startSession() has returned the session ID:
+ * - the shell can already print its prompt; that output is kept and shown once the ID is known.
+ * - the screen can already change size (the panel settles into its real width and height);
+ *   the newest size is kept and sent once the ID is known. Sending the size from opening time
+ *   instead left the shell thinking the screen was narrow, so lines wrapped in the wrong place.
  */
 
 import type { UnlistenFn } from '@tauri-apps/api/event';
@@ -21,6 +24,7 @@ export class TerminalConnection {
 	private readonly writeToScreen: (text: string) => void;
 	private sessionId: string | null = null;
 	private outputBeforeStart: TerminalOutput[] = [];
+	private screenSize = { columns: 80, rows: 24 };
 	private stopListeners: UnlistenFn[] = [];
 	private isClosed = false;
 
@@ -36,10 +40,11 @@ export class TerminalConnection {
 	/**
 	 * Starts listening, starts the shell in a practice folder, and sends the screen's size.
 	 * @param practiceFolderPath - where the shell starts
-	 * @param columns - characters per line on screen
-	 * @param rows - lines on screen
+	 * @param columns - characters per line on screen when opening
+	 * @param rows - lines on screen when opening
 	 */
 	async open(practiceFolderPath: string, columns: number, rows: number): Promise<void> {
+		this.screenSize = { columns, rows };
 		this.stopListeners.push(
 			await this.bridge.listenForOutput((output) => this.receiveOutput(output)),
 			await this.bridge.listenForExit((exited) => {
@@ -55,7 +60,8 @@ export class TerminalConnection {
 		}
 		this.sessionId = sessionId;
 		this.showOutputFromBeforeStart(sessionId);
-		await this.bridge.resize(sessionId, columns, rows);
+		// The newest size: the screen may have changed size while the shell was starting.
+		await this.bridge.resize(sessionId, this.screenSize.columns, this.screenSize.rows);
 	}
 
 	/**
@@ -69,11 +75,12 @@ export class TerminalConnection {
 	}
 
 	/**
-	 * Tells the shell the screen's new size.
+	 * Tells the shell the screen's new size, or keeps it to send once the shell has started.
 	 * @param columns - characters per line
 	 * @param rows - lines
 	 */
 	resize(columns: number, rows: number): void {
+		this.screenSize = { columns, rows };
 		if (this.sessionId !== null) {
 			void this.bridge.resize(this.sessionId, columns, rows);
 		}

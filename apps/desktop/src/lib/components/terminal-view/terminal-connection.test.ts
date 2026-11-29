@@ -51,6 +51,19 @@ describe('TerminalConnection', () => {
 		expect(bridge.resize).toHaveBeenCalledWith('terminal-1', 100, 30);
 	});
 
+	it('sends the latest screen size when the screen resized while the shell was starting', async () => {
+		let connection: TerminalConnection | null = null;
+		const { bridge } = createFakeBridge(() => {
+			// The panel grows to its real size before startSession returns.
+			connection?.resize(120, 30);
+		});
+		connection = new TerminalConnection(bridge, () => {});
+
+		await connection.open('/practice/x', 11, 5);
+
+		expect(bridge.resize).toHaveBeenLastCalledWith('terminal-1', 120, 30);
+	});
+
 	it("shows only this session's output, in order", async () => {
 		const shownText: string[] = [];
 		const fake = createFakeBridge();
