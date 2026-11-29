@@ -1,7 +1,7 @@
 ---
 name: lesson-writer
 description: Writes and revises GitRemastered course lessons (lesson.md, challenges.yaml, quiz.yaml, coverage.md), command pages and glossary entries under content/. Use for any lesson text or lesson content change. Not for app code.
-model: fable
+model: opus
 effort: medium
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
