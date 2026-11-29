@@ -22,6 +22,7 @@
 	import StartCourseCard from '$lib/components/home/StartCourseCard.svelte';
 	import UpNextCard from '$lib/components/home/UpNextCard.svelte';
 	import QuickReviewCard from '$lib/components/home/QuickReviewCard.svelte';
+	import GitMissingBanner from '$lib/components/home/GitMissingBanner.svelte';
 
 	const dayNumber = findDayNumber(new Date());
 	const homeData = $derived(buildHomeData($progress, dayNumber));
@@ -75,6 +76,7 @@
 <svelte:window onkeydown={handlePageKey} />
 
 <div class="flex max-w-295 flex-col gap-6 px-12 pt-8 pb-12">
+	<GitMissingBanner />
 	<HomeTitleRow
 		pathTitle={pathView.title}
 		doneCount={homeData.pathProgress.doneCount}
