@@ -46,7 +46,7 @@ describe('ChallengesSection', () => {
 			.map((title) => title.textContent);
 		expect(titles).toEqual(pilotChallenges.map((challenge) => challenge.title));
 		expect(titles).toHaveLength(3);
-		await expect.element(page.getByText('✓ Done')).toBeVisible();
+		await expect.element(page.getByText('Completed', { exact: true })).toBeVisible();
 		await expect.element(page.getByText(/Working on it/)).toBeVisible();
 	});
 

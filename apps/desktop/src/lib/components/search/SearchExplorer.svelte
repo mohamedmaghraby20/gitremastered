@@ -150,7 +150,7 @@
 	<div id={`${idPrefix}-results`} role="listbox" aria-label="Results" class="flex flex-col gap-4">
 		{#each groups as group (group.kind)}
 			<div role="group" aria-label={group.heading} class="flex flex-col gap-1.5">
-				<span class="type-caption text-ink-muted uppercase">{group.heading}</span>
+				<span class="type-caption text-ink-muted">{group.heading}</span>
 				{#each group.items as item (item.kind + item.id)}
 					{@const isHighlighted = shownItems[highlightedIndex] === item}
 					<!-- The href is an app path from the search index; clicks go through goto(). -->

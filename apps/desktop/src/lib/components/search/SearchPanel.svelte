@@ -95,7 +95,7 @@
 		>
 			<span>↑ ↓ move · ⏎ open · Esc close</span>
 			<!-- eslint-disable svelte/no-navigation-without-resolve -- built from resolve() above -->
-			<a href={allResultsHref} onclick={openAllResults}>See all results →</a>
+			<a href={allResultsHref} onclick={openAllResults}>See all results</a>
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		</div>
 	</div>

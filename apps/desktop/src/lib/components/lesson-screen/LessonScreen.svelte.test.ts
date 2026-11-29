@@ -46,9 +46,9 @@ afterEach(async () => {
 describe('LessonScreen layout', () => {
 	it('keeps both columns inside a 1440 × 900 window with a long lesson', async () => {
 		await page.viewport(1440, 900);
-		// Stands in for the app's <main>: the window height minus the 48px top bar.
+		// Stands in for the app's <main>: the window height minus the 56px top bar.
 		const pageArea = document.createElement('div');
-		pageArea.style.height = '852px';
+		pageArea.style.height = '844px';
 		document.body.append(pageArea);
 		await render(LessonScreen, { target: pageArea, props: { lesson: longLesson, place: null } });
 

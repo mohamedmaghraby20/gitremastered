@@ -67,7 +67,7 @@ describe('ChallengePanel', () => {
 		});
 
 		await expect.element(page.getByText('1 / 2 done')).toBeVisible();
-		await expect.element(page.getByText('(done)')).toBeInTheDocument();
+		await expect.element(page.getByText('done', { exact: true })).toBeVisible();
 		await expect.element(page.getByText('(not done yet)')).toBeInTheDocument();
 	});
 

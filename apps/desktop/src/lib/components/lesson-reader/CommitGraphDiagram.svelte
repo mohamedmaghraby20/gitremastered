@@ -69,7 +69,7 @@
 						]}
 					></span>
 					<span class="type-label-mono mt-1">{commit.id}</span>
-					<span class="type-caption w-full truncate text-center text-ink-muted normal-case">
+					<span class="type-caption w-full truncate text-center text-ink-muted">
 						{commit.message}
 					</span>
 				</div>

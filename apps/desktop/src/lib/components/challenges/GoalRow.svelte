@@ -1,7 +1,8 @@
 <!--
   GoalRow.svelte
-  One line of the challenge checklist: a box that ticks itself when the goal is met.
-  Status is shown with a ✓ and words for screen readers, never by color alone.
+  One line of the challenge checklist. A finished goal gets the soft marker stroke under its
+  words and the word "done" (docs/DESIGN.md, "Progress marks"); an open goal is plain text.
+  Status is always in words, never by color alone.
   Inputs: label (the goal in words), isMet.
 -->
 <script lang="ts">
@@ -10,14 +11,15 @@
 
 <li class={['flex items-center gap-2.5', !isMet && 'text-ink-muted']}>
 	<span
-		aria-hidden="true"
-		class={[
-			'type-label-mono grid size-4.5 shrink-0 place-items-center rounded-small border-[1.5px]',
-			isMet ? 'border-success font-bold text-success' : 'border-border-strong'
-		]}
+		class={[isMet && 'bg-[linear-gradient(transparent_58%,var(--highlight-soft)_58%)]']}
+		data-testid="goal-label"
+		data-met={isMet}
 	>
-		{isMet ? '✓' : ''}
+		{label}
 	</span>
-	<span>{label}</span>
-	<span class="sr-only">{isMet ? '(done)' : '(not done yet)'}</span>
+	{#if isMet}
+		<span class="type-caption text-ink-faint">done</span>
+	{:else}
+		<span class="sr-only">(not done yet)</span>
+	{/if}
 </li>

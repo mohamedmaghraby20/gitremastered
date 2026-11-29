@@ -11,7 +11,7 @@
 </script>
 
 <aside role="note" aria-label="From Pro Git" class="flex flex-col gap-1.5 border-l pl-4">
-	<span class="type-caption text-ink-faint uppercase">From Pro Git</span>
+	<span class="type-caption text-ink-faint">From Pro Git</span>
 	<div class="sidenote-text">
 		<LessonMarkdown {markdown} />
 	</div>

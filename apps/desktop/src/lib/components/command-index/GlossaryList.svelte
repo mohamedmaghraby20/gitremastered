@@ -17,7 +17,7 @@
 
 <article class="flex max-w-205 min-w-0 flex-1 flex-col gap-6 self-start px-12 py-9">
 	<div class="flex flex-col gap-2">
-		<span class="type-caption text-ink-muted uppercase">{terms.length} terms</span>
+		<span class="type-caption text-ink-muted">{terms.length} terms</span>
 		<h1 class="type-h1 m-0">Terms</h1>
 		<p class="type-lede m-0">The words Git and this course use, each in a sentence or two.</p>
 	</div>

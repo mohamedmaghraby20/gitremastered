@@ -17,7 +17,6 @@ import {
 	findContinueLessonId,
 	findUpNextLessonIds,
 	listBookPathLessonIds,
-	listCoreLessonIds,
 	listPathLessonIds,
 	type PathProgress
 } from '$lib/progress/learning-summary';
@@ -34,8 +33,7 @@ export type HomeData = {
 	furthestLayerId: LessonLayerId | undefined; // for the continue card's layer marks
 	firstLessonCard: LessonCard | null; // where "Start the course" leads
 	upNextCards: LessonCard[];
-	coreProgress: PathProgress;
-	wholeProgress: PathProgress;
+	pathProgress: PathProgress; // done and total lessons of the chosen path
 	reviewPick: (ReviewPick & { lessonTitle: string }) | null;
 };
 
@@ -50,7 +48,6 @@ export function buildHomeData(progress: ProgressData, dayNumber: number): HomeDa
 	const continueLessonId = findContinueLessonId(progress, pathLessonIds);
 	const proPath = getProPath();
 	const proLessonIds = proPath === undefined ? [] : listPathLessonIds(proPath);
-	const coreLessonIds = proPath === undefined ? [] : listCoreLessonIds(proPath);
 	// The lesson the main button opens never shows again in "Up next".
 	const mainLessonId = continueLessonId ?? pathLessonIds[0];
 	const upNextLessonIds = findUpNextLessonIds(progress, pathLessonIds, upNextCount + 1)
@@ -62,8 +59,7 @@ export function buildHomeData(progress: ProgressData, dayNumber: number): HomeDa
 			continueLessonId === null ? undefined : progress.furthestLayers[continueLessonId],
 		firstLessonCard: pathLessonIds.length === 0 ? null : (getLessonCard(pathLessonIds[0]) ?? null),
 		upNextCards: toCards(upNextLessonIds),
-		coreProgress: countPathProgress(progress, coreLessonIds),
-		wholeProgress: countPathProgress(progress, proLessonIds),
+		pathProgress: countPathProgress(progress, pathLessonIds),
 		reviewPick: pickTodaysReview(progress, proLessonIds, dayNumber)
 	};
 }

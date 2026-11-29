@@ -2,8 +2,9 @@
  * progress.ts
  * The one module that saves and loads the student's progress: finished lessons and challenges, quiz
  * results, the last opened lesson and the furthest layer read in each, plus screen choices
- * (theme, terminal and lesson text size, reduce motion, folded files desk, chosen path,
- * panel sizes). In the desktop app it uses the Tauri store
+ * (theme, terminal and lesson text size, reduce motion, chosen path, the lesson column's width,
+ * the lesson screen's side panel, folded panels and reading mode). In the desktop app it uses the
+ * Tauri store
  * plugin (a small JSON file in the app's data folder); in a plain browser it keeps progress in
  * memory only.
  * Screens read the `progress` store and call the functions below; nothing else touches storage.
@@ -21,6 +22,9 @@ export type QuizResult = { correctCount: number; questionCount: number };
 /** The two orders of the course: by what you need at work, or by Pro Git chapter. */
 export type CoursePathId = 'pro-path' | 'book-path';
 
+/** The three folding panels on the right of the lesson screen. */
+export type LessonPanelId = 'files' | 'history' | 'terminal';
+
 /** Everything the app remembers between sessions. */
 export type ProgressData = {
 	finishedLessons: string[]; // lesson IDs with at least one finished challenge ("lesson done")
@@ -29,14 +33,15 @@ export type ProgressData = {
 	quizResults: Record<string, QuizResult>; // by lesson ID, the latest result
 	theme: ThemeChoice;
 	terminalFontSize: number | null; // pixels, chosen with Ctrl + / -; null = the design's size
-	isFilesDeskFolded: boolean; // the student folded the visualizer's files desk away
 	lastOpenedLessonId: string | null; // for "Pick up where you left off"; null before the first lesson
 	furthestLayers: Record<string, LessonLayerId>; // by lesson ID, the deepest layer opened
 	chosenPathId: CoursePathId; // the path picked on home and the course map
 	lessonTextSize: number | null; // pixels, from Settings; null = the design's size
 	isMotionReduced: boolean; // the app's own "Reduce motion" switch in Settings
 	lessonColumnShare: number | null; // percent of the lesson screen's width; null = default
-	terminalShare: number | null; // percent of the practice column's height; null = default
+	isLessonSidebarOpen: boolean; // the student opened the full side panel on lesson pages
+	foldedLessonPanels: LessonPanelId[] | null; // panels the student folded; null = the default
+	isReadingMode: boolean | null; // reading mode on the lesson screen; null = the default
 };
 
 /** The few storage actions this module needs (the Tauri store has them; tests pass a fake). */
@@ -60,14 +65,15 @@ export const emptyProgress: ProgressData = {
 	quizResults: {},
 	theme: 'system',
 	terminalFontSize: null,
-	isFilesDeskFolded: false,
 	lastOpenedLessonId: null,
 	furthestLayers: {},
 	chosenPathId: 'pro-path',
 	lessonTextSize: null,
 	isMotionReduced: false,
 	lessonColumnShare: null,
-	terminalShare: null
+	isLessonSidebarOpen: false,
+	foldedLessonPanels: null,
+	isReadingMode: null
 };
 
 const progressStore = writable<ProgressData>(emptyProgress);
@@ -77,8 +83,15 @@ export const progress: Readable<ProgressData> = progressStore;
 
 let storage: KeyValueStorage = createMemoryStorage();
 
-/** Progress as saved by any version of the app, including field names that were renamed since. */
-type SavedProgress = Partial<ProgressData> & { finishedMissions?: string[] };
+/** Progress as saved by any version of the app, including fields that were renamed or dropped. */
+type SavedProgress = Partial<ProgressData> & {
+	finishedMissions?: string[];
+	isFilesDeskFolded?: boolean;
+	terminalShare?: number | null;
+};
+
+/** The panel IDs a saved "folded panels" list may contain. */
+const lessonPanelIds: readonly LessonPanelId[] = ['files', 'history', 'terminal'];
 
 /**
  * Chooses where progress is kept and loads what was saved.
@@ -88,14 +101,18 @@ type SavedProgress = Partial<ProgressData> & { finishedMissions?: string[] };
 export async function loadProgress(chosenStorage?: KeyValueStorage): Promise<ProgressData> {
 	storage = chosenStorage ?? (await openDefaultStorage());
 	const saved = await storage.get<SavedProgress>(progressKey);
-	const loaded: ProgressData = { ...emptyProgress, ...renameOldFields(saved) };
+	const loaded: ProgressData = checkLessonViewFields({
+		...emptyProgress,
+		...renameOldFields(saved)
+	});
 	progressStore.set(loaded);
 	return loaded;
 }
 
 /**
  * Moves fields saved under an old name to their current name, so no student loses progress.
- * Renamed so far: finishedMissions -> finishedLessons (2026-11-27).
+ * Renamed so far: finishedMissions -> finishedLessons (2026-11-27); the folded files desk
+ * (isFilesDeskFolded) becomes a folded Files panel (2026-11-29). terminalShare is dropped.
  * @param saved - the progress as read from storage, or undefined when nothing was saved
  * @returns the same progress with only current field names
  */
@@ -103,11 +120,35 @@ function renameOldFields(saved: SavedProgress | undefined): Partial<ProgressData
 	if (saved === undefined) {
 		return {};
 	}
-	const { finishedMissions, ...currentFields } = saved;
-	if (finishedMissions === undefined || currentFields.finishedLessons !== undefined) {
-		return currentFields;
+	const { finishedMissions, isFilesDeskFolded, terminalShare, ...currentFields } = saved;
+	void terminalShare;
+	const renamed: Partial<ProgressData> = { ...currentFields };
+	if (finishedMissions !== undefined && currentFields.finishedLessons === undefined) {
+		renamed.finishedLessons = finishedMissions;
 	}
-	return { ...currentFields, finishedLessons: finishedMissions };
+	if (isFilesDeskFolded === true && currentFields.foldedLessonPanels === undefined) {
+		renamed.foldedLessonPanels = ['files'];
+	}
+	return renamed;
+}
+
+/**
+ * Puts the lesson screen's saved choices back to their defaults when they are not what the app
+ * expects (an old or hand-edited file), so a bad value can never break the lesson screen.
+ * @param loaded - the progress after merging what was saved
+ * @returns the same progress with safe lesson-screen fields
+ */
+function checkLessonViewFields(loaded: ProgressData): ProgressData {
+	const panels: unknown = loaded.foldedLessonPanels;
+	const isPanelList =
+		Array.isArray(panels) &&
+		panels.every((panelId) => lessonPanelIds.includes(panelId as LessonPanelId));
+	return {
+		...loaded,
+		foldedLessonPanels: isPanelList ? (panels as LessonPanelId[]) : null,
+		isReadingMode: typeof loaded.isReadingMode === 'boolean' ? loaded.isReadingMode : null,
+		isLessonSidebarOpen: loaded.isLessonSidebarOpen === true
+	};
 }
 
 /**
@@ -186,14 +227,6 @@ export async function saveTerminalFontSize(fontSize: number | null): Promise<voi
 }
 
 /**
- * Remembers whether the files desk is folded away.
- * @param isFolded - true when folded
- */
-export async function saveFilesDeskFolded(isFolded: boolean): Promise<void> {
-	await saveProgress({ ...get(progressStore), isFilesDeskFolded: isFolded });
-}
-
-/**
  * Remembers the lesson text size from Settings.
  * @param textSize - the size in pixels, or null for the design's size
  */
@@ -211,12 +244,36 @@ export async function saveMotionReduced(isReduced: boolean): Promise<void> {
 
 /**
  * Remembers the panel sizes the student dragged on the lesson screen.
- * @param sizes - the lesson column's and the terminal's share in percent (null = default)
+ * @param sizes - the lesson column's share in percent (null = default)
  */
 export async function savePanelSizes(
-	sizes: Partial<Pick<ProgressData, 'lessonColumnShare' | 'terminalShare'>>
+	sizes: Partial<Pick<ProgressData, 'lessonColumnShare'>>
 ): Promise<void> {
 	await saveProgress({ ...get(progressStore), ...sizes });
+}
+
+/**
+ * Remembers whether the full side panel is open on lesson pages (folded to the rail otherwise).
+ * @param isOpen - true when the student opened it
+ */
+export async function saveLessonSidebarOpen(isOpen: boolean): Promise<void> {
+	await saveProgress({ ...get(progressStore), isLessonSidebarOpen: isOpen });
+}
+
+/**
+ * Remembers which of the lesson screen's panels the student folded.
+ * @param foldedPanels - the folded panels (an empty list means all open)
+ */
+export async function saveFoldedLessonPanels(foldedPanels: LessonPanelId[]): Promise<void> {
+	await saveProgress({ ...get(progressStore), foldedLessonPanels: foldedPanels });
+}
+
+/**
+ * Remembers whether reading mode is on.
+ * @param isOn - true when only the lesson text is shown
+ */
+export async function saveReadingMode(isOn: boolean): Promise<void> {
+	await saveProgress({ ...get(progressStore), isReadingMode: isOn });
 }
 
 /**
@@ -262,12 +319,13 @@ export async function resetProgress(): Promise<void> {
 		...emptyProgress,
 		theme: current.theme,
 		terminalFontSize: current.terminalFontSize,
-		isFilesDeskFolded: current.isFilesDeskFolded,
 		chosenPathId: current.chosenPathId,
 		lessonTextSize: current.lessonTextSize,
 		isMotionReduced: current.isMotionReduced,
 		lessonColumnShare: current.lessonColumnShare,
-		terminalShare: current.terminalShare
+		isLessonSidebarOpen: current.isLessonSidebarOpen,
+		foldedLessonPanels: current.foldedLessonPanels,
+		isReadingMode: current.isReadingMode
 	});
 }
 

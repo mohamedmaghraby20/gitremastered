@@ -72,6 +72,7 @@ describe('buildHistoryGraph', () => {
 			remoteBranchNames: [],
 			tagNames: [],
 			isHead: true,
+			headBranchName: 'main',
 			isHeadDetached: false,
 			isNextCommit: false,
 			isUnreachable: false

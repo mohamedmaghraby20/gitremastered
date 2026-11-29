@@ -1,20 +1,23 @@
 <!--
   NavigationIcon.svelte
-  The small line icons of the sidebar's icon rail (drawn as inline SVG, colored by the text color).
-  Input: name, one of the NavigationIconName values. Hidden from screen readers: the link carries the name.
+  The small line icons of the side panel's rail (drawn as inline SVG, colored by the text color).
+  Inputs: name (one of the NavigationIconName values), size (optional: "normal" 18px or
+          "small" 14px for the folded rail). Hidden from screen readers: the link carries the name.
 -->
 <script lang="ts">
 	import type { NavigationIconName } from '$lib/navigation/navigation-links';
 
-	let { name }: { name: NavigationIconName } = $props();
+	let { name, size = 'normal' }: { name: NavigationIconName; size?: 'normal' | 'small' } = $props();
 </script>
 
 <svg
-	class="size-4.5"
+	class={size === 'small' ? 'size-3.5' : 'size-4.5'}
 	viewBox="0 0 24 24"
 	fill="none"
 	stroke="currentColor"
-	stroke-width="1.8"
+	stroke-width="1.5"
+	stroke-linecap="round"
+	stroke-linejoin="round"
 	aria-hidden="true"
 >
 	{#if name === 'home'}

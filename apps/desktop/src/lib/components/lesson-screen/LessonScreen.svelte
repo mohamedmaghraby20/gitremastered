@@ -1,8 +1,10 @@
 <!--
   LessonScreen.svelte
   One open lesson: the lesson column (text, challenge, quiz) on the left and the practice column
-  (visualizer and terminal) on the right.
+  (the Files, History and Terminal panels) on the right.
   It owns the lesson's practice session and listens for live repo snapshots while open.
+  It also owns reading mode (only the lesson text, docs/DESIGN.md "Layout") and which panels
+  are folded; both are saved, and a small window starts with its own defaults.
   The page re-creates it for each lesson, so every lesson starts with a fresh session.
 
   Inputs: lesson (the loaded lesson), place (its number and neighbours in the path, or null).
@@ -36,13 +38,61 @@
 		saveLessonOpened,
 		progress,
 		savePanelSizes,
-		saveQuizResult
+		saveQuizResult,
+		saveFoldedLessonPanels,
+		saveReadingMode,
+		type LessonPanelId
 	} from '$lib/stores/progress';
 	import PracticeColumn from './PracticeColumn.svelte';
 	import { ResizeHandle } from '$lib/components/ui/resize-handle';
 	import { lessonColumnLimits } from '$lib/layout/panel-sizes';
+	import { isNarrowWindow, resolveFoldedPanels, resolveReadingMode } from '$lib/stores/lesson-view';
+	import { isInsideTerminal } from '$lib/navigation/keyboard-shortcuts';
 
 	let { lesson, place }: { lesson: Lesson; place: LessonPlace | null } = $props();
+
+	let windowWidth = $state(1280);
+	const isNarrow = $derived(isNarrowWindow(windowWidth));
+	const foldedPanels = $derived(resolveFoldedPanels($progress.foldedLessonPanels, isNarrow));
+	const isReadingMode = $derived(resolveReadingMode($progress.isReadingMode, isNarrow));
+
+	/**
+	 * Saves the folded panels after a header or "only this" click.
+	 * @param newFoldedPanels - the panels folded now
+	 */
+	function rememberFoldedPanels(newFoldedPanels: LessonPanelId[]): void {
+		void saveFoldedLessonPanels(newFoldedPanels);
+	}
+
+	/** Turns reading mode on or off (the button in the lesson header). */
+	function toggleReadingMode(): void {
+		void saveReadingMode(!isReadingMode);
+	}
+
+	/**
+	 * Tells whether an Esc was meant for something else: the terminal (Esc belongs to the
+	 * shell), an open dialog (like the search panel), or a part that already handled it (like a
+	 * hover card closing).
+	 * @param keyEvent - the Esc key press
+	 * @returns true when reading mode should ignore it
+	 */
+	function isEscapeTakenElsewhere(keyEvent: KeyboardEvent): boolean {
+		const isInsideDialog = keyEvent.target instanceof Element && keyEvent.target.closest('dialog');
+		return (
+			keyEvent.defaultPrevented || isInsideTerminal(keyEvent.target) || Boolean(isInsideDialog)
+		);
+	}
+
+	/**
+	 * Leaves reading mode on Esc, unless the Esc was meant for something else.
+	 * @param keyEvent - any key press in the window
+	 */
+	function handleWindowKeydown(keyEvent: KeyboardEvent): void {
+		if (keyEvent.key !== 'Escape' || !isReadingMode || isEscapeTakenElsewhere(keyEvent)) {
+			return;
+		}
+		void saveReadingMode(false);
+	}
 
 	/** The challenge the practice project is set up for: the saved one, or the first (easy). */
 	const activeChallenge = $derived(
@@ -207,12 +257,22 @@
 	});
 </script>
 
+<svelte:window bind:innerWidth={windowWidth} onkeydown={handleWindowKeydown} />
+
 <!-- Fills the page area (all of <main>, under the top bar), so each column scrolls on its own.
      Each column is h-full: in a wrapping flex row a column would otherwise grow to its whole
      content height and push the terminal out of sight. The handle between the columns resizes
-     them; below 1100px (narrow:) the practice column shows one tool at a time. -->
+     them. In reading mode the handle and the practice column are hidden, not removed, so the
+     terminal's shell keeps running. -->
 <div class="flex h-full overflow-y-auto">
-	<LessonReader {lesson} {place} onLayerChange={rememberLayer} widthShare={lessonColumnShare}>
+	<LessonReader
+		{lesson}
+		{place}
+		onLayerChange={rememberLayer}
+		widthShare={isReadingMode ? null : lessonColumnShare}
+		{isReadingMode}
+		onReadingModeToggle={toggleReadingMode}
+	>
 		{#snippet afterText()}
 			<ChallengesSection
 				challenges={lesson.challenges}
@@ -236,6 +296,15 @@
 		onresize={showLessonColumnShare}
 		onresizeend={saveLessonColumnShare}
 		onreset={resetLessonColumnShare}
+		class={isReadingMode ? 'hidden' : ''}
 	/>
-	<PracticeColumn practiceId={lesson.id} {session} snapshot={$currentRepoSnapshot} />
+	<div class={['flex h-full min-w-0 flex-[999_1_26rem]', isReadingMode && 'hidden']}>
+		<PracticeColumn
+			practiceId={lesson.id}
+			{session}
+			snapshot={$currentRepoSnapshot}
+			{foldedPanels}
+			onfoldchange={rememberFoldedPanels}
+		/>
+	</div>
 </div>

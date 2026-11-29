@@ -65,7 +65,7 @@ describe('HistoryMap', () => {
 
 		await expect.element(page.getByText('aaaaaaa')).toBeInTheDocument();
 		await expect.element(page.getByText('bbbbbbb')).toBeInTheDocument();
-		await expect.element(page.getByText('your next commit')).toBeInTheDocument();
+		await expect.element(page.getByText('next', { exact: true })).toBeInTheDocument();
 		await expect.element(page.getByText('main', { exact: true })).toBeInTheDocument();
 		const stations = page.getByTestId('commit-station');
 		await expect.poll(() => stations.elements().length).toBe(3);
@@ -77,7 +77,7 @@ describe('HistoryMap', () => {
 
 		const branchLabel = page.getByText('main', { exact: true });
 		await expect.element(branchLabel).toBeInTheDocument();
-		const headStation = page.getByTestId('commit-station').filter({ hasText: 'HEAD · you' });
+		const headStation = page.getByTestId('commit-station').filter({ hasText: 'HEAD' });
 		const ring = headStation.getByTestId('station-ring').element();
 		const labelBottom = branchLabel.element().getBoundingClientRect().bottom;
 		expect(labelBottom).toBeLessThanOrEqual(ring.getBoundingClientRect().top);
@@ -134,6 +134,18 @@ describe('HistoryMap', () => {
 
 		await expect.element(page.getByText('origin/main')).toBeInTheDocument();
 		await expect.element(page.getByText('v1.0')).toBeInTheDocument();
-		await expect.element(page.getByText('HEAD · detached')).toBeInTheDocument();
+		await expect.element(page.getByText('(detached)')).toBeInTheDocument();
+	});
+
+	it('shows HEAD as text and lets the keyboard reach each commit message', async () => {
+		document.body.style.height = '400px';
+		await render(HistoryMap, { snapshot: twoCommitSnapshot });
+
+		const headStation = page.getByTestId('commit-station').filter({ hasText: 'bbbbbbb' });
+		await expect.element(headStation).toHaveAttribute('tabindex', '0');
+		await expect
+			.element(headStation)
+			.toHaveAttribute('aria-label', 'bbbbbbb: Add notes. HEAD → main.');
+		expect(headStation.element().textContent).not.toContain('you');
 	});
 });

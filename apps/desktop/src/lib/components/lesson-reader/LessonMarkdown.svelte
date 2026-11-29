@@ -1,25 +1,39 @@
 <!--
   LessonMarkdown.svelte
   Shows one piece of lesson Markdown as HTML, in the lesson's reading styles (lesson-prose.css).
-  Links to glossary terms and other lessons (course links) get a hover card on hover or
-  keyboard focus (Esc hides it). Clicking one opens its destination inside the app and, in a
-  lesson, remembers the way back (the next lesson shows "← Back to …").
+  Links to glossary terms and other lessons (course links) get a hover card after a 400ms
+  pause on hover or keyboard focus, every time (see hover-card-intent.ts); it closes 100ms after
+  the pointer leaves the link and the card (the pointer can move onto the card), and Esc hides
+  it at once. Clicking one opens its destination inside the app; the top bar's Back returns.
+  A copy button on a command strip (data-copy-command) copies that command, says "Copied" and
+  announces it to screen readers.
 
-  Input: markdown, the text from a lesson section.
+  Inputs: markdown, the text from a lesson section;
+          render (optional), how to turn the Markdown into HTML (the "Try it" block passes its
+          own, the default is renderMarkdown).
 -->
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { renderMarkdown } from '@gitremastered/course-engine/content/render-markdown';
 	import { parseCourseLink } from '@gitremastered/course-engine/content/course-links';
 	import { describeCourseLink, type CourseLinkInfo } from '$lib/content/course-link-info';
-	import { findLessonPlaceReader } from '$lib/navigation/lesson-place-context';
-	import { rememberReturnPoint } from '$lib/navigation/return-point.svelte';
 	import CourseLinkCard from './CourseLinkCard.svelte';
+	import { createHoverIntent } from './hover-card-intent';
+	import './lesson-terminal.css';
 
-	let { markdown }: { markdown: string } = $props();
+	let {
+		markdown,
+		render = renderMarkdown
+	}: { markdown: string; render?: (markdown: string) => string } = $props();
 
-	const html = $derived(renderMarkdown(markdown));
-	const readLessonPlace = findLessonPlaceReader();
+	const html = $derived(render(markdown));
+
+	/** What the screen-reader status line says after a copy ("Copied git status"), or "". */
+	let copyAnnouncement = $state('');
+
+	/** How long a copy button shows that it copied. */
+	const copiedFlashInMilliseconds = 1500;
 
 	/** A unique ID for this text's card, so the link can name it as its description. */
 	const cardId = `course-link-card-${Math.random().toString(36).slice(2)}`;
@@ -37,7 +51,7 @@
 	}
 
 	/**
-	 * Shows the card for a course link.
+	 * Shows the card for a course link (called once the pause is over).
 	 * @param linkElement - the hovered or focused link
 	 */
 	function showCard(linkElement: HTMLAnchorElement): void {
@@ -60,43 +74,81 @@
 		shownCard = null;
 	}
 
+	/** The timing: a card opens after a 400ms pause every time, and closes 100ms after leaving. */
+	const hoverIntent = createHoverIntent<HTMLAnchorElement>({
+		onOpen: showCard,
+		onClose: hideCard
+	});
+
+	// A waiting timer must not fire after the text is gone.
+	onDestroy(() => hoverIntent.closeNow());
+
 	/**
-	 * Shows the card when the pointer or keyboard focus reaches a course link.
+	 * Asks for the card when the pointer or keyboard focus reaches a course link.
 	 * @param event - pointerover or focusin
 	 */
 	function handleEnter(event: Event): void {
 		const linkElement = findCourseLinkElement(event);
 		if (linkElement !== null) {
-			showCard(linkElement);
+			hoverIntent.requestOpen(linkElement);
 		}
 	}
 
 	/**
-	 * Hides the card when the pointer or focus leaves the link (not when it moves inside it).
+	 * Lets the card go when the pointer or focus leaves the link (not when it moves inside it).
 	 * @param event - pointerout or focusout
 	 */
 	function handleLeave(event: PointerEvent | FocusEvent): void {
+		const leftLink = findCourseLinkElement(event);
 		const nextTarget = event.relatedTarget as Node | null;
-		if (shownCard !== null && !shownCard.link.contains(nextTarget)) {
-			hideCard();
+		if (leftLink !== null && !leftLink.contains(nextTarget)) {
+			hoverIntent.requestClose();
 		}
 	}
 
 	/**
-	 * Hides the card with Esc (WCAG 1.4.13: extra content can be dismissed).
+	 * Hides the card with Esc (WCAG 1.4.13: extra content can be dismissed). The Esc stops here,
+	 * so it does not also leave reading mode.
 	 * @param keyEvent - a key press inside the text
 	 */
 	function handleKey(keyEvent: KeyboardEvent): void {
 		if (keyEvent.key === 'Escape' && shownCard !== null) {
-			hideCard();
+			keyEvent.stopPropagation();
+			hoverIntent.closeNow();
 		}
 	}
 
 	/**
-	 * Opens a course link's destination in the app and remembers the way back.
+	 * Copies the command of a strip's copy button to the clipboard.
+	 * @param mouseEvent - a click inside the text
+	 * @returns true when the click was on a copy button
+	 */
+	function copyCommandIfCopyButton(mouseEvent: MouseEvent): boolean {
+		const copyButton = (mouseEvent.target as Element | null)?.closest<HTMLButtonElement>(
+			'[data-copy-command]'
+		);
+		if (copyButton === null || copyButton === undefined) {
+			return false;
+		}
+		const command = copyButton.dataset.copyCommand ?? '';
+		void navigator.clipboard?.writeText(command).catch(() => {});
+		copyButton.dataset.copied = 'true';
+		copyAnnouncement = `Copied ${command}`;
+		setTimeout(() => {
+			delete copyButton.dataset.copied;
+			copyAnnouncement = '';
+		}, copiedFlashInMilliseconds);
+		return true;
+	}
+
+	/**
+	 * Opens a course link's destination in the app.
 	 * @param mouseEvent - a click inside the text
 	 */
 	function handleClick(mouseEvent: MouseEvent): void {
+		if (copyCommandIfCopyButton(mouseEvent)) {
+			return;
+		}
 		const linkElement = findCourseLinkElement(mouseEvent);
 		const link =
 			linkElement === null
@@ -106,18 +158,8 @@
 			return;
 		}
 		mouseEvent.preventDefault();
-		hideCard();
+		hoverIntent.closeNow();
 		const info = describeCourseLink(link);
-		const place = readLessonPlace?.();
-		if (place !== undefined && info.destinationLessonId !== null) {
-			rememberReturnPoint({
-				fromLessonId: place.lessonId,
-				fromTitle: place.title,
-				layerId: place.layerId,
-				scrollTop: place.scrollTop,
-				toLessonId: info.destinationLessonId
-			});
-		}
 		// The address comes from our own content and points inside the app.
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		void goto(info.destinationHref);
@@ -141,5 +183,14 @@
 </div>
 
 {#if shownCard !== null}
-	<CourseLinkCard {cardId} info={shownCard.info} anchorRect={shownCard.anchorRect} />
+	<CourseLinkCard
+		{cardId}
+		info={shownCard.info}
+		anchorRect={shownCard.anchorRect}
+		onpointerenter={hoverIntent.keepOpen}
+		onpointerleave={hoverIntent.requestClose}
+	/>
 {/if}
+
+<!-- Says "Copied git status" to screen readers after a copy button is used. -->
+<span class="sr-only" role="status">{copyAnnouncement}</span>

@@ -28,7 +28,7 @@
 		class="mx-3.5 mt-1 flex flex-col rounded-medium border border-l-2 border-l-warning bg-surface px-2.5 py-1.5"
 		data-testid="operation-banner"
 	>
-		<span class="type-caption text-warning uppercase">{banner.title}</span>
+		<span class="type-caption text-warning">{banner.title}</span>
 		<span class="type-small text-ink-muted">{banner.nextStep}</span>
 	</div>
 {/if}
@@ -38,7 +38,7 @@
 		class="mx-3.5 mt-1 flex items-center gap-2 rounded-medium border border-dashed bg-surface px-2.5 py-1"
 		data-testid="stash-shelf"
 	>
-		<h3 class="type-caption m-0 shrink-0 text-ink-muted uppercase">
+		<h3 class="type-caption m-0 shrink-0 text-ink-muted">
 			Stash · {stashes.length}
 		</h3>
 		<ul class="m-0 flex min-w-0 list-none flex-wrap gap-1 p-0">

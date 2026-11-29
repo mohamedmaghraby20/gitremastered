@@ -14,13 +14,13 @@ export type HistoryView =
 	{ kind: 'fit-all' } | { kind: 'center'; x: number; y: number; zoom: number };
 
 /** Below this zoom, station labels get too small to read. */
-export const smallestReadableZoom = 0.7;
+export const smallestReadableZoom = 0.9;
 
 /** The zoom used when centering on HEAD, as long as every row fits at it. */
-export const followZoom = 0.9;
+export const followZoom = 1;
 
 /** The furthest the view zooms out to keep every branch row in sight while following HEAD. */
-export const smallestFollowZoom = 0.55;
+export const smallestFollowZoom = 0.7;
 
 /** Space kept around the stations when fitting, as a share of the view (Svelte Flow's padding). */
 const fitPadding = 0.15;

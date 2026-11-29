@@ -94,7 +94,7 @@
 	{#if isChecked && pickedIndex !== null}
 		<div class="type-small flex flex-col gap-1.5" role="status">
 			<p class="m-0">
-				<b>{outcome === 'correct' ? '✓ Right.' : '✗ Not quite.'}</b>
+				<b>{outcome === 'correct' ? 'Correct.' : 'Not quite.'}</b>
 				{question.answers[pickedIndex].explanation}
 			</p>
 			{#if outcome !== 'correct'}

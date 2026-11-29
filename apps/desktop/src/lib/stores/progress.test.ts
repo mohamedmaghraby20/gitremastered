@@ -34,15 +34,42 @@ describe('progress', () => {
 			quizResults: {},
 			theme: 'system',
 			terminalFontSize: null,
-			isFilesDeskFolded: false,
 			lastOpenedLessonId: null,
 			furthestLayers: {},
 			chosenPathId: 'pro-path',
 			lessonTextSize: null,
 			isMotionReduced: false,
 			lessonColumnShare: null,
-			terminalShare: null
+			isLessonSidebarOpen: false,
+			foldedLessonPanels: null,
+			isReadingMode: null
 		});
+	});
+
+	it('turns an old folded files desk into a folded Files panel', async () => {
+		const storage = createMemoryStorage();
+		await storage.set('progress', { isFilesDeskFolded: true, terminalShare: 60 });
+
+		const loaded = await loadProgress(storage);
+
+		expect(loaded.foldedLessonPanels).toEqual(['files']);
+		expect(loaded).not.toHaveProperty('isFilesDeskFolded');
+		expect(loaded).not.toHaveProperty('terminalShare');
+	});
+
+	it('puts broken lesson-screen choices back to their defaults', async () => {
+		const storage = createMemoryStorage();
+		await storage.set('progress', {
+			foldedLessonPanels: 'files',
+			isReadingMode: 'yes',
+			isLessonSidebarOpen: 1
+		});
+
+		const loaded = await loadProgress(storage);
+
+		expect(loaded.foldedLessonPanels).toBeNull();
+		expect(loaded.isReadingMode).toBeNull();
+		expect(loaded.isLessonSidebarOpen).toBe(false);
 	});
 
 	it('keeps finished lessons saved under their old name, finishedMissions', async () => {
@@ -75,14 +102,15 @@ describe('progress', () => {
 			quizResults: { 'three-areas': { correctCount: 2, questionCount: 3 } },
 			theme: 'dark',
 			terminalFontSize: 16,
-			isFilesDeskFolded: false,
 			lastOpenedLessonId: null,
 			furthestLayers: {},
 			chosenPathId: 'pro-path',
 			lessonTextSize: null,
 			isMotionReduced: false,
 			lessonColumnShare: null,
-			terminalShare: null
+			isLessonSidebarOpen: false,
+			foldedLessonPanels: null,
+			isReadingMode: null
 		});
 	});
 
@@ -127,14 +155,15 @@ describe('progress', () => {
 			quizResults: {},
 			theme: 'dark',
 			terminalFontSize: 16,
-			isFilesDeskFolded: false,
 			lastOpenedLessonId: null,
 			furthestLayers: {},
 			chosenPathId: 'pro-path',
 			lessonTextSize: null,
 			isMotionReduced: false,
 			lessonColumnShare: null,
-			terminalShare: null
+			isLessonSidebarOpen: false,
+			foldedLessonPanels: null,
+			isReadingMode: null
 		});
 	});
 
@@ -146,7 +175,6 @@ describe('progress', () => {
 		await saveLessonTextSize(20);
 		await saveMotionReduced(true);
 		await savePanelSizes({ lessonColumnShare: 40 });
-		await savePanelSizes({ terminalShare: 60 });
 		await resetProgress();
 
 		const reloaded = await loadProgress(storage);
@@ -154,7 +182,6 @@ describe('progress', () => {
 		expect(reloaded.lessonTextSize).toBe(20);
 		expect(reloaded.isMotionReduced).toBe(true);
 		expect(reloaded.lessonColumnShare).toBe(40);
-		expect(reloaded.terminalShare).toBe(60);
 	});
 
 	it('remembers finished challenges and the active one; a finished challenge marks the lesson done', async () => {

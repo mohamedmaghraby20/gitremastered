@@ -12,7 +12,7 @@
 </script>
 
 <div class="flex items-baseline gap-2.5 border-t bg-surface px-3.5 py-2.5" aria-live="polite">
-	<span class="type-caption text-ink-faint uppercase">Last</span>
+	<span class="type-caption text-ink-faint">Last</span>
 	{#if caption === null}
 		<span class="type-sidenote text-ink-muted">
 			Run a Git command in the terminal to see what it does.

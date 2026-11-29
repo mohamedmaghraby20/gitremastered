@@ -11,6 +11,6 @@
 </script>
 
 <section aria-labelledby="recap-heading" class="rounded-medium border bg-surface px-5 py-4">
-	<h2 id="recap-heading" class="type-caption m-0 mb-2 text-ink-muted uppercase">Recap</h2>
+	<h2 id="recap-heading" class="type-caption m-0 mb-2 text-ink-muted">Recap</h2>
 	<LessonMarkdown {markdown} />
 </section>

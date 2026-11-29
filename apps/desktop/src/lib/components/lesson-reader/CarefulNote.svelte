@@ -15,7 +15,7 @@
 	aria-label="Careful"
 	class="flex flex-col gap-1 rounded-medium border border-l-2 border-l-warning px-4 py-2.5"
 >
-	<span class="type-caption text-warning uppercase">Careful</span>
+	<span class="type-caption text-warning">Careful</span>
 	<div class="careful-text">
 		<LessonMarkdown {markdown} />
 	</div>

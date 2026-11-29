@@ -20,7 +20,7 @@ function rowOfStations(commitCount: number): PlacedStation[] {
 		const isNextCommit = index === commitCount;
 		stations.push({
 			id: isNextCommit ? 'next-commit' : `commit-${index}`,
-			x: index * 152,
+			x: index * 96,
 			y: 0,
 			data: {
 				shortId: isNextCommit ? '' : `c${index}`,
@@ -29,6 +29,7 @@ function rowOfStations(commitCount: number): PlacedStation[] {
 				remoteBranchNames: [],
 				tagNames: [],
 				isHeadDetached: false,
+				headBranchName: null,
 				isUnreachable: false,
 				isHead: index === commitCount - 1,
 				isNextCommit
@@ -50,23 +51,23 @@ describe('chooseHistoryView', () => {
 		expect(view.kind).toBe('center');
 		if (view.kind === 'center') {
 			expect(view.zoom).toBe(followZoom);
-			// Halfway between HEAD (commit 24, x 3648) and the next-commit station (x 3800).
-			expect(view.x).toBe((24 * 152 + 25 * 152 + 112) / 2);
+			// Halfway between HEAD (commit 24, x 2304) and the end of the next-commit station.
+			expect(view.x).toBe((24 * 96 + 25 * 96 + 76) / 2);
 		}
 	});
 
 	it('zooms out a little to keep a second branch row in sight while following HEAD', () => {
 		const stations = rowOfStations(25);
 		// A commit on a second row, below the first one.
-		stations.push({ ...stations[3], id: 'feature-commit', y: 140 });
+		stations.push({ ...stations[3], id: 'feature-commit', y: 72 });
 		const view = chooseHistoryView(stations, mapArea);
 		expect(view.kind).toBe('center');
 		if (view.kind === 'center') {
-			// Two rows are 264 px tall; 70% of the 300 px area is 210 px, so the zoom is 210 / 264.
-			expect(view.zoom).toBeCloseTo(210 / 264);
+			// Two rows are 132 px tall (72 + one 60 px station) and fit easily at the follow zoom.
+			expect(view.zoom).toBe(followZoom);
 			expect(view.zoom).toBeGreaterThan(smallestFollowZoom);
 			// The view is centered between the two rows, not on HEAD's row alone.
-			expect(view.y).toBe(264 / 2);
+			expect(view.y).toBe(132 / 2);
 		}
 	});
 

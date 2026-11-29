@@ -30,26 +30,26 @@ const quiz: QuizData = {
 };
 
 describe('Quiz', () => {
-	it('marks a right pick with a check mark and explains it', async () => {
+	it('marks a right pick with the word Correct and explains it', async () => {
 		await render(Quiz, { quiz });
 		const firstQuestion = page.getByRole('group', { name: 'Question 1' });
 
 		await firstQuestion.getByRole('button', { name: /The working tree/ }).click();
 		await firstQuestion.getByRole('button', { name: 'Check answer' }).click();
 
-		await expect.element(firstQuestion.getByText('✓ Right', { exact: true })).toBeVisible();
+		await expect.element(firstQuestion.getByText('Correct', { exact: true })).toBeVisible();
 		await expect.element(firstQuestion.getByText(/Edits start there/)).toBeVisible();
 	});
 
-	it('marks a wrong pick, shows the right answer and both explanations', async () => {
+	it('marks a wrong pick with the words Not quite, shows the right answer and both explanations', async () => {
 		await render(Quiz, { quiz });
 		const firstQuestion = page.getByRole('group', { name: 'Question 1' });
 
 		await firstQuestion.getByRole('button', { name: /The repository/ }).click();
 		await firstQuestion.getByRole('button', { name: 'Check answer' }).click();
 
-		await expect.element(firstQuestion.getByText('✗ Wrong', { exact: true })).toBeVisible();
-		await expect.element(firstQuestion.getByText('✓ Right', { exact: true })).toBeVisible();
+		await expect.element(firstQuestion.getByText('Not quite', { exact: true })).toBeVisible();
+		await expect.element(firstQuestion.getByText('Correct', { exact: true })).toBeVisible();
 		await expect.element(firstQuestion.getByText(/Only commits go there/)).toBeVisible();
 		await expect.element(firstQuestion.getByText(/Right answer \(A\)/)).toBeVisible();
 	});

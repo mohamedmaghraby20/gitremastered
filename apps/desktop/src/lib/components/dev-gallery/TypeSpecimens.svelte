@@ -38,7 +38,6 @@
 
 	.specimen-row dt {
 		color: var(--ink-faint);
-		text-transform: uppercase;
 	}
 
 	.specimen-row dd {

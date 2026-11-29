@@ -1,7 +1,8 @@
 <!--
   GitVersionStatus.svelte
-  Settings row: asks the Rust core which Git is installed and shows "git version 2.x",
-  or a clear message (marked with a word, not color alone) when Git cannot be found.
+  Settings row: asks the Rust core which Git is installed and shows "Git 2.x found" with a
+  success dot, or "Git not found" with a danger dot. The words say it too, so status is never
+  shown by color alone.
   Input: none.
 -->
 <script lang="ts">
@@ -20,10 +21,10 @@
 		{#await gitVersionRequest}
 			<span class="text-ink-muted">Checking…</span>
 		{:then gitVersion}
-			<span class="text-success" aria-hidden="true">✓</span>
-			git version {gitVersion}
+			<span class="size-2.5 rounded-full bg-success" aria-hidden="true"></span>
+			<span>Git {gitVersion} found</span>
 		{:catch}
-			<span class="text-danger" aria-hidden="true">✗</span>
+			<span class="size-2.5 rounded-full bg-danger" aria-hidden="true"></span>
 			<span>Git not found</span>
 		{/await}
 	</span>

@@ -66,6 +66,44 @@ describe('LessonBlocks', () => {
 		await expect.element(tryIt.getByRole('list')).toBeVisible();
 	});
 
+	it('draws a command as a terminal strip with a copy button and the reply as output', async () => {
+		const markdown = [
+			':::try-it',
+			'1. Run `git --version`. Git prints `git version 2.55.0`.',
+			':::'
+		].join('\n');
+		await render(LessonBlocks, { markdown });
+		const tryIt = page.getByRole('region', { name: 'Try it' });
+		await expect.element(tryIt.getByText('git --version', { exact: true })).toBeVisible();
+		await expect
+			.element(tryIt.getByRole('button', { name: 'Copy command: git --version' }))
+			.toBeVisible();
+		await expect.element(tryIt.getByText('Git prints')).toBeVisible();
+		await expect.element(tryIt.getByText('git version 2.55.0')).toBeVisible();
+	});
+
+	it('draws picture labels in "Try it" like the picture, without "you"', async () => {
+		const markdown = [
+			':::try-it',
+			'1. Run `git log`. The picture shows a `HEAD · you` pin on `branch main`.',
+			':::'
+		].join('\n');
+		await render(LessonBlocks, { markdown });
+		const tryIt = page.getByRole('region', { name: 'Try it' });
+		await expect.element(tryIt.getByText('HEAD', { exact: true })).toBeVisible();
+		await expect.element(tryIt.getByText('main', { exact: true })).toBeVisible();
+		await expect.element(tryIt.getByText(/you/)).not.toBeInTheDocument();
+	});
+
+	it('draws a console block as a small terminal window with the folder path', async () => {
+		const markdown = ['```console', '$ git log --oneline', 'dfeb9e0 Add bread recipe', '```'].join(
+			'\n'
+		);
+		await render(LessonBlocks, { markdown });
+		await expect.element(page.getByText('~/practice/project')).toBeVisible();
+		await expect.element(page.getByText('dfeb9e0')).toHaveClass('terminal-hash');
+	});
+
 	it('labels the careful note and the sidenote', async () => {
 		await render(LessonBlocks, { markdown: everyBlock });
 		const carefulNote = page.getByRole('note', { name: 'Careful' });
@@ -103,7 +141,7 @@ describe('LessonBlocks', () => {
 		const diagram = page.getByRole('img', { name: /Commits, oldest first/ });
 		await expect.element(diagram).toBeVisible();
 		await expect.element(page.getByTestId('graph-commit')).toHaveLength(2);
-		await expect.element(page.getByText('HEAD · you')).toBeVisible();
+		await expect.element(page.getByText(/^HEAD/).first()).toBeVisible();
 		await expect.element(page.getByText('main moves to the new commit')).toBeVisible();
 	});
 });

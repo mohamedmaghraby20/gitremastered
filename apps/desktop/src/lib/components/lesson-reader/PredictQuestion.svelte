@@ -22,7 +22,7 @@
 	aria-label="Think first"
 	class="flex flex-col items-start gap-2 rounded-medium border border-l-2 border-l-primary px-4 py-3"
 >
-	<span class="type-caption text-ink-muted uppercase">Think first</span>
+	<span class="type-caption text-ink-muted">Think first</span>
 	<p class="lesson-lede type-body m-0">
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- only our own bundled lesson files reach here -->
 		{@html renderInlineMarkdown(question)}

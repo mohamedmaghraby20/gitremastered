@@ -24,9 +24,7 @@ describe('home page', () => {
 	it('invites a first-time student to start the first lesson', async () => {
 		await render(HomePage);
 
-		await expect
-			.element(page.getByRole('heading', { level: 1 }))
-			.toHaveTextContent('Start learning Git');
+		await expect.element(page.getByRole('heading', { level: 1 })).toHaveTextContent('Pro path');
 		const startLink = page.getByRole('link', { name: /Start the first lesson/ });
 		await expect.element(startLink).toHaveAttribute('href', '/lessons/what-is-git');
 		await expect.element(page.getByText(/Finish a lesson, and a question/)).toBeVisible();
@@ -37,21 +35,18 @@ describe('home page', () => {
 		await saveLayerRead('three-areas', 'mustKnow');
 		await render(HomePage);
 
-		await expect
-			.element(page.getByRole('heading', { level: 1 }))
-			.toHaveTextContent('Pick up where you left off');
+		await expect.element(page.getByRole('heading', { level: 1 })).toHaveTextContent('Pro path');
 		const continueLink = page.getByRole('link', { name: /Continue lesson/ });
 		await expect.element(continueLink).toHaveAttribute('href', '/lessons/three-areas');
-		await expect.element(page.getByText('Read:')).toBeInTheDocument();
-		await expect.element(page.getByRole('link', { name: /Ignore files/ })).toBeVisible();
+		await expect.element(page.getByText(', read', { exact: true })).toBeInTheDocument();
+		await expect.element(page.getByRole('link', { name: /Ignore files/ }).first()).toBeVisible();
 	});
 
-	it('counts finished lessons on the path card and offers a review question', async () => {
+	it('counts finished lessons in the title row and offers a review question', async () => {
 		await markLessonFinished('three-areas');
 		await render(HomePage);
 
-		const wholeCourse = page.getByRole('progressbar', { name: 'Whole course' });
-		await expect.element(wholeCourse).toHaveAttribute('aria-valuenow', '1');
+		await expect.element(page.getByText(/^1 of \d+ lessons done/)).toBeVisible();
 		await expect.element(page.getByText(/from Status, stage, commit/)).toBeVisible();
 	});
 

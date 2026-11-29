@@ -1,7 +1,7 @@
 /**
  * layer-marks.ts
- * The row of layer marks on the "Pick up where you left off" card: which reading layers of a
- * lesson are read (✓), which one is next (→), and which come later.
+ * The three layer bars of the continue block: which reading layers of a lesson are read,
+ * which one is next, and which come later.
  */
 
 import { lessonLayerIds, type LessonLayerId } from '@gitremastered/course-engine/types/lesson';

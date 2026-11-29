@@ -1,8 +1,9 @@
 <!--
   +page.svelte (home page, "/")
-  The home screen, as in the prototype: "Pick up where you left off" (or "Start the course"
-  for a first-time student), then Your path, Up next and Quick review. Everything comes from
-  saved progress and the course content (home/home-data.ts); this page only draws it.
+  The home screen: the path's name with the Pro / Book switch, the course line (the whole path,
+  one station per lesson), then one wide continue block (or the first lesson, for a first-time
+  student) beside a narrow column with Up next and Quick review. Everything comes from saved
+  progress and the course content (home/home-data.ts); this page only draws it.
   Enter, pressed while nothing on the page has focus, opens the lesson the main button opens.
 -->
 <script lang="ts">
@@ -12,16 +13,22 @@
 	import { buildPageTitle } from '$lib/app-info/page-title';
 	import { progress, saveChosenPath, type CoursePathId } from '$lib/stores/progress';
 	import { buildHomeData } from '$lib/home/home-data';
+	import { buildChosenPathView, findLastFinishedModuleTitle } from '$lib/home/course-line-modules';
 	import { loadPracticeSnapshot } from '$lib/home/load-practice-snapshot';
 	import { findDayNumber } from '$lib/progress/quick-review';
+	import HomeTitleRow from '$lib/components/home/HomeTitleRow.svelte';
+	import CourseLine from '$lib/components/home/CourseLine.svelte';
 	import ContinueCard from '$lib/components/home/ContinueCard.svelte';
 	import StartCourseCard from '$lib/components/home/StartCourseCard.svelte';
-	import PathCard from '$lib/components/home/PathCard.svelte';
 	import UpNextCard from '$lib/components/home/UpNextCard.svelte';
 	import QuickReviewCard from '$lib/components/home/QuickReviewCard.svelte';
 
 	const dayNumber = findDayNumber(new Date());
 	const homeData = $derived(buildHomeData($progress, dayNumber));
+	const pathView = $derived(buildChosenPathView($progress.chosenPathId));
+	const lastFinishedModuleTitle = $derived(
+		findLastFinishedModuleTitle(pathView.modules, $progress.finishedLessons)
+	);
 
 	/** The lesson the main button opens: the one to continue, or the first one. */
 	const mainLessonId = $derived(homeData.continueCard?.id ?? homeData.firstLessonCard?.id ?? null);
@@ -53,7 +60,7 @@
 	}
 
 	/**
-	 * Saves the path picked on the path card.
+	 * Saves the path picked on the Pro / Book switch.
 	 * @param pathId - "pro-path" or "book-path"
 	 */
 	function choosePath(pathId: CoursePathId): void {
@@ -67,34 +74,35 @@
 
 <svelte:window onkeydown={handlePageKey} />
 
-<div class="flex max-w-295 flex-col gap-8 px-12 pt-10 pb-12">
-	<div class="flex flex-col gap-2">
-		<span class="type-caption text-ink-muted uppercase">
-			{homeData.continueCard === null ? 'Welcome' : 'Welcome back'}
-		</span>
-		<h1 class="type-h1 m-0">
-			{homeData.continueCard === null ? 'Start learning Git' : 'Pick up where you left off'}
-		</h1>
-	</div>
+<div class="flex max-w-295 flex-col gap-6 px-12 pt-8 pb-12">
+	<HomeTitleRow
+		pathTitle={pathView.title}
+		doneCount={homeData.pathProgress.doneCount}
+		totalCount={homeData.pathProgress.totalCount}
+		{lastFinishedModuleTitle}
+		chosenPathId={$progress.chosenPathId}
+		onPathChange={choosePath}
+	/>
 
-	{#if homeData.continueCard === null}
-		<StartCourseCard card={homeData.firstLessonCard} />
-	{:else}
-		<ContinueCard
-			card={homeData.continueCard}
-			furthestLayerId={homeData.furthestLayerId}
-			snapshot={practiceSnapshot}
-		/>
-	{/if}
+	<CourseLine
+		modules={pathView.modules}
+		finishedLessonIds={$progress.finishedLessons}
+		currentLessonId={homeData.continueCard?.id ?? null}
+	/>
 
-	<div class="grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] items-start gap-4">
-		<PathCard
-			chosenPathId={$progress.chosenPathId}
-			coreProgress={homeData.coreProgress}
-			wholeProgress={homeData.wholeProgress}
-			onPathChange={choosePath}
-		/>
-		<UpNextCard cards={homeData.upNextCards} />
-		<QuickReviewCard pick={homeData.reviewPick} />
+	<div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+		{#if homeData.continueCard === null}
+			<StartCourseCard card={homeData.firstLessonCard} />
+		{:else}
+			<ContinueCard
+				card={homeData.continueCard}
+				furthestLayerId={homeData.furthestLayerId}
+				snapshot={practiceSnapshot}
+			/>
+		{/if}
+		<div class="flex min-w-0 flex-col gap-4">
+			<UpNextCard cards={homeData.upNextCards} />
+			<QuickReviewCard pick={homeData.reviewPick} />
+		</div>
 	</div>
 </div>

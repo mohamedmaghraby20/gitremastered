@@ -17,7 +17,7 @@ describe('buildHomeData', () => {
 		expect(homeData.firstLessonCard?.id).toBe('what-is-git');
 		expect(homeData.upNextCards[0]?.id).toBe('setup');
 		expect(homeData.reviewPick).toBeNull();
-		expect(homeData.wholeProgress.doneCount).toBe(0);
+		expect(homeData.pathProgress.doneCount).toBe(0);
 	});
 
 	it('gives a returning student the last lesson, its furthest layer, and a review question', () => {
@@ -33,7 +33,7 @@ describe('buildHomeData', () => {
 		expect(homeData.continueCard?.id).toBe('ignoring-files');
 		expect(homeData.furthestLayerId).toBe('underTheHood');
 		expect(homeData.upNextCards[0]?.id).toBe('remove-move-files');
-		expect(homeData.wholeProgress).toEqual({ doneCount: 1, totalCount: countCourseLessons() });
+		expect(homeData.pathProgress).toEqual({ doneCount: 1, totalCount: countCourseLessons() });
 		expect(homeData.reviewPick?.lessonId).toBe('three-areas');
 		expect(homeData.reviewPick?.lessonTitle).toBe('Status, stage, commit: the three areas');
 	});

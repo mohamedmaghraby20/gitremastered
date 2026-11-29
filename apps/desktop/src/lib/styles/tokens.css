@@ -42,6 +42,7 @@
 	--terminal-ink: #f1f0e4;
 	--terminal-muted: #8f8e82;
 	--terminal-prompt: #faff69;
+	--terminal-hash: #d9d36a;
 	--terminal-glow: rgba(250, 255, 105, 0.28);
 	--terminal-green: #7fdc8a;
 	--terminal-red: #ff8a7a;
@@ -146,6 +147,7 @@
 	--space-8: 32px;
 	--space-12: 48px;
 	--space-16: 64px;
+	--reading-column-width: 680px;
 	--radius-small: 3px;
 	--radius-medium: 5px;
 	--radius-large: 8px;

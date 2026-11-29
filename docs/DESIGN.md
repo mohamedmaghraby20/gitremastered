@@ -57,7 +57,7 @@ Visual references (review copies, kept in sync with this file):
 
 ### Terminal (dark in both themes)
 
-`terminal-chrome` frame and title bar, `terminal-bg` screen with faint scanlines, `terminal-ink` text, `terminal-prompt` for the `❯` prompt and block cursor with a `terminal-glow` halo, `terminal-green` / `terminal-red` for Git's colored output.
+`terminal-chrome` frame and title bar, `terminal-bg` screen with faint scanlines, `terminal-ink` text, `terminal-prompt` for the `❯` prompt and block cursor with a `terminal-glow` halo, `terminal-green` / `terminal-red` for Git's colored output, `terminal-hash` for commit hashes in lesson output windows.
 
 ## Typography
 
@@ -93,7 +93,7 @@ Hierarchy comes from size and color, not from heavy weights: headings are 500, n
 
 | Group | Values |
 |---|---|
-| Spacing (4px base) | `space-1` 4 · `space-2` 8 · `space-3` 12 · `space-4` 16 · `space-6` 24 · `space-8` 32 · `space-12` 48 · `space-16` 64 |
+| Spacing (4px base) | `space-1` 4 · `space-2` 8 · `space-3` 12 · `space-4` 16 · `space-6` 24 · `space-8` 32 · `space-12` 48 · `space-16` 64 · `reading-column-width` 680 (reading mode text column) |
 | Radius | `radius-small` 3px (inline code, badges) · `radius-medium` 5px (buttons, cards) · `radius-large` 8px (terminal, visualizer board) |
 | Shadow | `shadow-floating` (menus, dialogs) · `shadow-window` (terminal only) |
 | Motion | `duration-fast` 120ms · `duration-base` 200ms · `duration-visual` 320ms, ease-out; instant with reduce motion on. Animate only `transform` and `opacity`, never width or height: a folding panel fades or slides (no bounce), and with reduce motion on it cross-fades |
@@ -103,7 +103,7 @@ Hierarchy comes from size and color, not from heavy weights: headings are 500, n
 - **Every screen:** a 56px top bar: wordmark → Home, Back and Forward arrows, the search box (30px tall, up to 560px wide, Search with Ctrl K), Settings. Below it, a 248px side panel: Home, Course map, Command index, Settings, path progress, and the current module's lessons drawn as a vertical commit line.
 - **Back and forward:** the arrows work across the whole app, remember every step (not one level), restore the scroll position, and name their destination on hover.
 - **Home:** title and the Pro / Book switch on one row; the course line (below) as the screen's one rich element; then one wide "continue" block (with the practice repo as one quiet line inside it) beside a narrow column with Up next and Quick review.
-- **Lesson screen:** the side panel starts folded to a 56px rail with an icon and a `label-small` word under each icon (14px icons); the student can open it, and it never folds by itself. Lesson column (max 640px) on the left. On the right, three folding panels: Files, History, Terminal. A Reading mode button in the lesson header hides the rail and all three panels so the text has the whole window; the same button or Esc brings them back.
+- **Lesson screen:** the side panel starts folded to a 56px rail with an icon and a `label-small` word under each icon (14px icons); the student can open it, and it never folds by itself. Lesson column (max 640px) on the left. On the right, three folding panels: Files, History, Terminal. A Reading mode button in the lesson header hides the rail and all three panels so the text has the whole window, in a centered `reading-column-width` (680px) column; the same button or Esc brings them back.
 - **Remembered state:** which panels are folded, Reading mode, and the side panel's open or folded state are saved per student, like the lesson text size.
 - **Next lesson:** a card at the bottom of the lesson column, on the left: "Next lesson" over the lesson's number and title.
 - **Below 1100px window width:** the three panels stack in the right column with Files and History folded by default, and Reading mode is the default view; sidenotes flow under the text.
@@ -115,9 +115,9 @@ Hierarchy comes from size and color, not from heavy weights: headings are 500, n
 |---|---|
 | Buttons | Keycaps with a 3px bottom edge that press down 2px. Primary (`primary` face, `primary-edge`), secondary (`surface`, `border-strong`), ghost (text only). One primary per screen. |
 | Segmented switch | Outlined group with a 3px bottom edge; the selected option is filled `primary`. Used for Pro / Book path and theme. |
-| Layer tabs | "Must know / Under the hood / Advanced", 2px `primary` underline on the active tab. |
+| Layer tabs | "1 Must know / 2 Under the hood / 3 Advanced", 2px `primary` underline on the active tab. |
 | Lesson text | Eyebrow (lesson number box + module + Pro Git section), `h1`, tabs, one `lede`, short `lesson` paragraphs, definition rows, "Try it" steps, "Use today / In the book" comparison, sidenotes. |
-| "Try it" steps | Numbered steps with no outer box. Each step: one serif sentence, then the command as a dark terminal strip (30px, `❯` prompt, copy button), then "Git prints" with the output in plain mono. Picture labels (HEAD, branch names) are drawn as they look in the picture, never as code chips. Kept compact: 12px between steps. |
+| "Try it" steps | Numbered steps with no outer box. Each step: one serif sentence, then the command as a dark terminal strip (`space-8` tall, `❯` prompt, a copy button that shows "Copied"), then "Git prints" with the output in plain mono. Picture labels (HEAD, branch names) are drawn as they look in the picture, never as code chips. Kept compact: 12px between steps. |
 | Output block | A small terminal window: title bar with the folder path, `❯` prompt line, dim output, commit hashes in Git's yellow. Never a plain grey box. |
 | Progress marks | Commit stations, never ✓ or →: inked dot = done, `highlight` dot with an ink ring = current, hollow dot = not started. Finished challenge goals get the soft marker stroke plus the word "done". Quiz answers say "Correct" or "Not quite" in words. Lesson layers show as three short bars: inked = read, highlighter = next. |
 | Course line (Home) | The whole path, one station per lesson, in rows that break only between modules. Rows zigzag with `radius-medium` rounded turns, about 50px apart. Done part of the track inked, the rest `border-strong`. Module names under each module's first station in `label-mono-small`, ending in "…" when longer than their stretch. HEAD in the same style as the history. A small chevron on each turn points the way the line continues, so a right-to-left row still reads in order. No scrollbar at any width. |

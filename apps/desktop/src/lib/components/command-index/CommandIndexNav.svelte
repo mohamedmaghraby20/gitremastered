@@ -65,7 +65,7 @@
 	{#if shownList === 'commands'}
 		{#each groups as group (group.name)}
 			<div class="flex flex-col">
-				<span class="type-caption px-5 pb-1.5 text-ink-muted uppercase">{group.name}</span>
+				<span class="type-caption px-5 pb-1.5 text-ink-muted">{group.name}</span>
 				{#each group.commands as commandPage (commandPage.id)}
 					{@const commandHref = resolve('/commands/[commandId]', { commandId: commandPage.id })}
 					{@const isCurrent = currentPath === commandHref}

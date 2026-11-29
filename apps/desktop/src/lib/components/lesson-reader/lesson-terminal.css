@@ -1,0 +1,242 @@
+/**
+ * lesson-terminal.css
+ * Styles for the terminal-like pieces inside lesson text (docs/DESIGN.md, Components):
+ * - "Try it" steps: numbered, no outer box; each command is a dark strip with a copy button,
+ *   Git's reply is plain mono under a "Git prints" label (HTML from render-try-it-steps.ts);
+ * - picture labels (HEAD, branch names) drawn like the picture, never as code chips;
+ * - output blocks: a small terminal window (HTML from render-terminal-window.ts).
+ * Loaded by LessonMarkdown.svelte. Sizes and colors come from the design tokens (spacing, radius,
+ * type, terminal colors); only line widths and font-size ratios are plain numbers.
+ */
+
+/* ---------- "Try it" steps ---------- */
+
+.lesson-prose .try-steps {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: try-step;
+}
+
+/* The step number sits in a narrow first column; everything else lines up in the second. */
+.lesson-prose .try-step {
+	display: grid;
+	grid-template-columns: var(--space-6) minmax(0, 1fr);
+	gap: var(--space-1) var(--space-2);
+	counter-increment: try-step;
+}
+
+.lesson-prose .try-step::before {
+	content: counter(try-step);
+	color: var(--ink-faint);
+	font-family: var(--font-mono);
+	font-size: var(--type-small-size);
+	font-weight: 500;
+	line-height: var(--type-small-line-height);
+}
+
+.lesson-prose .try-step > * {
+	grid-column: 2;
+	margin: 0;
+}
+
+/* The one serif sentence of a step. */
+.lesson-prose .try-say {
+	font-family: var(--type-lesson-family);
+	font-size: var(--type-lesson-size);
+	line-height: var(--type-lesson-line-height);
+}
+
+/* The command: a dark terminal strip, space-8 tall, with the prompt and a copy button. */
+.lesson-prose .try-command {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	height: var(--space-8);
+	padding: 0 var(--space-1) 0 var(--space-3);
+	border-radius: var(--radius-medium);
+	background: var(--terminal-bg);
+	color: var(--terminal-ink);
+	font-family: var(--type-code-family);
+	font-size: var(--type-code-size);
+}
+
+.lesson-prose .try-prompt {
+	color: var(--terminal-prompt);
+}
+
+.lesson-prose .try-command code {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	overflow-x: auto;
+	white-space: pre;
+}
+
+.lesson-prose .try-copy {
+	display: grid;
+	flex-shrink: 0;
+	position: relative;
+	place-items: center;
+	width: var(--space-6);
+	height: var(--space-6);
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-small);
+	background: none;
+	color: var(--terminal-muted);
+	cursor: pointer;
+}
+
+.lesson-prose .try-copy:hover {
+	background: var(--terminal-chrome);
+	color: var(--terminal-ink);
+}
+
+.lesson-prose .try-copy:focus-visible {
+	outline: 2px solid var(--terminal-prompt);
+	outline-offset: -2px;
+}
+
+/* After a copy, the icon turns green and the word "Copied" shows beside it for a moment. */
+.lesson-prose .try-copy[data-copied] {
+	color: var(--terminal-green);
+}
+
+.lesson-prose .try-copy[data-copied]::after {
+	content: 'Copied';
+	position: absolute;
+	right: calc(100% + var(--space-1));
+	color: var(--terminal-ink);
+	font-family: var(--type-caption-family);
+	font-size: var(--type-caption-size);
+	white-space: nowrap;
+}
+
+/* Git's reply: plain mono, no chip, under a small "Git prints" label. */
+.lesson-prose .try-output {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: baseline;
+	gap: var(--space-2);
+	color: var(--ink-muted);
+}
+
+.lesson-prose .try-output-label {
+	color: var(--ink-faint);
+	font-family: var(--type-caption-family);
+	font-size: var(--type-caption-size);
+}
+
+.lesson-prose .try-output code {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--ink);
+	font-family: var(--type-code-family);
+	font-size: var(--type-code-size);
+	line-height: var(--type-code-line-height);
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+/* ---------- Picture labels: drawn like the picture, not as code chips ---------- */
+
+/* HEAD: a small highlight label. */
+.lesson-prose .picture-head {
+	padding: 1px var(--space-1);
+	border-radius: var(--radius-small);
+	background: var(--highlight);
+	color: var(--on-highlight);
+	font-family: var(--type-code-family);
+	font-size: 0.8em;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+/* A branch name: an outlined label in the branch color. */
+.lesson-prose .picture-branch {
+	padding: 0 var(--space-1);
+	border: 1px solid var(--git-branch);
+	border-radius: var(--radius-small);
+	color: var(--ink);
+	font-family: var(--type-code-family);
+	font-size: 0.8em;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+/* ---------- Output block: a small terminal window ---------- */
+
+.lesson-prose .terminal-window {
+	position: relative;
+	overflow: hidden;
+	margin: 0;
+	border-radius: var(--radius-large);
+	box-shadow: var(--shadow-window);
+}
+
+/* The title bar: three hollow dots on the left, the folder path centered. */
+.lesson-prose .terminal-window-bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	height: var(--space-8);
+	padding: 0 var(--space-3);
+	background: var(--terminal-chrome);
+}
+
+.lesson-prose .terminal-window-bar i {
+	width: var(--space-2);
+	height: var(--space-2);
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px var(--terminal-muted);
+}
+
+.lesson-prose .terminal-window-title {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: var(--space-8);
+	color: var(--terminal-muted);
+	font-family: var(--type-code-family);
+	font-size: var(--type-small-size);
+	line-height: var(--space-8);
+	pointer-events: none;
+	text-align: center;
+}
+
+.lesson-prose .terminal-screen {
+	overflow-x: auto;
+	padding: var(--space-3) var(--space-4);
+	background: var(--terminal-bg);
+	color: var(--terminal-ink);
+	font-family: var(--type-code-family);
+	font-size: var(--type-code-size);
+	line-height: var(--type-code-line-height);
+}
+
+.lesson-prose .terminal-line {
+	white-space: pre;
+}
+
+.lesson-prose .terminal-prompt {
+	color: var(--terminal-prompt);
+}
+
+/* What Git printed is dimmer than what was typed. */
+.lesson-prose .terminal-output {
+	color: var(--terminal-muted);
+}
+
+/* Commit hashes in Git's yellow. */
+.lesson-prose .terminal-hash {
+	color: var(--terminal-hash);
+}

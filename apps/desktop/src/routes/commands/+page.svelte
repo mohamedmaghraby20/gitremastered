@@ -17,7 +17,7 @@
 
 <div class="flex max-w-205 flex-col gap-6 px-12 py-9">
 	<div class="flex flex-col gap-2">
-		<span class="type-caption text-ink-muted uppercase">Reference</span>
+		<span class="type-caption text-ink-muted">Reference</span>
 		<h1 class="type-h1 m-0">Command index</h1>
 		<p class="type-lede m-0">
 			Every command the course teaches, on one page each: what it does, how to type it, and the
@@ -27,7 +27,7 @@
 	<ul class="m-0 flex list-none flex-col gap-3 p-0">
 		{#each commandGroups as group (group.name)}
 			<li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-				<span class="type-caption w-28 text-ink-muted uppercase">{group.name}</span>
+				<span class="type-caption w-28 text-ink-muted">{group.name}</span>
 				{#each group.commands as commandPage (commandPage.id)}
 					<a
 						href={resolve('/commands/[commandId]', { commandId: commandPage.id })}

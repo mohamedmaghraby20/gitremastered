@@ -94,7 +94,7 @@
 	<header
 		class="flex items-center justify-between border-b border-dashed border-b-border-strong px-5 py-2.5"
 	>
-		<span class="type-caption text-ink-muted uppercase">{heading}</span>
+		<span class="type-caption text-ink-muted">{heading}</span>
 		<span class="type-label-mono text-ink-muted">{metCount} / {challenge.goals.length} done</span>
 	</header>
 
@@ -128,8 +128,12 @@
 		{/if}
 
 		{#if checkMessage !== null}
-			<p class={['type-small m-0', isComplete ? 'text-success' : 'text-ink']} role="status">
-				{isComplete ? '✓ ' : ''}{checkMessage}
+			<p class="type-small m-0 flex items-center gap-2 text-ink" role="status">
+				{#if isComplete}
+					<span aria-hidden="true" class="size-2.5 shrink-0 rounded-full bg-primary"></span>
+					<span class="font-semibold">Completed</span>
+				{/if}
+				<span>{checkMessage}</span>
 			</p>
 		{/if}
 

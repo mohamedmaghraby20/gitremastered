@@ -7,22 +7,15 @@
            afterText (optional: content shown under the recap on the "Must know" tab only,
            like the challenge and the quiz), onLayerChange (optional: called with the layer the
            student switches to, so it can be saved), widthShare (optional: the column's share
-           of the screen in percent, set by dragging the resize handle; null = the default).
-  A lesson opened through a link in another lesson shows "← Back to …" at the top (BackBar),
-  which returns to that lesson's layer and scroll position.
+           of the screen in percent, set by dragging the resize handle; null = the default),
+           isReadingMode (optional: true when only the lesson is shown, centered and wide),
+           onReadingModeToggle (optional: the header's Reading mode button; no button without it).
+  Going back to a lesson uses the top bar's Back button (app-wide history); this column
+  registers its scroll area and its layer, so Back reopens the same layer at the same spot.
 -->
 <script lang="ts">
-	import { tick, type Snippet } from 'svelte';
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
-	import { provideLessonPlace } from '$lib/navigation/lesson-place-context';
-	import {
-		findReturnPoint,
-		forgetReturnPoint,
-		startGoingBack,
-		takePlaceToRestore
-	} from '$lib/navigation/return-point.svelte';
-	import BackBar from './BackBar.svelte';
+	import type { Snippet } from 'svelte';
+	import { registerLayerKeeper, registerScrollArea } from '$lib/stores/navigation-history';
 	import type { Lesson, LessonLayerId } from '@gitremastered/course-engine/types/lesson';
 	import {
 		formatLessonNumber,
@@ -40,13 +33,17 @@
 		place,
 		afterText,
 		onLayerChange = () => {},
-		widthShare = null
+		widthShare = null,
+		isReadingMode = false,
+		onReadingModeToggle
 	}: {
 		lesson: Lesson;
 		place: LessonPlace | null;
 		afterText?: Snippet;
 		onLayerChange?: (layerId: LessonLayerId) => void;
 		widthShare?: number | null;
+		isReadingMode?: boolean;
+		onReadingModeToggle?: () => void;
 	} = $props();
 
 	/** The three reading layers; the recap is always shown, so it is not a tab. */
@@ -70,68 +67,62 @@
 
 	let scrollArea: HTMLDivElement | undefined = $state();
 
-	// Links in the text ask where the student is, to remember the way back.
-	provideLessonPlace(() => ({
-		lessonId: lesson.id,
-		title: lesson.title,
-		layerId: activeLayerId,
-		scrollTop: scrollArea?.scrollTop ?? 0
-	}));
-
-	/** The way back, when a link in another lesson opened this one. */
-	const returnPoint = $derived(findReturnPoint(lesson.id));
-
-	// Coming back through "← Back to": open the same layer and scroll to the same place.
-	$effect(() => {
-		const placeToRestore = takePlaceToRestore(lesson.id);
-		if (placeToRestore === null) {
-			return;
-		}
-		showLayer(placeToRestore.layerId);
-		void tick().then(() => {
-			if (scrollArea !== undefined) {
-				scrollArea.scrollTop = placeToRestore.scrollTop;
-			}
-		});
-	});
-
-	/** Goes back to the lesson the link was followed from. */
-	function goBack(): void {
-		const fromLessonId = startGoingBack();
-		if (fromLessonId !== null) {
-			void goto(resolve('/lessons/[lessonId]', { lessonId: fromLessonId }));
+	/**
+	 * Switches to a layer remembered by Back / Forward, if it is one of this lesson's layers.
+	 * @param layerId - the remembered layer
+	 */
+	function restoreLayer(layerId: string): void {
+		const knownLayer = layers.find((layer) => layer.id === layerId);
+		if (knownLayer !== undefined) {
+			showLayer(knownLayer.id);
 		}
 	}
+
+	// The top bar's Back and Forward remember and restore this column's layer.
+	$effect(() => registerLayerKeeper({ read: () => activeLayerId, restore: restoreLayer }));
+
+	// The top bar's Back and Forward remember and restore this column's scroll position.
+	$effect(() => {
+		if (scrollArea === undefined) {
+			return;
+		}
+		return registerScrollArea(scrollArea);
+	});
 
 	const lessonNumber = $derived(place === null ? null : formatLessonNumber(place.lessonNumber));
 	const moduleTitle = $derived(place?.moduleTitle ?? lesson.module);
 </script>
 
-<!-- Default: a flexible column up to 640px. After a drag: exactly the dragged share. -->
+<!-- Default: a flexible column up to 640px. After a drag: exactly the dragged share.
+     Reading mode: the whole width, with the text kept to a readable column in the middle. -->
 <article
 	style:--lesson-share={widthShare === null ? undefined : `${widthShare}%`}
 	class={[
-		'flex h-full min-w-80 flex-col border-r bg-surface',
-		widthShare === null
-			? 'max-w-160 flex-[1_1_35rem] narrow:flex-[1_1_25rem]'
-			: 'flex-[0_0_var(--lesson-share)]'
+		'flex h-full min-w-80 flex-col bg-surface',
+		isReadingMode
+			? 'flex-1'
+			: widthShare === null
+				? 'max-w-160 flex-[1_1_35rem] border-r narrow:flex-[1_1_25rem]'
+				: 'flex-[0_0_var(--lesson-share)] border-r'
 	]}
 >
 	<!-- relative: screen-reader-only text (absolutely positioned) stays inside this scroll area
 	     instead of stretching the whole page. -->
 	<div
 		bind:this={scrollArea}
-		class="relative flex min-h-0 flex-1 flex-col gap-4.5 overflow-y-auto px-9 pt-7 pb-8"
+		class={[
+			'relative flex min-h-0 flex-1 flex-col gap-4.5 overflow-y-auto pt-7 pb-8',
+			isReadingMode ? 'reading-column' : 'px-9'
+		]}
 	>
-		{#if returnPoint !== null}
-			<BackBar fromTitle={returnPoint.fromTitle} onback={goBack} ondismiss={forgetReturnPoint} />
-		{/if}
 		<LessonHeader
 			title={lesson.title}
 			{lessonNumber}
 			{moduleTitle}
 			bookSection={lesson.bookSection}
 			bookUrl={lesson.bookUrl}
+			{isReadingMode}
+			{onReadingModeToggle}
 		/>
 
 		<LayerTabs {layers} {activeLayerId} {panelIdPrefix} onchange={showLayer} />
@@ -163,5 +154,17 @@
 	<LessonPager
 		previousLesson={place?.previousLesson ?? null}
 		nextLesson={place?.nextLesson ?? null}
+		{isReadingMode}
 	/>
 </article>
+
+<style>
+	/* Reading mode: side padding that keeps the text in a reading-column-width column in the middle of the
+	   window, and never less than the normal 36px. */
+	.reading-column {
+		padding-inline: max(
+			var(--space-8) + var(--space-1),
+			calc((100% - var(--reading-column-width)) / 2)
+		);
+	}
+</style>

@@ -23,7 +23,7 @@
 		<div
 			class={['flex flex-col gap-1.5 px-3.5 py-3', cell.isSunken && 'border-l bg-surface-sunken']}
 		>
-			<span class="type-caption text-ink-muted uppercase">{cell.label}</span>
+			<span class="type-caption text-ink-muted">{cell.label}</span>
 			<p class="lesson-lede type-body m-0">
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -- only our own bundled lesson files reach here -->
 				{@html renderInlineMarkdown(cell.markdown)}

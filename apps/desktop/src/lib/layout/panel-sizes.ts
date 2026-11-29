@@ -15,9 +15,6 @@ export const keyboardStep = 2;
 /** The lesson column's share of the lesson screen's width. */
 export const lessonColumnLimits: ShareLimits = { smallest: 25, largest: 70 };
 
-/** The terminal's share of the practice column's height. */
-export const terminalLimits: ShareLimits = { smallest: 25, largest: 80 };
-
 /**
  * Keeps a share between its limits.
  * @param share - any share, in percent

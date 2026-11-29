@@ -1,6 +1,6 @@
 <!--
   VisualizerSample.svelte
-  Dev gallery: the visualizer board with two made-up repos and a caption, so it can be
+  Dev gallery: the Files cards and history map with two made-up repos and a caption, so they can be
   checked without the desktop app. The first is the pilot's simple case (two commits, one
   staged file, one edited file, one new file). The second shows everything a branching or
   remote lesson can put on the board: two branches side by side, a remote-tracking branch, a
@@ -14,8 +14,9 @@
 		sampleCommit,
 		snapshotWith
 	} from '@gitremastered/course-engine/types/snapshot-samples';
-	import HistoryMap from '$lib/components/visualizer/HistoryMap.svelte';
-	import VisualizerBoard from '$lib/components/visualizer/VisualizerBoard.svelte';
+	import FilesView from '$lib/components/visualizer/FilesView.svelte';
+	import HistoryView from '$lib/components/visualizer/HistoryView.svelte';
+	import CaptionBar from '$lib/components/visualizer/CaptionBar.svelte';
 
 	const firstId = 'a1f3c9e'.padEnd(40, '0');
 	const secondId = '7bd20e4'.padEnd(40, '0');
@@ -96,17 +97,12 @@
 	};
 </script>
 
-<div class="flex h-120 flex-col">
-	<VisualizerBoard snapshot={sampleSnapshot} caption={sampleCaption}>
-		{#snippet history()}
-			<HistoryMap snapshot={sampleSnapshot} />
-		{/snippet}
-	</VisualizerBoard>
+<div class="flex h-120 flex-col rounded-large border bg-surface">
+	<FilesView snapshot={sampleSnapshot} lastCommandLine={sampleCaption.commandLine} />
+	<div class="min-h-0 flex-1 border-t"><HistoryView snapshot={sampleSnapshot} /></div>
+	<CaptionBar caption={sampleCaption} />
 </div>
-<div class="flex h-160 flex-col">
-	<VisualizerBoard snapshot={branchingSnapshot} caption={null}>
-		{#snippet history()}
-			<HistoryMap snapshot={branchingSnapshot} />
-		{/snippet}
-	</VisualizerBoard>
+<div class="flex h-160 flex-col rounded-large border bg-surface">
+	<FilesView snapshot={branchingSnapshot} />
+	<div class="min-h-0 flex-1 border-t"><HistoryView snapshot={branchingSnapshot} /></div>
 </div>

@@ -3,7 +3,8 @@
  * Pure functions that answer "where is the student?" from saved progress and the path files:
  * the lesson to continue, the lessons up next, how far along a path is, and which reading
  * layer is further. Home, the course map and the sidebar use them; none of them saves anything.
- * A lesson counts as done when its challenge is finished (the sidebar's ✓ uses the same rule).
+ * A lesson counts as done when its challenge is finished (the sidebar's inked station uses the
+ * same rule).
  */
 
 import type { BookPath } from '@gitremastered/course-engine/types/book-path';

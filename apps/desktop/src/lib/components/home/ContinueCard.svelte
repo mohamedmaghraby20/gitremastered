@@ -1,9 +1,9 @@
 <!--
   ContinueCard.svelte
-  "Pick up where you left off": the last opened lesson (number, module, source, title, lede,
-  layer marks: read layers, then Challenges and Quiz) with Continue lesson as the screen's one primary button, and the practice
-  repository's three areas beside it. Enter anywhere on the page also continues (the ⏎ key
-  on the button says so); the page handles that key.
+  The wide "continue" block: the last opened lesson (number box, module and Pro Git section,
+  title, lede), its layer progress as three bars, Continue lesson as the screen's one primary
+  button (the ⏎ key on it says Enter continues; the page handles that key), Open course map,
+  and the practice repository as one quiet line at the bottom.
 
   Inputs: card (the lesson's list card), furthestLayerId (deepest layer opened),
           snapshot (the practice repository, or null).
@@ -15,8 +15,8 @@
 	import type { RepoSnapshot } from '@gitremastered/course-engine/types/repo-snapshot';
 	import { renderInlineMarkdown } from '@gitremastered/course-engine/content/render-markdown';
 	import { buttonVariants } from '$lib/components/ui/button';
-	import LayerMarks from './LayerMarks.svelte';
-	import PracticePreview from './PracticePreview.svelte';
+	import LayerBars from './LayerBars.svelte';
+	import PracticeLine from './PracticeLine.svelte';
 
 	let {
 		card,
@@ -31,33 +31,31 @@
 
 <section
 	aria-label="Continue learning"
-	class="grid grid-cols-[repeat(auto-fit,minmax(20rem,1fr))] overflow-hidden rounded-medium border bg-surface"
+	class="flex min-w-0 flex-col gap-4 rounded-medium border bg-surface px-8 py-7"
 >
-	<div class="flex min-w-0 flex-col gap-3.5 px-8 py-7">
-		<div class="type-caption flex flex-wrap items-center gap-2 text-ink-muted uppercase">
-			{#if card.numberLabel !== null}
-				<span class="type-label-mono rounded-small border border-border-strong px-1.5 text-ink">
-					{card.numberLabel}
-				</span>
-			{/if}
-			{card.moduleTitle} · {card.sourceLabel}
-		</div>
-		<h2 class="type-h2 m-0">{card.title}</h2>
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -- the lede comes from our own content files -->
-		<p class="type-lede m-0 max-w-[52ch]">{@html renderInlineMarkdown(card.lede)}</p>
-		<LayerMarks {furthestLayerId} />
-		<div class="mt-1.5 flex flex-wrap gap-3">
-			<a
-				href={resolve('/lessons/[lessonId]', { lessonId: card.id })}
-				class={buttonVariants({ variant: 'primary' })}
-			>
-				Continue lesson
-				<kbd class="type-label-mono rounded-small border border-current px-1 opacity-75">⏎</kbd>
-			</a>
-			<a href={resolve('/course-map')} class={buttonVariants({ variant: 'secondary' })}>
-				Open course map
-			</a>
-		</div>
+	<div class="type-caption flex flex-wrap items-center gap-2 text-ink-muted">
+		{#if card.numberLabel !== null}
+			<span class="type-label-mono rounded-small border border-border-strong px-1.5 text-ink">
+				{card.numberLabel}
+			</span>
+		{/if}
+		{card.moduleTitle} · {card.sourceLabel}
 	</div>
-	<PracticePreview {snapshot} />
+	<h2 class="type-h2 m-0">{card.title}</h2>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- the lede comes from our own content files -->
+	<p class="type-lede m-0 max-w-[52ch]">{@html renderInlineMarkdown(card.lede)}</p>
+	<LayerBars {furthestLayerId} />
+	<div class="flex flex-wrap gap-3">
+		<a
+			href={resolve('/lessons/[lessonId]', { lessonId: card.id })}
+			class={buttonVariants({ variant: 'primary' })}
+		>
+			Continue lesson
+			<kbd class="type-label-mono rounded-small border border-current px-1 opacity-75">⏎</kbd>
+		</a>
+		<a href={resolve('/course-map')} class={buttonVariants({ variant: 'secondary' })}>
+			Open course map
+		</a>
+	</div>
+	<PracticeLine {snapshot} />
 </section>

@@ -48,7 +48,7 @@
 <div class="flex max-w-270 flex-col gap-7 px-12 pt-10 pb-12">
 	<div class="flex flex-wrap items-end justify-between gap-4">
 		<div class="flex flex-col gap-2">
-			<span class="type-caption text-ink-muted uppercase">
+			<span class="type-caption text-ink-muted">
 				{lessonCount}
 				{lessonCount === 1 ? 'lesson' : 'lessons'} · nothing is locked
 			</span>

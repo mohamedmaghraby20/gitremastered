@@ -1,8 +1,8 @@
 <!--
   QuizOption.svelte
   One answer: a lettered keycap (A–D) and the answer text, as a real button.
-  After checking, the right answer gets "✓ Right" and a wrong pick gets "✗ Wrong": icons and
-  words, never color alone.
+  After checking, the right answer says "Correct" (success border) and a wrong pick says
+  "Not quite" (danger border): words, never color alone.
 
   Inputs: letter, text, isPicked, mark ("right", "wrong" or null before checking),
           isLocked (true after checking, so the pick cannot change), onpick.
@@ -51,9 +51,9 @@
 		</span>
 		<span class="type-body flex-1">{text}</span>
 		{#if mark === 'right'}
-			<span class="type-small font-semibold text-success">✓ Right</span>
+			<span class="type-small font-semibold text-ink">Correct</span>
 		{:else if mark === 'wrong'}
-			<span class="type-small font-semibold text-danger">✗ Wrong</span>
+			<span class="type-small font-semibold text-danger">Not quite</span>
 		{/if}
 	</button>
 </li>

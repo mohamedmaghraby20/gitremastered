@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { markNextNavigationAsReplace } from '$lib/stores/navigation-history';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { buildPageTitle } from '$lib/app-info/page-title';
@@ -34,10 +35,14 @@
 		}))
 	]);
 
-	// Keeps the address in step with the box, so going back or reloading keeps the query.
+	/*
+	 * Keeps the address in step with the box, so going back or reloading keeps the query. The
+	 * address is replaced, not added, so the top bar's Back history is told to replace too.
+	 */
 	$effect(() => {
 		const searchAddress = `${resolve('/search')}?q=${encodeURIComponent(query)}`;
 		if (page.url.searchParams.get('q') !== query) {
+			markNextNavigationAsReplace();
 			// eslint-disable-next-line svelte/no-navigation-without-resolve -- built from resolve()
 			void goto(searchAddress, { replaceState: true, keepFocus: true, noScroll: true });
 		}

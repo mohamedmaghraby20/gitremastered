@@ -18,6 +18,7 @@ export type StationData = {
 	remoteBranchNames: string[]; // remote-tracking branches pointing here, like origin/main
 	tagNames: string[]; // tags pointing here
 	isHead: boolean; // HEAD ("you are here") points here
+	headBranchName: string | null; // the branch HEAD goes through, when HEAD is here on a branch
 	isHeadDetached: boolean; // HEAD points straight at this commit, not through a branch
 	isNextCommit: boolean; // the faded station for the commit you have not made yet
 	isUnreachable: boolean; // no branch, tag or HEAD reaches it (after an amend or a reset)
@@ -42,10 +43,10 @@ export type PlacedStation = Station & { x: number; y: number };
 export const nextCommitId = 'next-commit';
 
 /** Every station's box size. The labels' area and the ring have fixed heights (CommitStation). */
-export const stationSize = { width: 112, height: 124 };
+export const stationSize = { width: 76, height: 60 };
 
 /** How far apart stations sit: from one column to the next, and from one lane to the next. */
-export const stationStep = { column: 152, lane: 140 };
+export const stationStep = { column: 96, lane: 72 };
 
 /** Branch names that count as the main line, which gets the top row. */
 const mainBranchNames = ['main', 'master'];
@@ -66,6 +67,10 @@ export function buildHistoryGraph(snapshot: RepoSnapshot): HistoryGraph {
 			remoteBranchNames: branchNamesOn(snapshot, commit.id, true),
 			tagNames: snapshot.tags.filter((tag) => tag.commitId === commit.id).map((tag) => tag.name),
 			isHead: commit.id === headCommitId,
+			headBranchName:
+				commit.id === headCommitId && snapshot.head.kind === 'branch'
+					? snapshot.head.branchName
+					: null,
 			isHeadDetached: commit.id === headCommitId && snapshot.head.kind === 'detached',
 			isNextCommit: false,
 			isUnreachable: !commit.isReachable
@@ -84,11 +89,12 @@ export function buildHistoryGraph(snapshot: RepoSnapshot): HistoryGraph {
 		id: nextCommitId,
 		data: {
 			shortId: '',
-			message: 'your next commit',
+			message: 'next commit',
 			branchNames: [],
 			remoteBranchNames: [],
 			tagNames: [],
 			isHead: false,
+			headBranchName: null,
 			isHeadDetached: false,
 			isNextCommit: true,
 			isUnreachable: false
