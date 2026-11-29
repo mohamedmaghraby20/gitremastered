@@ -51,19 +51,19 @@
 	--type-h1-family: var(--font-mono);
 	--type-h1-size: 32px;
 	--type-h1-line-height: 40px;
-	--type-h1-weight: 700;
+	--type-h1-weight: 500;
 	--type-h1-tracking: -0.02em;
 	--type-h1-style: normal;
 	--type-h2-family: var(--font-mono);
 	--type-h2-size: 22px;
 	--type-h2-line-height: 30px;
-	--type-h2-weight: 700;
+	--type-h2-weight: 500;
 	--type-h2-tracking: -0.01em;
 	--type-h2-style: normal;
 	--type-h3-family: var(--font-mono);
 	--type-h3-size: 16px;
 	--type-h3-line-height: 24px;
-	--type-h3-weight: 700;
+	--type-h3-weight: 500;
 	--type-h3-tracking: normal;
 	--type-h3-style: normal;
 	--type-lede-family: var(--font-serif);
@@ -97,11 +97,17 @@
 	--type-small-tracking: normal;
 	--type-small-style: normal;
 	--type-caption-family: var(--font-sans);
-	--type-caption-size: 12px;
+	--type-caption-size: 13px;
 	--type-caption-line-height: 16px;
-	--type-caption-weight: 600;
-	--type-caption-tracking: 0.06em;
+	--type-caption-weight: 500;
+	--type-caption-tracking: 0.01em;
 	--type-caption-style: normal;
+	--type-label-small-family: var(--font-sans);
+	--type-label-small-size: 10px;
+	--type-label-small-line-height: 14px;
+	--type-label-small-weight: 400;
+	--type-label-small-tracking: normal;
+	--type-label-small-style: normal;
 	--type-button-family: var(--font-sans);
 	--type-button-size: 14px;
 	--type-button-line-height: 20px;
@@ -126,6 +132,12 @@
 	--type-label-mono-weight: 500;
 	--type-label-mono-tracking: normal;
 	--type-label-mono-style: normal;
+	--type-label-mono-small-family: var(--font-mono);
+	--type-label-mono-small-size: 10px;
+	--type-label-mono-small-line-height: 14px;
+	--type-label-mono-small-weight: 400;
+	--type-label-mono-small-tracking: normal;
+	--type-label-mono-small-style: normal;
 	--space-1: 4px;
 	--space-2: 8px;
 	--space-3: 12px;
@@ -303,6 +315,15 @@
 	font-style: var(--type-caption-style);
 }
 
+.type-label-small {
+	font-family: var(--type-label-small-family);
+	font-size: var(--type-label-small-size);
+	line-height: var(--type-label-small-line-height);
+	font-weight: var(--type-label-small-weight);
+	letter-spacing: var(--type-label-small-tracking);
+	font-style: var(--type-label-small-style);
+}
+
 .type-button {
 	font-family: var(--type-button-family);
 	font-size: var(--type-button-size);
@@ -337,4 +358,13 @@
 	font-weight: var(--type-label-mono-weight);
 	letter-spacing: var(--type-label-mono-tracking);
 	font-style: var(--type-label-mono-style);
+}
+
+.type-label-mono-small {
+	font-family: var(--type-label-mono-small-family);
+	font-size: var(--type-label-mono-small-size);
+	line-height: var(--type-label-mono-small-line-height);
+	font-weight: var(--type-label-mono-small-weight);
+	letter-spacing: var(--type-label-mono-small-tracking);
+	font-style: var(--type-label-mono-small-style);
 }
