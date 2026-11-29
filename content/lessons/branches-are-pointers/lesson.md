@@ -62,7 +62,7 @@ $ git branch
 
 One branch, `main`. The `*` marks the branch you are on.
 
-The history map on the right shows the same thing: the `branch main` tag sits on the newest station.
+The history map on the right shows the same thing: the `main` label sits on the newest station.
 
 ### Create a branch with `git branch`
 
@@ -76,7 +76,7 @@ answer: "Still on main, and the same number of commits as before. The command on
 :::
 
 :::try-it
-1. Run `git branch testing`. Git prints nothing. In the picture, a second tag, `branch testing`, appears on the newest station, next to `branch main`. No new station appears.
+1. Run `git branch testing`. Git prints nothing. In the picture, a second label, `testing`, appears on the newest station, next to the `main` label. No new station appears.
 2. Run `git branch`. Git lists `main` and `testing`. The `*` is still in front of `main`: you did not move.
 3. Run `git status`. The first line still says `On branch main`, and the working tree is as it was. No file changed.
 :::
@@ -110,7 +110,7 @@ head: main
 
 Two labels now sit on one commit. Git needs to know which of them you are working on, and it keeps one more pointer for that: [HEAD](term:head).
 
-HEAD is Git's "you are here" marker. It points at a branch: the one you are on. In the picture it is the yellow `HEAD · you` pin.
+HEAD is Git's "you are here" marker. It points at a branch: the one you are on. In the picture it is the `HEAD → main` text above the newest commit, with a soft yellow glow on that commit.
 
 You have seen `git log --oneline` in "Read the commit history". It also prints the labels, in brackets, next to the commit they point at:
 
@@ -141,7 +141,7 @@ answer: "Where it was: on the older commit. Only main moves to the new commit, b
 
 :::try-it
 1. Create a file: `echo "Passport, charger" > packing.txt`.
-2. Run `git add packing.txt`, then `git commit -m "Add packing list"`. In the picture, a new station appears. The `branch main` tag and the `HEAD · you` pin move onto it. The `branch testing` tag stays behind on the station before.
+2. Run `git add packing.txt`, then `git commit -m "Add packing list"`. In the picture, a new station appears. HEAD and the `main` label move onto it. The `testing` label stays behind on the station before.
 3. Run `git log --oneline`. The brackets have split: `HEAD -> main` on the new commit, `testing` on the older one.
 :::
 

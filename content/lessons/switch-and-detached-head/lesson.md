@@ -53,10 +53,10 @@ answer: "No. `main` never had that file, so Git removes it from the folder. It i
 :::
 
 :::try-it
-1. Run `git switch -c ideas`. Git prints `Switched to a new branch 'ideas'`, and the prompt now reads `project (ideas) $`. In the picture, a `branch ideas` tag appears on the same station as `branch main`.
-2. Create a file and commit it: `echo "Sell gift cards" > ideas.txt`, then `git add ideas.txt`, then `git commit -m "Add ideas list"`. In the picture, a new station appears. The `branch ideas` tag and the `HEAD · you` pin move onto it; `branch main` stays behind.
+1. Run `git switch -c ideas`. Git prints `Switched to a new branch 'ideas'`, and the prompt now reads `project (ideas) $`. In the picture, an `ideas` label appears on the same station as the `main` label, and the text above it reads `HEAD → ideas`.
+2. Create a file and commit it: `echo "Sell gift cards" > ideas.txt`, then `git add ideas.txt`, then `git commit -m "Add ideas list"`. In the picture, a new station appears. HEAD and the `ideas` label move onto it; the `main` label stays behind.
 3. Run `ls`. You see `README.md`, `app.js`, `ideas.txt` and `login.js`.
-4. Run `git switch main`, then `ls` again. The file `ideas.txt` is gone from the folder, because `main` does not have it. In the picture, the `HEAD · you` pin jumps back to the station with `branch main`.
+4. Run `git switch main`, then `ls` again. The file `ideas.txt` is gone from the folder, because `main` does not have it. In the picture, HEAD jumps back to the station with the `main` label, and the text reads `HEAD → main`.
 5. Run `git switch -`. The `-` means "the branch I was on before", so you are on `ideas` again. Run `ls`: the file `ideas.txt` is back.
 :::
 
@@ -111,7 +111,7 @@ Both branches still share commits A and B. After B, each went its own way, and n
 
 :::try-it
 1. Run `git switch main`.
-2. Create a file and commit it: `echo "Call the bank" > todo.txt`, then `git add todo.txt`, then `git commit -m "Add todo list"`. In the picture, the new station appears on the top row with `branch main`, and the `ideas` station moves to a row below. Press "Expand" on the History panel to see both rows large.
+2. Create a file and commit it: `echo "Call the bank" > todo.txt`, then `git add todo.txt`, then `git commit -m "Add todo list"`. In the picture, the new station appears on the top row with the `main` label, and the `ideas` station moves to a row below. Press "Expand" on the History panel to see both rows large.
 3. Run `git log --oneline --graph --all`. Git draws the same split in text.
 :::
 
@@ -224,10 +224,10 @@ There are two exits, and you pick by what you did there:
 | Made commits you want to keep | `git switch -c <name>`: a new branch starts right here and holds them |
 
 :::try-it
-1. Run `git switch main`, then `git switch --detach HEAD~1`. Git prints `HEAD is now at …` with the commit "Add app". The prompt shows the commit in brackets, like `project ((d18f96a...)) $`. In the picture, the pin reads `HEAD · detached` and sits on a station with no branch tag of its own.
+1. Run `git switch main`, then `git switch --detach HEAD~1`. Git prints `HEAD is now at …` with the commit "Add app". The prompt shows the commit in brackets, like `project ((d18f96a...)) $`. In the picture, the text above that station reads just `HEAD`, and the station has no branch label of its own.
 2. Run `ls`. The file `todo.txt` is gone: this commit is older than it.
-3. Make a commit here: `echo "try" > experiment.txt`, then `git add experiment.txt`, then `git commit -m "Try an experiment"`. Git answers `[detached HEAD …] Try an experiment`. In the picture, a new station appears with the `HEAD · detached` pin and no branch tag.
-4. Keep it: run `git switch -c experiment`. In the picture, a `branch experiment` tag appears on that station and the pin reads `HEAD · you` again. The commit is safe.
+3. Make a commit here: `echo "try" > experiment.txt`, then `git add experiment.txt`, then `git commit -m "Try an experiment"`. Git answers `[detached HEAD …] Try an experiment`. In the picture, a new station appears with just `HEAD` above it and no branch label.
+4. Keep it: run `git switch -c experiment`. In the picture, an `experiment` label appears on that station and the text reads `HEAD → experiment`. The commit is safe.
 5. Run `git switch main` to go back.
 :::
 

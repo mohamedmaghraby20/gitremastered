@@ -114,7 +114,7 @@ Date:   Fri Nov 27 01:02:24 2026 +0300
 
 :::try-it
 1. Run `git log --oneline`. Git lists three commits, with "Add checkout" on top.
-2. Look at the history map. After the "Add checkout" station, which carries the `branch main` tag and the `HEAD · you` pin, two faded, dashed stations follow: "Add search box" and "Show search results", each marked `no branch` with its short ID. Those are the commits the reset left behind.
+2. Look at the history map. After the "Add checkout" station, which carries `HEAD → main`, two faded, dashed stations follow: "Add search box" and "Show search results", each marked `no branch` with its short ID. Those are the commits the reset left behind.
 3. Run `git reflog`. Git prints six lines. The IDs on the lines `HEAD@{1}` and `HEAD@{2}` are the same short IDs you see on the two faded stations.
 :::
 
@@ -136,9 +136,9 @@ Pro Git uses the first way, with a branch it names `recover-branch`. It is the c
 First, make two commits and lose them. Use a file of your own, so the shop files stay as they are.
 
 :::try-it
-1. Run `echo "idea one" > ideas.txt`, then `git add ideas.txt`, then `git commit -m "Add ideas"`. On the map, a new station appears after "Add checkout" and takes the `branch main` tag. The two faded search stations stay on the map.
+1. Run `echo "idea one" > ideas.txt`, then `git add ideas.txt`, then `git commit -m "Add ideas"`. On the map, a new station appears after "Add checkout" and takes the `main` label. The two faded search stations stay on the map.
 2. Run `echo "idea two" >> ideas.txt`, then `git commit -am "More ideas"`. A second station appears, and `main` moves onto it.
-3. Run `git reset --hard HEAD~2`. Git prints "HEAD is now at …" with "Add checkout". On the map, `main` and the HEAD pin jump back, and your two stations turn faded and dashed. Run `ls`: the file `ideas.txt` is gone from the folder.
+3. Run `git reset --hard HEAD~2`. Git prints "HEAD is now at …" with "Add checkout". On the map, HEAD and the `main` label jump back, and your two stations turn faded and dashed. Run `ls`: the file `ideas.txt` is gone from the folder.
 4. Run `git reflog -4` (the number limits the list to the four newest lines). The line `HEAD@{1}` reads `commit: More ideas`. Its ID is the one to rescue.
 :::
 
@@ -160,9 +160,9 @@ answer: "Neither. `git branch` only adds a label. The two stations turn solid be
 :::
 
 :::try-it
-1. Run `git branch recover-branch` followed by your ID of "More ideas", for example `git branch recover-branch 683034f`. Git prints nothing. On the map, a `branch recover-branch` tag appears on the "More ideas" station, and both of your stations turn solid again. The `branch main` tag does not move.
+1. Run `git branch recover-branch` followed by your ID of "More ideas", for example `git branch recover-branch 683034f`. Git prints nothing. On the map, a `recover-branch` label appears on the "More ideas" station, and both of your stations turn solid again. The `main` label does not move.
 2. Run `git log --oneline recover-branch`. Git lists five commits, with "More ideas" and "Add ideas" on top. They are reachable again.
-3. Now the second way. Run `git reset --hard` followed by the same ID. Git prints "HEAD is now at …" with "More ideas". On the map, `main` and the HEAD pin jump forward onto that station. Run `ls`: `ideas.txt` is back.
+3. Now the second way. Run `git reset --hard` followed by the same ID. Git prints "HEAD is now at …" with "More ideas". On the map, HEAD and the `main` label jump forward onto that station. Run `ls`: `ideas.txt` is back.
 4. The extra label has done its job. Run `git branch -d recover-branch`. The tag disappears; the stations stay solid, because `main` reaches them.
 :::
 
@@ -208,7 +208,7 @@ HEAD is now at 683034f More ideas
 
 :::try-it
 1. Run `git reset --hard HEAD~2` once more. On the map, `main` jumps back to "Add checkout" and your two stations turn faded again.
-2. Run `git reset --hard ORIG_HEAD`. Git prints "HEAD is now at …" with "More ideas". On the map, `main` and the HEAD pin are back on that station, and both stations are solid.
+2. Run `git reset --hard ORIG_HEAD`. Git prints "HEAD is now at …" with "More ideas". On the map, HEAD and the `main` label are back on that station, and both stations are solid.
 :::
 
 `ORIG_HEAD` holds one position only. `git merge`, `git rebase` and the next `git reset` overwrite it. When in doubt, read the reflog: it keeps every position.
@@ -237,8 +237,8 @@ $ git reflog -4
 Two kinds of line help here. A `commit:` line shows a commit made on the branch. A `checkout: moving from try-banner to main` line marks the moment you left the branch (Git writes `checkout` for `git switch` too), so the line just under it is where the branch stood.
 
 :::try-it
-1. Run `git switch -c try-banner`, then `echo "<h1>Sale</h1>" > banner.html`, then `git add banner.html`, then `git commit -m "Try a banner"`. On the map, a new station appears with the `branch try-banner` tag and the HEAD pin.
-2. Run `git switch main`, then `git branch -D try-banner`. Git prints "Deleted branch try-banner (was …)". On the map, the `branch try-banner` tag disappears and the "Try a banner" station turns faded, marked `no branch`.
+1. Run `git switch -c try-banner`, then `echo "<h1>Sale</h1>" > banner.html`, then `git add banner.html`, then `git commit -m "Try a banner"`. On the map, a new station appears with `HEAD → try-banner` above it.
+2. Run `git switch main`, then `git branch -D try-banner`. Git prints "Deleted branch try-banner (was …)". On the map, the `try-banner` label disappears and the "Try a banner" station turns faded, marked `no branch`.
 3. Run `git reflog -4` and copy the ID on the line `commit: Try a banner`. It is the same ID as in the "Deleted branch" message.
 4. Run `git branch try-banner` followed by that ID. On the map, the tag is back on the station and the station is solid again. Run `git branch`: Git lists `main` and `try-banner`.
 :::

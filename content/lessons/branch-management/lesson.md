@@ -85,7 +85,7 @@ answer: "`--merged` prints add-search, fix-footer and main itself. `--no-merged`
 :::try-it
 1. Run `git branch --merged`. Git lists `add-search`, `fix-footer` and `* main`. The branch you are on is always in this list: it is trivially merged into itself.
 2. Run `git branch --no-merged`. Git lists only `new-checkout`: it holds the commit "Start new checkout", which `main` does not have.
-3. Look at the picture and press "Expand" on the History panel to see every row. The `branch fix-footer` and `branch add-search` tags sit on stations that lie behind the `branch main` tag: main's history passes through them. The `branch new-checkout` tag sits on a station after `main`, which main has not reached.
+3. Look at the picture and press "Expand" on the History panel to see every row. The `fix-footer` and `add-search` labels sit on stations that lie behind the `main` label: main's history passes through them. The `new-checkout` label sits on a station after `main`, which main has not reached.
 :::
 
 ```console
@@ -124,9 +124,9 @@ Git names the commit the branch pointed at (`was eb008b7`). Keep that in mind; i
 Practise on a branch of your own, so the shop's branches stay as they are for the challenges at the end of this lesson.
 
 :::try-it
-1. Create a branch: `git branch scratch-idea`. In the picture, a `branch scratch-idea` tag appears on the same station as `branch main`.
+1. Create a branch: `git branch scratch-idea`. In the picture, a `scratch-idea` label appears on the same station as the `main` label.
 2. Run `git branch --merged`. The new branch `scratch-idea` is in the list. It has no commits of its own, so everything on it is already in `main`.
-3. Run `git branch -d scratch-idea`. Git prints "Deleted branch scratch-idea (was …)" with a commit ID. In the picture, the `branch scratch-idea` tag disappears. No station changes: the commit it pointed at is still reached by `main`.
+3. Run `git branch -d scratch-idea`. Git prints "Deleted branch scratch-idea (was …)" with a commit ID. In the picture, the `scratch-idea` label disappears. No station changes: the commit it pointed at is still reached by `main`.
 :::
 
 What stays the same matters here. Deleting a merged branch removes one name. Every commit, every file and the merge commit that joined the work are untouched.
@@ -153,10 +153,10 @@ hint: If you are sure you want to delete it, run 'git branch -D try-colors'
 `git branch -D <name>` (capital D) deletes the branch anyway. Use it for work you have decided to abandon, like an experiment that failed.
 
 :::try-it
-1. Make a branch with one commit: `git switch -c try-colors`, then `echo "blue" > colors.txt`, `git add colors.txt` and `git commit -m "Try new colors"`. In the picture, a new station appears with the `branch try-colors` tag and the `HEAD · you` pin on it.
-2. Go back: `git switch main`. The `HEAD · you` pin returns to the station with `branch main`.
+1. Make a branch with one commit: `git switch -c try-colors`, then `echo "blue" > colors.txt`, `git add colors.txt` and `git commit -m "Try new colors"`. In the picture, a new station appears with `HEAD → try-colors` above it.
+2. Go back: `git switch main`. HEAD returns to the station with the `main` label, and the text reads `HEAD → main` again.
 3. Run `git branch -d try-colors`. Git refuses with "not fully merged". Nothing changes in the picture.
-4. Run `git branch -D try-colors`. Git prints "Deleted branch try-colors (was …)". In the picture, the `branch try-colors` tag disappears, and the station "Try new colors" turns faded and dashed, marked `no branch`: the commit still exists, but no branch reaches it.
+4. Run `git branch -D try-colors`. Git prints "Deleted branch try-colors (was …)". In the picture, the `try-colors` label disappears, and the station "Try new colors" turns faded and dashed, marked `no branch`: the commit still exists, but no branch reaches it.
 :::
 
 :::careful
@@ -180,7 +180,7 @@ $ git branch
 * main
 ```
 
-Git prints nothing on success. In the picture, the tag on that station now reads `branch checkout-page`.
+Git prints nothing on success. In the picture, the label on that station now reads `checkout-page`.
 
 Rename a branch only while it lives on your computer alone. Pro Git puts it plainly: do not rename branches that other people are still using. Once a branch is shared on a server, teammates and tools know it by its old name.
 

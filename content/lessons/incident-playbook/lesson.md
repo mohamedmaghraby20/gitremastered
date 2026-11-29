@@ -39,7 +39,7 @@ The practice project on the right is a small shop app with five commits on `main
 :::try-it
 1. Run `git status`. Git answers `On branch main` and `nothing to commit, working tree clean`: no operation is waiting and no uncommitted work is at risk.
 2. Run `git log --oneline --graph --all`. Git lists five commits in one straight line, newest first, with "Add search results page" on top.
-3. Run `git branch backup-main`. Git prints nothing. In the picture, a `branch backup-main` tag appears on the same station as `branch main`.
+3. Run `git branch backup-main`. Git prints nothing. In the picture, a `backup-main` label appears on the same station as the `main` label.
 4. Run `git branch`. Both names are listed, and the star marks `main`, the branch you are still on.
 :::
 
@@ -106,10 +106,10 @@ answer: "Nothing is lost: the branch `wishlist` still points at the commit. You 
 :::
 
 :::try-it
-1. Make the mistake. Run `echo "Wishlist: coming soon" > wishlist.txt`, then `git add wishlist.txt`, then `git commit -m "Add wishlist"`. In the picture, a new station appears and the `branch main` tag moves onto it. The `branch backup-main` tag stays behind.
-2. Run `git branch wishlist`. In the picture, a `branch wishlist` tag appears next to `branch main` on the newest station.
+1. Make the mistake. Run `echo "Wishlist: coming soon" > wishlist.txt`, then `git add wishlist.txt`, then `git commit -m "Add wishlist"`. In the picture, a new station appears and the `main` label moves onto it. The `backup-main` label stays behind.
+2. Run `git branch wishlist`. In the picture, a `wishlist` label appears next to the `main` label on the newest station.
 3. Run `git status`. It says `working tree clean`, so a hard reset has nothing uncommitted to destroy.
-4. Run `git reset --hard HEAD~1`. Git prints `HEAD is now at …` with "Add search results page". In the picture, the `branch main` tag and the `HEAD · you` pin step back one station. The "Add wishlist" station stays solid, because `branch wishlist` is still on it.
+4. Run `git reset --hard HEAD~1`. Git prints `HEAD is now at …` with "Add search results page". In the picture, HEAD and the `main` label step back one station. The "Add wishlist" station stays solid, because the `wishlist` label is still on it.
 5. Run `git log --oneline --graph --all`. "Add wishlist" is the top line, and it now belongs to `wishlist` alone.
 :::
 
@@ -241,10 +241,10 @@ $ git reflog -4
 Read it from the bottom of the rebase upwards. The line `rebase (start)` is where the rebase began. The line right below it, `1015164`, is where you were just before. That is the ID to reset to: `git reset --hard 1015164`.
 
 :::try-it
-1. Give `main` a new commit. Run `echo "Contact: shop@example.com" > contact.txt`, then `git add contact.txt`, then `git commit -m "Add contact page"`. In the picture, a new station appears on the top row with `branch main`, and the "Add wishlist" station moves to a row below.
+1. Give `main` a new commit. Run `echo "Contact: shop@example.com" > contact.txt`, then `git add contact.txt`, then `git commit -m "Add contact page"`. In the picture, a new station appears on the top row with the `main` label, and the "Add wishlist" station moves to a row below.
 2. Run `git switch wishlist`, then `git log --oneline -1`. Note the ID in front of "Add wishlist".
-3. Run `git rebase main`. Git prints `Successfully rebased and updated refs/heads/wishlist.` In the picture, a new "Add wishlist" station appears after "Add contact page" with the `branch wishlist` tag on it. The old "Add wishlist" station turns faded and dashed: no branch reaches it.
-4. Pretend that was a mistake. Run `git reset --hard ORIG_HEAD`. Git prints `HEAD is now at …` with the ID you noted in step 2. In the picture, the `branch wishlist` tag jumps back to the old station, which turns solid again, and the copy turns faded.
+3. Run `git rebase main`. Git prints `Successfully rebased and updated refs/heads/wishlist.` In the picture, a new "Add wishlist" station appears after "Add contact page" with the `wishlist` label on it. The old "Add wishlist" station turns faded and dashed: no branch reaches it.
+4. Pretend that was a mistake. Run `git reset --hard ORIG_HEAD`. Git prints `HEAD is now at …` with the ID you noted in step 2. In the picture, the `wishlist` label jumps back to the old station, which turns solid again, and the copy turns faded.
 5. Run `git reflog -5`. The top line is your reset, `reset: moving to ORIG_HEAD`, and the rebase lines are below it.
 :::
 
@@ -322,7 +322,7 @@ head: main
 :::try-it
 1. Run `git switch main`, then `git merge --no-edit wishlist`. Git prints `Merge made by the 'ort' strategy.` In the picture, a station `Merge branch 'wishlist'` appears on the top row, and tracks from both rows run into it.
 2. Run `git revert HEAD`. Git refuses: `is a merge but no -m option was given`. Nothing changed.
-3. Run `git revert --no-edit -m 1 HEAD`. In the picture, one more station appears, `Revert "Merge branch 'wishlist'"`, and the `branch main` tag moves onto it. The merge station stays where it is.
+3. Run `git revert --no-edit -m 1 HEAD`. In the picture, one more station appears, `Revert "Merge branch 'wishlist'"`, and the `main` label moves onto it. The merge station stays where it is.
 4. Run `ls`. The file `wishlist.txt` is gone from `main`. Run `git log --oneline --graph -5`: the merge and its revert are both listed.
 :::
 

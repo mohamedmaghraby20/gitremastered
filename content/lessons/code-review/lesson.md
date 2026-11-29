@@ -171,8 +171,8 @@ answer: "No. A checkout only brings commits to your computer and moves HEAD. The
 :::
 
 :::try-it
-1. Run `git switch main`. In the picture, the `HEAD · you` pin moves to the station "Start the bakery guide", and the file `allergens.txt` leaves your working tree: `main` does not have it yet.
-2. Run `gh pr checkout add-allergens`. Git prints "Switched to branch 'add-allergens'". You had this branch already, because the pull request is your own, so nothing is fetched. In the picture, the `HEAD · you` pin moves back onto the station "Add an allergen list".
+1. Run `git switch main`. In the picture, `HEAD → main` moves to the station "Start the bakery guide", and the file `allergens.txt` leaves your working tree: `main` does not have it yet.
+2. Run `gh pr checkout add-allergens`. Git prints "Switched to branch 'add-allergens'". You had this branch already, because the pull request is your own, so nothing is fetched. In the picture, `HEAD → add-allergens` moves back onto the station "Add an allergen list".
 3. Run `git log --oneline main..HEAD`. One line appears: the commit "Add an allergen list". That is everything this pull request adds.
 4. Run `cat allergens.txt`. You are now reading the file itself, as it would be after the merge. This is the moment to run a project's tests, when it has any.
 :::

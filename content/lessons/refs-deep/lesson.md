@@ -64,7 +64,7 @@ Look at the last line. Three refs hold a commit, but `refs/tags/v1.0` holds some
 
 :::try-it
 1. Run `find .git/refs -type f`. Git's storage shows four files: one branch, one record of a branch on the server, and two tags.
-2. Run `cat .git/refs/heads/main`. You get one 40-character ID, the commit with the `branch main` tag on the history map.
+2. Run `cat .git/refs/heads/main`. You get one 40-character ID, the commit with the `main` label on the history map.
 3. Run `git for-each-ref`. The same four names, each with its ID and type. In the picture, nothing moves: you only looked.
 :::
 
@@ -127,7 +127,7 @@ For daily work, `git branch` and `git switch -c` are the right tools. `update-re
 
 :::try-it
 1. Run `git log --oneline` and note the ID next to "Add menu".
-2. Run `git update-ref refs/heads/scratch` followed by that ID. Git prints nothing. On the history map, a `branch scratch` tag appears on the "Add menu" station; the `HEAD · you` pin stays on `main`.
+2. Run `git update-ref refs/heads/scratch` followed by that ID. Git prints nothing. On the history map, a `scratch` label appears on the "Add menu" station; HEAD stays on `main`.
 3. Run `cat .git/refs/heads/scratch`. The file holds the full ID of "Add menu".
 4. Run `git branch`. Git lists `main` (with a star, you are on it) and `scratch`. Keep `scratch`: the next Try-it uses it.
 :::
@@ -197,10 +197,10 @@ answer: "It lists hours.txt as a new file that is staged. HEAD now says you are 
 
 :::try-it
 1. Run `git symbolic-ref HEAD`. Git prints `refs/heads/main`.
-2. Run `git symbolic-ref HEAD refs/heads/scratch`. Git prints nothing. In the picture, the `HEAD · you` pin jumps onto the "Add menu" station, next to `branch scratch`.
+2. Run `git symbolic-ref HEAD refs/heads/scratch`. Git prints nothing. In the picture, HEAD jumps onto the "Add menu" station, and the text above it reads `HEAD → scratch`.
 3. Run `git status`. Git says `On branch scratch` and lists `new file:   hours.txt` under "Changes to be committed", although you staged nothing. The predict box above says why.
-4. Put HEAD back: `git symbolic-ref HEAD refs/heads/main`. The pin returns to the newest station, and `git status` reports a clean working tree again.
-5. Delete your branch: `git update-ref -d refs/heads/scratch`. The `branch scratch` tag leaves the history map.
+4. Put HEAD back: `git symbolic-ref HEAD refs/heads/main`. HEAD returns to the newest station, and `git status` reports a clean working tree again.
+5. Delete your branch: `git update-ref -d refs/heads/scratch`. The `scratch` label leaves the history map.
 :::
 
 So when is writing HEAD this way the right thing? Rarely, and mostly in two places:
@@ -237,10 +237,10 @@ No `ref:` in the file, only an ID. HEAD is now an ordinary ref that holds a comm
 This also explains the risk of that state. A commit you make now writes its ID into `.git/HEAD` itself, because there is no branch file to write to. Switch away, HEAD gets a new value, and no ref holds the commit any more.
 
 :::try-it
-1. Run `git switch --detach v0.9`. Git prints `HEAD is now at …` with the commit "Add menu". In the picture, the pin reads `HEAD · detached` and sits on the "Add menu" station.
+1. Run `git switch --detach v0.9`. Git prints `HEAD is now at …` with the commit "Add menu". In the picture, the text above the "Add menu" station reads just `HEAD`, with no branch name.
 2. Run `cat .git/HEAD`. The file holds a 40-character ID and no `ref:`.
 3. Run `git symbolic-ref HEAD`. Git answers `fatal: ref HEAD is not a symbolic ref`: HEAD holds a commit, not a branch.
-4. Run `git switch main`. The pin reads `HEAD · you` again, and `cat .git/HEAD` prints `ref: refs/heads/main`.
+4. Run `git switch main`. The text reads `HEAD → main` again, and `cat .git/HEAD` prints `ref: refs/heads/main`.
 :::
 
 ### Tags on disk: two kinds, two shapes

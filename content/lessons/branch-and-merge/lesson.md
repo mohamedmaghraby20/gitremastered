@@ -98,10 +98,10 @@ Two things stay the same, and both matter. No commit is created. And no commit i
 Try it on a branch of your own:
 
 :::try-it
-1. Run `git switch -c try-hours`. Git makes a branch named `try-hours` and switches to it. In the picture, a `branch try-hours` tag appears on the same station as `branch main`, and the `HEAD · you` pin now belongs to it.
-2. Create a file and commit it: `echo "Open 9 to 5" > hours.txt`, then `git add hours.txt`, then `git commit -m "Add opening hours"`. In the picture, a new station appears and the `branch try-hours` tag moves onto it. The `branch main` tag stays behind.
+1. Run `git switch -c try-hours`. Git makes a branch named `try-hours` and switches to it. In the picture, a `try-hours` label appears on the same station as the `main` label, and the text above it now reads `HEAD → try-hours`.
+2. Create a file and commit it: `echo "Open 9 to 5" > hours.txt`, then `git add hours.txt`, then `git commit -m "Add opening hours"`. In the picture, a new station appears and the `try-hours` label moves onto it. The `main` label stays behind.
 3. Run `git switch main`, then `ls`. The file `hours.txt` is gone from your folder: it exists only on `try-hours` so far.
-4. Run `git merge try-hours`. Git prints `Fast-forward`. In the picture, the `branch main` tag and the `HEAD · you` pin move onto the `Add opening hours` station. No new station appears.
+4. Run `git merge try-hours`. Git prints `Fast-forward`. In the picture, HEAD and the `main` label move onto the `Add opening hours` station. No new station appears.
 5. Run `ls` again. The file `hours.txt` is back, because `main` now points at the commit that holds it.
 :::
 
@@ -129,7 +129,7 @@ $ git branch -d try-hours
 Deleted branch try-hours (was 4dd0424).
 ```
 
-`git branch -d` deletes a branch only when its work is already merged, so it cannot lose commits. Run it now for `try-hours`. In the picture, the `branch try-hours` tag disappears and its station stays. The next lesson, [List, delete and rename branches](lesson:branch-management), covers the other ways to delete and tidy branches.
+`git branch -d` deletes a branch only when its work is already merged, so it cannot lose commits. Run it now for `try-hours`. In the picture, the `try-hours` label disappears and its station stays. The next lesson, [List, delete and rename branches](lesson:branch-management), covers the other ways to delete and tidy branches.
 
 ### When both branches moved: a merge commit
 
@@ -183,9 +183,9 @@ answer: "Both: the changed index.html and the new menu.txt. One new commit was m
 
 :::try-it
 1. Run `git switch -c try-menu`. You are on a new branch that starts where `main` is.
-2. Run `echo "Bread, cake, coffee" > menu.txt`, then `git add menu.txt`, then `git commit -m "Add menu"`. In the picture, a new station appears with the `branch try-menu` tag on it.
+2. Run `echo "Bread, cake, coffee" > menu.txt`, then `git add menu.txt`, then `git commit -m "Add menu"`. In the picture, a new station appears with the `try-menu` label on it.
 3. Run `git switch main`. Now give `main` a commit of its own: `echo "<p>Fresh every morning</p>" >> index.html`, then `git commit -am "Add tagline to homepage"`. In the picture, the two branches now run on two rows: `main` on the top row, `try-menu` on a row below. If the map is small, press "Expand" on the History panel to see both rows.
-4. Run `git merge try-menu --no-edit`. Git prints `Merge made by the 'ort' strategy.` In the picture, a new station appears on the top row with the message `Merge branch 'try-menu'`, and tracks from both rows run into it. The `branch main` tag sits on it.
+4. Run `git merge try-menu --no-edit`. Git prints `Merge made by the 'ort' strategy.` In the picture, a new station appears on the top row with the message `Merge branch 'try-menu'`, and tracks from both rows run into it. The `main` label sits on it.
 5. Run `git log --oneline --graph`. The drawing on the left shows the same thing as the picture: two lines that split and join again.
 6. Run `git branch -d try-menu` to remove the merged branch's label.
 :::

@@ -96,7 +96,7 @@ The picture in this app follows the `project` folder only. A linked worktree is 
 
 :::try-it
 1. Run `git status`. Git lists `index.html` under "Changes not staged for commit": the unfinished sale banner.
-2. Run `git worktree add ../try-fix -b try-fix`. Git prints `Preparing worktree (new branch 'try-fix')`. In the picture, a `branch try-fix` tag appears on the same station as `branch main`. The `HEAD · you` pin does not move, and the `index.html` sheet stays in the working tree: this folder is still on `main`.
+2. Run `git worktree add ../try-fix -b try-fix`. Git prints `Preparing worktree (new branch 'try-fix')`. In the picture, a `try-fix` label appears on the same station as the `main` label. HEAD does not move, and the `index.html` sheet stays in the working tree: this folder is still on `main`.
 3. Run `ls ..`. You see two folders, `project` and `try-fix`.
 4. Run `cat ../try-fix/index.html`. The file has one line, the heading. The sale banner is not in it: the new folder holds the committed files, not your unfinished edit.
 5. Run `git status` again. Nothing changed here. `index.html` is still modified, and you are still on `main`.
@@ -146,7 +146,7 @@ answer: "The log shows the commit at once, with no push or fetch, because both f
 
 :::try-it
 1. Run `echo "Open Monday to Saturday" > ../try-fix/hours.txt`. This makes a new file in the other folder. Run `git status`: the file `hours.txt` is not listed, because it is not in this folder.
-2. Run `git -C ../try-fix add hours.txt`, then `git -C ../try-fix commit -m "Add opening hours"`. Git prints `[try-fix f1989c5] Add opening hours`. In the picture, a new station appears with the `branch try-fix` tag on it. The `branch main` tag and the `HEAD · you` pin stay on the station before it.
+2. Run `git -C ../try-fix add hours.txt`, then `git -C ../try-fix commit -m "Add opening hours"`. Git prints `[try-fix f1989c5] Add opening hours`. In the picture, a new station appears with the `try-fix` label on it. HEAD and the `main` label stay on the station before it.
 3. Run `git log --oneline --all`. The commit "Add opening hours" is at the top, although you never committed anything in this folder.
 4. Run `ls`. There is no `hours.txt` here: this folder still shows `main`.
 5. Run `git status`. `index.html` is still modified. A whole commit was made, and your work in progress was never touched.
@@ -229,10 +229,10 @@ The order matters. Git will not delete a branch that a worktree still has checke
 The merge went through although `index.html` has uncommitted edits. Git only refuses a merge when it would have to change a file you have edited, and this merge touched `hours.txt` alone.
 
 :::try-it
-1. Run `git merge try-fix`. Git prints `Fast-forward`. In the picture, the `branch main` tag and the `HEAD · you` pin move onto the "Add opening hours" station, and the `index.html` sheet is still in the working tree, still modified.
+1. Run `git merge try-fix`. Git prints `Fast-forward`. In the picture, HEAD and the `main` label move onto the "Add opening hours" station, and the `index.html` sheet is still in the working tree, still modified.
 2. Run `git branch -d try-fix`. Git refuses: `cannot delete branch 'try-fix' used by worktree at ...`. The folder `../try-fix` still has that branch checked out.
 3. Run `git worktree remove ../try-fix`, then `ls ..`. Only `project` is left. The picture does not change, because the folder was never drawn.
-4. Run `git branch -d try-fix` again. Now Git prints `Deleted branch try-fix`. In the picture, the `branch try-fix` tag disappears and its station stays.
+4. Run `git branch -d try-fix` again. Now Git prints `Deleted branch try-fix`. In the picture, the `try-fix` label disappears and its station stays.
 5. Run `git worktree list`. One line is left, the main worktree.
 :::
 

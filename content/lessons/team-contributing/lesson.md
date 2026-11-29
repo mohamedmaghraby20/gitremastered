@@ -162,13 +162,13 @@ answer: "The server rejects it with `! [rejected] main -> main (non-fast-forward
 Now do the whole routine yourself, playing both people. The folder `../teammate` is Tariq's clone of the same repository, and `git -C <folder>` runs a Git command in another folder without leaving yours.
 
 :::try-it
-1. Start a topic branch and commit a recipe on it: `git switch -c try-salad`, then `echo "Tomato salad: tomatoes, onion, olive oil." > salad.md`, then `git add salad.md` and `git commit -m "Add a tomato salad"`. In the picture, a new station appears with the `branch try-salad` tag and the `HEAD · you` pin on it.
+1. Start a topic branch and commit a recipe on it: `git switch -c try-salad`, then `echo "Tomato salad: tomatoes, onion, olive oil." > salad.md`, then `git add salad.md` and `git commit -m "Add a tomato salad"`. In the picture, a new station appears with `HEAD → try-salad` above it.
 2. Be Tariq for a moment. Run `echo "Tip: soak the lentils for an hour." >> ../teammate/soup.md`, then `git -C ../teammate commit -am "Add a soup tip"`, then `git -C ../teammate push`. GitHub now has a commit you do not have. Your picture does not change: your repository has not asked the server yet.
 3. Be yourself again. Run `git fetch origin`. Git prints a line ending in `main -> origin/main`. In the picture, a station "Add a soup tip" appears on a second row with the `remote origin/main` tag on it.
 4. Run `git log --no-merges try-salad..origin/main`. Git shows one commit, by Tariq: the only thing a merge of `origin/main` would bring in.
-5. Run `git switch main`, then `git merge try-salad`. Git prints "Fast-forward", and the `branch main` tag moves onto your salad station.
+5. Run `git switch main`, then `git merge try-salad`. Git prints "Fast-forward", and the `main` label moves onto your salad station.
 6. Run `git push origin main`. Git answers `! [rejected]`: your `main` lacks Tariq's commit. Nothing was sent.
-7. Run `git merge origin/main`. An editor opens with a ready-made message; save and close it. Git prints "Merge made by the 'ort' strategy." In the picture, a merge station joins the two rows, and `branch main` sits on it.
+7. Run `git merge origin/main`. An editor opens with a ready-made message; save and close it. Git prints "Merge made by the 'ort' strategy." In the picture, a merge station joins the two rows, and the `main` label sits on it.
 8. Run `git push origin main`. This time the push goes through, and the `remote origin/main` tag jumps onto the merge station.
 :::
 
@@ -227,8 +227,8 @@ The part with the colon reads `<my branch>:<the server's branch>`. It is a [refs
 **Tell the integrators.** When a feature is ready, the group tells the integrators which branch to merge. In the book that is an email. Today it is almost always a [pull request](term:pull-request): a page on GitHub that says "please merge this branch into `main`", where the team reviews the change first. The lesson [Forks, GitHub Flow and pull requests](lesson:github-flow-prs) teaches it. After the integrators merge, your next `git fetch origin` brings the merge down and `origin/main` contains your feature.
 
 :::try-it
-1. Run `git fetch origin`, then `git switch -c try-dessert origin/main`. Git says the new branch is "set up to track 'origin/main'". In the picture, a `branch try-dessert` tag appears on the station that carries `remote origin/main`.
-2. Commit a recipe: `echo "Rice pudding: rice, milk, sugar." > dessert.md`, then `git add dessert.md` and `git commit -m "Add rice pudding"`. In the picture, a new station appears with `branch try-dessert` on it. `branch main` does not move.
+1. Run `git fetch origin`, then `git switch -c try-dessert origin/main`. Git says the new branch is "set up to track 'origin/main'". In the picture, a `try-dessert` label appears on the station that carries `remote origin/main`.
+2. Commit a recipe: `echo "Rice pudding: rice, milk, sugar." > dessert.md`, then `git add dessert.md` and `git commit -m "Add rice pudding"`. In the picture, a new station appears with the `try-dessert` label on it. The `main` label does not move.
 3. Run `git push -u origin try-dessert`. Git prints `* [new branch]      try-dessert -> try-dessert`. In the picture, a `remote origin/try-dessert` tag appears on your new station. Your teammates could now fetch the branch, and `main` on GitHub is untouched.
 :::
 

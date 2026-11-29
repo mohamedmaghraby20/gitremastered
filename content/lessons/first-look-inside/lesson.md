@@ -96,7 +96,7 @@ Inside `.git/objects`, Git keeps each commit as an [object](term:object): one st
 - `git cat-file -p <id>` **p**rints its content in a readable form.
 
 :::try-it
-1. Run `git log --oneline` and find the ID on the top line, next to "Add toast recipe". It matches the short ID under the newest station on the history map, the one with the `HEAD · you` pin.
+1. Run `git log --oneline` and find the ID on the top line, next to "Add toast recipe". It matches the short ID under the newest station on the history map, the one with `HEAD → main` above it (the marker for where you are, explained later in this lesson).
 2. Run `git cat-file -t` followed by that ID, for example `git cat-file -t 63d16f1`. Git answers `commit`: this object is a commit.
 3. Run `git cat-file -p` with the same ID. Git prints what the commit holds (explained below).
 :::
@@ -219,13 +219,13 @@ The first line of every `git status` will tell you that you are "on branch main"
 
 :::predict
 question: "The folder `.git/refs/heads` holds one file, named `main`. What do you expect to find inside that file?"
-answer: "One line: the full 40-character ID of the newest commit, the one with the `branch main` tag on the history map. That is all a branch is."
+answer: "One line: the full 40-character ID of the newest commit, the one with the `main` label on the history map. That is all a branch is."
 :::
 
 :::try-it
 1. Run `ls .git/refs/heads`. There is one file: `main`.
 2. Run `cat .git/refs/heads/main`. The command `cat` prints a file. You get one 40-character ID.
-3. Compare its first seven characters with the top line of `git log --oneline`. They match: the branch `main` points at your newest commit. On the history map, this file is the `branch main` tag sitting on that station.
+3. Compare its first seven characters with the top line of `git log --oneline`. They match: the branch `main` points at your newest commit. On the history map, this file is the `main` label sitting on that station.
 :::
 
 ```console
@@ -244,7 +244,7 @@ $ cat .git/HEAD
 ref: refs/heads/main
 ```
 
-[HEAD](term:head) does not hold an ID. It holds the name of a ref: "I am on the branch `main`". On the history map, it is the yellow `HEAD · you` pin.
+[HEAD](term:head) does not hold an ID. It holds the name of a ref: "I am on the branch `main`". On the history map, it is the `HEAD → main` text above the newest commit, with a soft yellow glow on that commit.
 
 So finding your current commit takes two steps: read `HEAD` to get the branch, then read the branch's file to get the commit ID. `git rev-parse` does both for you. It turns any name into the full ID it stands for:
 

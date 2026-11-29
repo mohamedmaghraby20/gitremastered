@@ -294,7 +294,7 @@ Order matters: merge, pull, tag, push the tag, release. A tag made before the pu
 
 ### How to read the picture in these challenges
 
-Press "Expand" on the History panel. `main` keeps the top row, and your branch runs on the row below until it is merged or rebased. The `remote origin/main` label shows where GitHub's `main` was at your last fetch; when it sits ahead of `branch main`, you have something to pull. During a rebase or a merge that stopped, a banner names the operation and the next step. Pull requests and releases are not in the picture: the GitHub goals in the checklist tick when the app reads them from GitHub, a few seconds after your push or `gh` command.
+Press "Expand" on the History panel. `main` keeps the top row, and your branch runs on the row below until it is merged or rebased. The `remote origin/main` label shows where GitHub's `main` was at your last fetch; when it sits ahead of the `main` label, you have something to pull. During a rebase or a merge that stopped, a banner names the operation and the next step. Pull requests and releases are not in the picture: the GitHub goals in the checklist tick when the app reads them from GitHub, a few seconds after your push or `gh` command.
 
 ### When it goes wrong
 

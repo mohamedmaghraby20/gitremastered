@@ -142,7 +142,7 @@ Two more variables move single parts of the repository. You will rarely set them
 :::try-it
 1. Run `cd ..` to step out of the project, then `git status`. Git answers `fatal: not a git repository`: there is no `.git` here or above.
 2. Run `git -C project status`. Git reports on the project as usual. In the picture nothing moves: you only looked.
-3. Run `GIT_DIR=project/.git git log --oneline -1`. Git prints the project's newest commit, the one under the `HEAD · you` pin on the history map.
+3. Run `GIT_DIR=project/.git git log --oneline -1`. Git prints the project's newest commit, the one under `HEAD → main` on the history map.
 4. Run `cd project` to go back in. The later steps of this lesson expect you there.
 :::
 

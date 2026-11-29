@@ -130,7 +130,7 @@ answer: "Yes. A ruleset binds everyone who is not on its bypass list, and yours 
 :::
 
 :::try-it
-1. Make a commit of your own and push it: `echo "Bring a reusable cup." > todo.txt`, then `git add todo.txt`, `git commit -m "Add a to-do list"` and `git push`. The push goes through, because an ordinary push breaks no rule. In the picture, a new station appears, `branch main` moves onto it, and after the push the `remote origin/main` tag follows.
+1. Make a commit of your own and push it: `echo "Bring a reusable cup." > todo.txt`, then `git add todo.txt`, `git commit -m "Add a to-do list"` and `git push`. The push goes through, because an ordinary push breaks no rule. In the picture, a new station appears, the `main` label moves onto it, and after the push the `remote origin/main` tag follows.
 2. Now ask GitHub to move its `main` one commit back, which would throw your new commit off the branch: `git push --force origin HEAD~1:main`. (`HEAD~1:main` means "set the server's `main` to the commit before my newest one".) GitHub refuses with `GH013: Repository rule violations` and the reason `Cannot force-push to this branch`. In the picture, nothing moves: the `remote origin/main` tag stays on your newest station.
 3. Tidy up. Run `gh api repos/{owner}/{repo}/rulesets --jq '.[] | "\(.id) \(.name)"'` to print the ruleset's ID and name, then delete it with `gh api -X DELETE repos/{owner}/{repo}/rulesets/<the ID>`. The command prints nothing when it works.
 :::

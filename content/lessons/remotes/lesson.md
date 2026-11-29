@@ -118,7 +118,7 @@ answer: "No. The fetch stores his commit in your repository and moves `origin/ma
 
 :::try-it
 1. Run `git status`. Git says "Your branch is up to date with 'origin/main'". That sentence compares `main` with your record `origin/main`, and the record is old.
-2. Run `git fetch origin`. Git prints `17b7c70..807b5f7  main -> origin/main` (your IDs differ): the server's `main` was copied into your record `origin/main`. In the picture, a new station "Add a packing list" appears with the `remote origin/main` tag on it. The `branch main` tag and the `HEAD · you` pin stay on the station before it, and the header changes to `on branch main · 1 behind origin/main`.
+2. Run `git fetch origin`. Git prints `17b7c70..807b5f7  main -> origin/main` (your IDs differ): the server's `main` was copied into your record `origin/main`. In the picture, a new station "Add a packing list" appears with the `remote origin/main` tag on it. HEAD and the `main` label stay on the station before it, and the header changes to `on branch main · 1 behind origin/main`.
 3. Run `ls`. There is no `packing.txt`. The commit is in your repository, but your working tree still shows `main`.
 4. Run `git status`. Now Git says "Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded."
 :::
@@ -160,7 +160,7 @@ Because a fetch never touches your work, it is always safe. Run it whenever you 
 The fetched commits sit beside your branch. To get them into `main`, you merge, exactly as you merged a branch in the lesson [Branch, merge, and fix conflicts](lesson:branch-and-merge). `origin/main` can be merged like any other branch.
 
 :::try-it
-1. Run `git merge origin/main`. Git prints "Fast-forward": you had no new commits of your own, so `main` simply moves forward onto Tariq's commit. In the picture, the `branch main` tag and the `HEAD · you` pin move onto the "Add a packing list" station, next to `remote origin/main`. The header reads `level with origin/main` again.
+1. Run `git merge origin/main`. Git prints "Fast-forward": you had no new commits of your own, so `main` simply moves forward onto Tariq's commit. In the picture, HEAD and the `main` label move onto the "Add a packing list" station, next to `remote origin/main`. The header reads `level with origin/main` again.
 2. Run `ls`. The file `packing.txt` is there now.
 :::
 
@@ -211,7 +211,7 @@ Fetch and pull bring commits in. `git push` sends yours out.
 Practise with a file of your own:
 
 :::try-it
-1. Create and commit a file: `echo "Check the weather first." > todo.txt`, then `git add todo.txt` and `git commit -m "Add a to-do list"`. In the picture, a new station appears and `branch main` moves onto it. The `remote origin/main` tag stays behind, and the header reads `on branch main · 1 ahead of origin/main`.
+1. Create and commit a file: `echo "Check the weather first." > todo.txt`, then `git add todo.txt` and `git commit -m "Add a to-do list"`. In the picture, a new station appears and the `main` label moves onto it. The `remote origin/main` tag stays behind, and the header reads `on branch main · 1 ahead of origin/main`.
 2. Run `git status`. Git says "Your branch is ahead of 'origin/main' by 1 commit": you have a commit the server does not.
 3. Run `git push origin main`. After a few progress lines, Git prints `807b5f7..b2c60d8  main -> main`: the server's `main` moved from the old commit to yours. In the picture, the `remote origin/main` tag jumps onto your station, and the header reads `level with origin/main`.
 :::
@@ -307,7 +307,7 @@ You can make this happen yourself by playing both people. The folder `../teammat
 1. Be Tariq for a moment. Bring his clone up to date with `git -C ../teammate pull`, add a line with `echo "Sunscreen." >> ../teammate/packing.txt`, commit it with `git -C ../teammate commit -am "Pack sunscreen"`, and push it with `git -C ../teammate push`. The server now has a commit you do not have. Your picture does not change: your repository has not fetched.
 2. Be yourself again. Run `echo "Tell someone your route." >> todo.txt`, then `git commit -am "Add a route note"`.
 3. Run `git push`. Git prints `! [rejected]`, the message above. Nothing was sent.
-4. Run `git pull --no-edit`. Git prints "Merge made by the 'ort' strategy." In the picture, Tariq's "Pack sunscreen" station appears on a second row with the `remote origin/main` tag, and a new merge station joins the two rows; `branch main` sits on it. Press "Expand" on the History panel to see both rows.
+4. Run `git pull --no-edit`. Git prints "Merge made by the 'ort' strategy." In the picture, Tariq's "Pack sunscreen" station appears on a second row with the `remote origin/main` tag, and a new merge station joins the two rows; the `main` label sits on it. Press "Expand" on the History panel to see both rows.
 5. Run `git push`. It goes through, and the `remote origin/main` tag moves onto the merge station. The header reads `level with origin/main`.
 :::
 

@@ -215,7 +215,7 @@ answer: "\"Add database\", \"Add search\" and \"Add footer\". The first lost a f
 :::
 
 :::try-it
-1. Run the command: `FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --index-filter 'git rm --cached --ignore-unmatch db-password.txt' -- --all`. Git prints a "Rewrite" line per commit, `rm 'db-password.txt'` for each commit that had the file, and at the end `Ref 'refs/heads/main' was rewritten`. In the picture, the last three stations are replaced by three new ones, and the `branch main` tag sits on the new "Add footer". The old three stay on the map, faded.
+1. Run the command: `FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --index-filter 'git rm --cached --ignore-unmatch db-password.txt' -- --all`. Git prints a "Rewrite" line per commit, `rm 'db-password.txt'` for each commit that had the file, and at the end `Ref 'refs/heads/main' was rewritten`. In the picture, the last three stations are replaced by three new ones, and the `main` label sits on the new "Add footer". The old three stay on the map, faded.
 2. Run `git log --oneline`. The top three IDs are new. "Add login" and the commits below it have the IDs you noted.
 3. Run `git log --oneline -- db-password.txt`. Git prints nothing: no commit on your branch touches the file any more.
 4. Run `ls`. The file `db-password.txt` is gone from the folder too, as the warning above said. `db.js`, from the same commit, is still there.

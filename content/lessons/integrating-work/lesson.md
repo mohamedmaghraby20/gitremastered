@@ -127,11 +127,11 @@ Pro Git also shows an older way to write the same range: `git log signup --not m
 :::try-it
 1. Run `git log --oneline main..signup`. Git lists three commits, newest first: the work `signup` would bring in. Nothing moves in the picture, because `git log` only reads.
 2. Run `git log --oneline signup..main`. Git lists one commit, `Add contact details`: the commit `signup` has not seen yet.
-3. Run `git switch -c try-signup signup`. You are on a new topic branch that starts at the newest commit of `signup`. In the picture, a `branch try-signup` tag appears on the `Add signup confirmation` station, and the `HEAD · you` pin moves to it.
+3. Run `git switch -c try-signup signup`. You are on a new topic branch that starts at the newest commit of `signup`. In the picture, a `try-signup` label appears on the `Add signup confirmation` station, and the text above it reads `HEAD → try-signup`.
 4. Run `git merge main --no-edit`. This is what a contributor does to bring their branch up to date. In the picture, a new station `Merge branch 'main' into try-signup` joins the two rows.
 5. Run `git log --oneline main..try-signup`. Git lists four commits now: the merge commit counts as one.
 6. Run `git log --oneline --no-merges main..try-signup`. Git lists three again. The merge commit is hidden, and what is left is the contributor's own work.
-7. Run `git switch main`. The `HEAD · you` pin goes back to the `branch main` tag.
+7. Run `git switch main`. HEAD goes back to `main`: the text reads `HEAD → main` again.
 :::
 
 ```console
@@ -270,11 +270,11 @@ answer: "Only hall.txt. A cherry-pick applies the change of the one commit you n
 
 :::try-it
 1. Run `git switch -c try-topic`. You are on a new branch that starts where `main` is.
-2. Run `echo "Order 20 club jerseys" > jerseys.txt`, then `git add jerseys.txt`, then `git commit -m "Add jersey note"`. In the picture, a new station appears with the `branch try-topic` tag on it.
-3. Run `echo "Book the hall for Friday" > hall.txt`, then `git add hall.txt`, then `git commit -m "Add hall note"`. A second station appears, and the `branch try-topic` tag moves onto it.
+2. Run `echo "Order 20 club jerseys" > jerseys.txt`, then `git add jerseys.txt`, then `git commit -m "Add jersey note"`. In the picture, a new station appears with the `try-topic` label on it.
+3. Run `echo "Book the hall for Friday" > hall.txt`, then `git add hall.txt`, then `git commit -m "Add hall note"`. A second station appears, and the `try-topic` label moves onto it.
 4. Run `git log --oneline -2` and copy the ID in front of `Add hall note`.
 5. Run `git switch main`, then `ls`. Neither `jerseys.txt` nor `hall.txt` is in your folder: both exist only on `try-topic`.
-6. Run `git cherry-pick` followed by the ID you copied. In the picture, a new station `Add hall note` appears on the row of `main`, and the `branch main` tag moves onto it. The two stations of `try-topic` stay where they are.
+6. Run `git cherry-pick` followed by the ID you copied. In the picture, a new station `Add hall note` appears on the row of `main`, and the `main` label moves onto it. The two stations of `try-topic` stay where they are.
 7. Run `ls`. The file `hall.txt` is there. The file `jerseys.txt` is not.
 8. Run `git log --oneline -1`. The ID of the new commit on `main` is not the ID you copied: it is a new commit.
 :::

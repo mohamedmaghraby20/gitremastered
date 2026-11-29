@@ -24,7 +24,7 @@ Reset moves two labels, so you need their names first.
 - Your **[branch](term:branch)**, `main`, is a label on the newest commit of your work. Each new commit moves the label forward by one.
 - **[HEAD](term:head)** means "where you are". It points at your branch, and so at that newest commit.
 
-In the picture, both sit on the last station of the history map: the `branch main` tag and the yellow `HEAD · you` pin. The "Branching" module explains branches fully. For this lesson, `main` is simply your branch.
+In the picture, both sit on the last station of the history map: the text `HEAD → main` above it, with a soft yellow glow on that station. The "Branching" module explains branches fully. For this lesson, `main` is simply your branch.
 
 ### The three trees
 
@@ -113,7 +113,7 @@ Use it when the commit was made too early or with the wrong message, and you wan
 The practice project on the right is a small shop app with three commits. Build the `plan.txt` example on top of it with a file of your own. The challenges at the end start from a fresh copy, so nothing you do here affects them.
 
 :::try-it
-1. Make the three commits. Run `echo "v1" > plan.txt`, then `git add plan.txt`, then `git commit -m "Plan v1"`. In the picture, a new station appears and the `branch main` tag moves onto it.
+1. Make the three commits. Run `echo "v1" > plan.txt`, then `git add plan.txt`, then `git commit -m "Plan v1"`. In the picture, a new station appears and the `main` label moves onto it.
 2. Run `echo "v2" > plan.txt`, then `git commit -am "Plan v2"`. Run `echo "v3" > plan.txt`, then `git commit -am "Plan v3"`. The map now ends with three stations: Plan v1, Plan v2, Plan v3.
 3. Run `git log --oneline`. The top line is "Plan v3", and the three shop commits are below your three.
 :::
@@ -124,7 +124,7 @@ answer: "`plan.txt` is listed under \"Changes to be committed\", and the file st
 :::
 
 :::try-it
-1. Run `git reset --soft HEAD~1`. Git prints nothing. In the picture, the `branch main` tag and the `HEAD · you` pin jump back to the "Plan v2" station. The "Plan v3" station stays on the map, faded and dashed: no branch reaches it any more. A `plan.txt` sheet appears in the staging area.
+1. Run `git reset --soft HEAD~1`. Git prints nothing. In the picture, HEAD and the `main` label jump back to the "Plan v2" station. The "Plan v3" station stays on the map, faded and dashed: no branch reaches it any more. A `plan.txt` sheet appears in the staging area.
 2. Run `git status`. The file `plan.txt` is under "Changes to be committed": the index still holds `v3`, and HEAD now holds `v2`.
 3. Run `git log --oneline`. The top line is "Plan v2". The commit "Plan v3" is gone from the list.
 4. Commit again: `git commit -m "Plan v3"`. A new "Plan v3" station appears after "Plan v2", with a different ID from the faded one. It is a new commit with the same content.

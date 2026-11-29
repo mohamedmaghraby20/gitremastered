@@ -109,7 +109,7 @@ While you work on the challenges, the picture next to the terminal tells you whe
 
 - The header reads `on branch main · 1 ahead of origin/main`, `2 behind origin/main` or `level with origin/main`.
 - A `remote origin/main` tag on the history map marks your record of the server's branch. It moves when you fetch, pull or push.
-- A `tag v1.0` label stays on its station while `branch main` moves on.
+- A `tag v1.0` label stays on its station while the `main` label moves on.
 - When your branch and the server's each have commits of their own, the map shows two rows. Press "Expand" on the History panel to see them large.
 
 ## Under the hood

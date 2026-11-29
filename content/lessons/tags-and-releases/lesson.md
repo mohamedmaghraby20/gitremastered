@@ -105,7 +105,7 @@ The practice project is a small notes app with five commits. Its newest commit s
 
 :::try-it
 1. Run `git tag`. Git prints nothing: this project has no tags yet.
-2. Run `git tag -a v1.0-rc1 -m "Release candidate 1"`. A release candidate ("rc") is a version you test before the real release. Git prints nothing. In the picture, a `tag v1.0-rc1` label appears on the newest station of the history map, next to `branch main`.
+2. Run `git tag -a v1.0-rc1 -m "Release candidate 1"`. A release candidate ("rc") is a version you test before the real release. Git prints nothing. In the picture, a `tag v1.0-rc1` label appears on the newest station of the history map, next to the `main` label.
 3. Run `git tag`. Git now lists `v1.0-rc1`.
 4. Run `git show v1.0-rc1`. The first lines show your name as the tagger and the message "Release candidate 1", and below them the commit "Set version to 1.0". If the output fills the screen, press `q` to leave it.
 :::
@@ -152,7 +152,7 @@ $ git tag -a v0.5 5b9b28a -m "First version with search"
 
 :::try-it
 1. Run `git log --oneline` and copy the short ID in front of "Add search page". Your IDs differ from the ones printed above.
-2. Run `git tag -a v0.5 <that-id> -m "First version with search"`, with your ID in place of `<that-id>`. In the picture, a `tag v0.5` label appears on the "Add search page" station, three stations to the left of `HEAD · you`.
+2. Run `git tag -a v0.5 <that-id> -m "First version with search"`, with your ID in place of `<that-id>`. In the picture, a `tag v0.5` label appears on the "Add search page" station, three stations to the left of HEAD.
 3. Run `git log --oneline` again. The line for "Add search page" now starts its brackets with `(tag: v0.5)`.
 :::
 
@@ -246,7 +246,7 @@ $ git switch --detach v0.5
 HEAD is now at 5b9b28a Add search page
 ```
 
-A tag is not a branch, so you are now on a commit and on no branch. This state is called [detached HEAD](term:detached-head); the lesson [Switching branches and detached HEAD](lesson:switch-and-detached-head) explains it. In the picture, the pin moves onto the tagged station and reads `HEAD · detached`. Look around, run the old version, and go back with `git switch main`.
+A tag is not a branch, so you are now on a commit and on no branch. This state is called [detached HEAD](term:detached-head); the lesson [Switching branches and detached HEAD](lesson:switch-and-detached-head) explains it. In the picture, HEAD moves onto the tagged station, and the text above it reads just `HEAD`, with no branch name. Look around, run the old version, and go back with `git switch main`.
 
 Looking is safe. Committing here is not: a new commit would belong to no branch, and the tag would not move to it. When you need to change an old version, for example to fix a bug in 1.0 for a customer, start a branch at the tag first:
 

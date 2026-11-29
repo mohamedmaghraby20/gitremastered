@@ -45,7 +45,7 @@ $ git log --oneline
 The Try-its use a branch of their own, with four small commits you make yourself.
 
 :::try-it
-1. Run `git switch -c try-recipes`. Git makes a new branch and puts you on it. In the picture, a `branch try-recipes` tag appears on the newest station, and the `HEAD · you` pin sits with it.
+1. Run `git switch -c try-recipes`. Git makes a new branch and puts you on it. In the picture, a `try-recipes` label appears on the newest station, and the text above it reads `HEAD → try-recipes`.
 2. Run `echo "Flour, water, salt" > bread.txt && git add bread.txt && git commit -m "Add bread recipe"`. The `&&` runs the three commands one after another. A new station appears on the history map.
 3. Run `echo "Eggs, sugar, butter" > cake.txt && git add cake.txt && git commit -m "Add caek recipe"`. Type the message with the typo "caek", on purpose. A second station appears.
 4. Run `echo "Bake for 40 minutes" >> bread.txt && git add bread.txt && git commit -m "Add baking time"`. This adds a second line to the bread recipe. A third station appears.
@@ -171,7 +171,7 @@ $ git -c core.editor=nano rebase -i HEAD~4
 1. Run `git rebase -i HEAD~4`. The editor opens with the todo list: four `pick` lines, oldest on top.
 2. On the second line, the one for "Add caek recipe", change the word `pick` to `reword`. In Vim: move to that line, press `i`, replace the word, press `Esc`. Do not fix the typo here; it would be ignored.
 3. Write the file and quit (`:wq` and Enter in Vim). Git starts the replay, reaches the second commit and opens the editor again, this time with that commit's message.
-4. Change "caek" to "cake", then write and quit. Git finishes and prints `Successfully rebased and updated refs/heads/try-recipes.` In the picture, three new stations appear with the `branch try-recipes` tag and the `HEAD · you` pin on the last one. The three stations they replace stay on the map, faded and dashed.
+4. Change "caek" to "cake", then write and quit. Git finishes and prints `Successfully rebased and updated refs/heads/try-recipes.` In the picture, three new stations appear, with `HEAD → try-recipes` above the last one. The three stations they replace stay on the map, faded and dashed.
 5. Run `git log --oneline`. The message reads "Add cake recipe".
 :::
 
@@ -254,7 +254,7 @@ answer: "Three commits: bread, cake, oven tips. bread.txt still holds both lines
 2. Move the third line, "Add baking time", up so that it is the second line, right under "Add bread recipe". In Vim: put the cursor on the third line, type `dd` to cut it, press the up arrow twice to reach the first line, and type `p` to paste the line below it.
 3. On that moved line, change `pick` to `squash`. The first two lines now read `pick ... Add bread recipe` and `squash ... Add baking time`.
 4. Write the file and quit. Git joins the two commits and opens the editor again, showing both messages.
-5. Delete the line "Add baking time", so that "Add bread recipe" is the only line without a `#`. Write and quit. Git prints `Successfully rebased and updated refs/heads/try-recipes.` In the picture, a line of three new stations takes over the `branch try-recipes` tag and the `HEAD · you` pin, and the old stations stay behind, faded.
+5. Delete the line "Add baking time", so that "Add bread recipe" is the only line without a `#`. Write and quit. Git prints `Successfully rebased and updated refs/heads/try-recipes.` In the picture, a line of three new stations takes over HEAD and the `try-recipes` label, and the old stations stay behind, faded.
 6. Run `git log --oneline`, then `cat bread.txt`. The log shows three commits of yours, not four, and the file still has both lines.
 :::
 
@@ -433,7 +433,7 @@ This way you fix a mistake the moment you notice it, keep working, and tidy up o
 3. Run `git log --oneline -3` and copy the ID in front of "Add bread recipe".
 4. Run `git commit --fixup <that ID>`. Git makes a commit named `fixup! Add bread recipe`. In the picture, a new station appears at the end of the line.
 5. Run `git rebase -i --autosquash HEAD~4`. The todo list opens. Look at the second line: Git already moved the fixup commit under "Add bread recipe" and changed its command to `fixup`.
-6. Change nothing. Write and quit. Git prints `Successfully rebased and updated refs/heads/try-recipes.` In the picture, new stations take over the `branch try-recipes` tag, and the `fixup!` station is left behind, faded.
+6. Change nothing. Write and quit. Git prints `Successfully rebased and updated refs/heads/try-recipes.` In the picture, new stations take over the `try-recipes` label, and the `fixup!` station is left behind, faded.
 7. Run `git log --oneline -3`. There are three commits of yours again, and no `fixup!` commit.
 :::
 

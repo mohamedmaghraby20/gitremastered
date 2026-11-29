@@ -51,7 +51,7 @@ ID  TITLE              BRANCH  CREATED AT
 `your-name` stands for your GitHub user name. `#9` is the pull request's number; GitHub counts them up per repository.
 
 :::try-it
-1. Run `git log --oneline --graph --all`. Git prints five commits in one line. In the picture, the `branch hours` tag sits three stations ahead of the `branch main` tag.
+1. Run `git log --oneline --graph --all`. Git prints five commits in one line. In the picture, the `hours` label sits three stations ahead of the `main` label.
 2. Run `gh pr list`. You see one open pull request, `Add opening hours`, from the branch `hours`.
 3. Run `gh pr view hours`. The second line reads `Open`, then your user name, then `wants to merge 3 commits into main from hours`. Nothing changes in the picture: both commands only read.
 :::
@@ -250,10 +250,10 @@ answer: "It refuses: error: the branch 'try-notes' is not fully merged. Git does
 Use two branches of your own for this, so `main` and `hours` stay as the first challenge needs them.
 
 :::try-it
-1. Run `git switch -c try-main`, then `git switch -c try-notes`. Git makes both branches where `main` is and leaves you on `try-notes`. In the picture, two new branch tags appear on the `Add contact page` station.
+1. Run `git switch -c try-main`, then `git switch -c try-notes`. Git makes both branches where `main` is and leaves you on `try-notes`. In the picture, two new branch labels appear on the `Add contact page` station, and the text above it reads `HEAD → try-notes`.
 2. Make two commits: `echo "Flour arrives on Tuesdays" > notes.txt`, then `git add notes.txt`, then `git commit -m "Add delivery note"`. Then `echo "Milk arrives on Fridays" >> notes.txt` and `git commit -am "Add milk delivery"`. In the picture, `try-notes` is two stations ahead of `try-main`.
 3. Run `git switch try-main`, then `git merge --squash try-notes`. Git prints `Squash commit -- not updating HEAD`. In the picture, the `notes.txt` sheet appears in the staging area, and no new station appears: the changes arrived, and no commit was made.
-4. Run `git commit -m "Add delivery notes"`. In the picture, one new station appears with the `branch try-main` tag on it. The two stations of `try-notes` stay on their own row beside it.
+4. Run `git commit -m "Add delivery notes"`. In the picture, one new station appears with the `try-main` label on it. The two stations of `try-notes` stay on their own row beside it.
 5. Run `git log --oneline --graph try-main try-notes`. You see one commit on `try-main` and two on `try-notes`, side by side, with no line joining them.
 6. Run `git branch -d try-notes`. Git refuses with `error: the branch 'try-notes' is not fully merged`.
 7. Run `git diff try-main try-notes`. Git prints nothing: the files of the two branches are the same, so no work would be lost.

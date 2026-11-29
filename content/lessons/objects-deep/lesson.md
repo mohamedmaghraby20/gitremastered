@@ -341,7 +341,7 @@ head: main
 
 :::try-it
 1. Run `git log --oneline`. Git answers `fatal: your current branch 'main' does not have any commits yet`.
-2. Run `git update-ref refs/heads/main <third>`, with your third commit's ID. `git rev-parse <third>` prints the full ID if you only kept the short one. On the history map, three stations appear at once, with the `branch main` tag and the `HEAD · you` pin on the newest.
+2. Run `git update-ref refs/heads/main <third>`, with your third commit's ID. `git rev-parse <third>` prints the full ID if you only kept the short one. On the history map, three stations appear at once, with `HEAD → main` above the newest.
 3. Run `git log --oneline`. Your three commits, with no ID needed.
 4. Run `git status`. Git reports `deleted: backup/diary.txt`: the commit holds that file, and your folder never had it. Run `git restore backup` and the folder `backup` appears with `diary.txt` (day one) inside. `git status` is clean, and the picture shows no pending change.
 :::

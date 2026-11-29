@@ -140,13 +140,13 @@ answer: "Still one: the new copy of your commit. And yes. try-hours now starts f
 :::
 
 :::try-it
-1. Run `git switch -c try-hours`. Git makes a branch named `try-hours` where `main` is and switches to it. In the picture, a `branch try-hours` tag appears on the `Add tagline to homepage` station.
-2. Create a file and commit it: `echo "Open 9 to 5" > hours.txt`, then `git add hours.txt`, then `git commit -m "Add opening hours"`. In the picture, a new station appears with the `branch try-hours` tag on it.
+1. Run `git switch -c try-hours`. Git makes a branch named `try-hours` where `main` is and switches to it. In the picture, a `try-hours` label appears on the `Add tagline to homepage` station.
+2. Create a file and commit it: `echo "Open 9 to 5" > hours.txt`, then `git add hours.txt`, then `git commit -m "Add opening hours"`. In the picture, a new station appears with the `try-hours` label on it.
 3. Run `git switch main`. Give `main` a commit of its own: `echo "<p>Baking since 1990</p>" >> index.html`, then `git commit -am "Add founding year"`. In the picture, `main` and `try-hours` now sit on two different rows.
 4. Run `git log --oneline --graph main try-hours` and note the ID next to `Add opening hours`.
-5. Run `git switch try-hours`, then `git rebase main`. Git prints `Successfully rebased and updated refs/heads/try-hours.` In the picture, a new `Add opening hours` station appears after the `Add founding year` station, and the `branch try-hours` tag and the `HEAD · you` pin sit on it. The old `Add opening hours` station stays where it was, faded and dashed, marked `no branch`. That faded station is the old commit: still there, with no branch leading to it.
+5. Run `git switch try-hours`, then `git rebase main`. Git prints `Successfully rebased and updated refs/heads/try-hours.` In the picture, a new `Add opening hours` station appears after the `Add founding year` station, and `HEAD → try-hours` sits above it. The old `Add opening hours` station stays where it was, faded and dashed, marked `no branch`. That faded station is the old commit: still there, with no branch leading to it.
 6. Run `git log --oneline --graph main try-hours` again. One straight line, and `Add opening hours` has a different ID from the one you noted.
-7. Run `git switch main`, then `git merge try-hours`. Git prints `Fast-forward`. In the picture, the `branch main` tag moves onto the new `Add opening hours` station. No merge commit was made.
+7. Run `git switch main`, then `git merge try-hours`. Git prints `Fast-forward`. In the picture, the `main` label moves onto the new `Add opening hours` station. No merge commit was made.
 8. Run `git branch -d try-hours` to remove the label you no longer need.
 :::
 
@@ -267,7 +267,7 @@ This Try-it continues from the last one: `hours.txt` is on `main` and reads `Ope
 8. Run `git rebase main` again. The same conflict comes back.
 9. Write the final version: `echo "Open 10 to 8" > hours.txt`. This replaces the whole file, markers included. In a real project you would do this in your editor.
 10. Run `git add hours.txt`. In the picture, the `hours.txt` sheet slides into the staging area and loses its `conflict` mark. The banner now reads "Rebase in progress".
-11. Run `git rebase --continue`. Your editor opens with the message `Stay open until 8`; save and close it. Git prints `Successfully rebased and updated refs/heads/try-late.` In the picture, the banner disappears. Two new stations, `Stay open until 8` and `Add closing day`, stand after the `Open at 10` station, with the `branch try-late` tag on the last one. The two old stations are still on the map, faded and marked `no branch`.
+11. Run `git rebase --continue`. Your editor opens with the message `Stay open until 8`; save and close it. Git prints `Successfully rebased and updated refs/heads/try-late.` In the picture, the banner disappears. Two new stations, `Stay open until 8` and `Add closing day`, stand after the `Open at 10` station, with the `try-late` label on the last one. The two old stations are still on the map, faded and marked `no branch`.
 12. Run `git log --oneline --graph main try-late`. One straight line, with your two commits on top of `Open at 10`.
 :::
 
@@ -373,7 +373,7 @@ HEAD is now at 4f89710 Add closing day
 The branch points at your old commits again, as if the rebase had not run.
 
 :::try-it
-1. Run `git reset --hard ORIG_HEAD` on `try-late`. Git prints `HEAD is now at …` with the ID and message of your old `Add closing day` commit. In the picture, the `branch try-late` tag jumps back to the old stations, which turn solid again. The two copies the rebase made are now the faded ones.
+1. Run `git reset --hard ORIG_HEAD` on `try-late`. Git prints `HEAD is now at …` with the ID and message of your old `Add closing day` commit. In the picture, the `try-late` label jumps back to the old stations, which turn solid again. The two copies the rebase made are now the faded ones.
 2. Run `git log --oneline --graph main try-late`. The two lines split again, exactly as before the rebase.
 :::
 

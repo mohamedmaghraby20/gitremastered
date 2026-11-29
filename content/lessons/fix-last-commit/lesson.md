@@ -31,7 +31,7 @@ Your practice project has a commit like that already, with the message "Add homp
 
 :::try-it
 1. Create a file and stage it: `echo "Buy flour" > todo.txt`, then `git add todo.txt`. In the picture, a `todo.txt` sheet marked "new" appears in the working tree and slides into the staging area.
-2. Commit it with a typo, on purpose: `git commit -m "Add todo lsit"`. In the picture, a new station appears on the history map, and the `branch main` tag and the `HEAD · you` pin move onto it.
+2. Commit it with a typo, on purpose: `git commit -m "Add todo lsit"`. In the picture, a new station appears on the history map, and HEAD and the `main` label move onto it.
 3. Run `git log --oneline`. Git lists your commits, newest first, one per line. The top line shows the typo, and the short ID in front of it. Note that ID.
 4. Fix the message: `git commit --amend -m "Add todo list"`.
 5. Run `git log --oneline` again. The top line now reads "Add todo list". There are still three commits, not four. Look at the ID in front: it is a different one.
@@ -105,7 +105,7 @@ branches:
 head: main
 :::
 
-The live picture next to the terminal shows the same thing. After step 4 of the Try-it, the old station stayed on the map, faded and dashed, and a new station appeared beside it with the `branch main` tag and the `HEAD · you` pin.
+The live picture next to the terminal shows the same thing. After step 4 of the Try-it, the old station stayed on the map, faded and dashed, and a new station appeared beside it with `HEAD → main` above it.
 
 A new commit needs a new name, so it gets a new [commit ID](term:commit-id). What stays the same: your files, your earlier commits (`9436d29` and `d7e4d7b` did not change), and the original date.
 
@@ -127,7 +127,7 @@ answer: "Still three commits. The newest one now holds two files, todo.txt and c
 :::try-it
 1. Create the forgotten file: `echo "Call the miller" > contacts.txt`. In the picture, a `contacts.txt` sheet marked "new" appears in the working tree.
 2. Stage it: `git add contacts.txt`. The sheet slides into the staging area.
-3. Run `git commit --amend --no-edit`. In the picture, the staging area empties, a new station takes over the `branch main` tag and the HEAD pin, and one more faded station is left behind.
+3. Run `git commit --amend --no-edit`. In the picture, the staging area empties, a new station takes over HEAD and the `main` label, and one more faded station is left behind.
 4. Run `git show --stat --oneline HEAD`. This prints the newest commit with the list of files it changed: both `contacts.txt` and `todo.txt` are in it now.
 :::
 

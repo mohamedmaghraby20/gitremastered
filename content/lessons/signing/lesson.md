@@ -130,7 +130,7 @@ Practise on a file of your own, so `CHANGELOG.md` stays uncommitted for the firs
 
 :::try-it
 1. Run `echo "Buy milk" > todo.txt`, then `git add todo.txt`. In the picture, the `todo.txt` sheet moves into the staging area.
-2. Run `git commit -S -m "Add todo list"`. Git prints the usual summary. In the picture, a new station appears on the history map, and the `branch main` tag and the `HEAD · you` pin move onto it. The picture does not mark signatures; you read those in the terminal.
+2. Run `git commit -S -m "Add todo list"`. Git prints the usual summary. In the picture, a new station appears on the history map, and HEAD and the `main` label move onto it. The picture does not mark signatures; you read those in the terminal.
 3. Run `git log -1`. Git shows the commit with its author and date, and no sign of a signature.
 4. Run `git log --show-signature -1`. Now a new second line starts with `Good "git" signature`. The next part explains how to read it.
 :::

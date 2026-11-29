@@ -135,7 +135,7 @@ answer: "The first prints one line per ref that changed: main moved forward, riv
 :::
 
 :::try-it
-1. Run `git fetch origin`. Read the last lines (explained below). In the picture, two new stations appear on the history map, and the `remote origin/main` tag moves onto the station "Add river path". Your `branch main` tag and the `HEAD · you` pin stay where they were. The header now reads `on branch main · 1 behind origin/main`.
+1. Run `git fetch origin`. Read the last lines (explained below). In the picture, two new stations appear on the history map, and the `remote origin/main` tag moves onto the station "Add river path". HEAD and your `main` label stay where they were. The header now reads `on branch main · 1 behind origin/main`.
 2. Run `git fetch origin` again. Git prints nothing: there is nothing new to send.
 3. Run `git log --oneline --all`. The two commits from the server are now in your repository.
 :::
@@ -181,7 +181,7 @@ A fetch brings the server's commits to you. A [push](term:push) sends yours to t
 To try it, your `main` must first contain the commit you fetched. The first step below does that; the next lesson explains it properly.
 
 :::try-it
-1. Run `git merge origin/main`. This moves your `main` forward to the commit you fetched. In the picture, the `branch main` tag and the `HEAD · you` pin move onto the same station as `remote origin/main`.
+1. Run `git merge origin/main`. This moves your `main` forward to the commit you fetched. In the picture, HEAD and the `main` label move onto the same station as `remote origin/main`.
 2. Make a commit of your own: `echo "Bring two litres of water" > tips.txt`, then `git add tips.txt`, then `git commit -m "Add hiking tips"`. A new station appears, and the header reads `on branch main · 1 ahead of origin/main`.
 3. Run `git push origin main`. Read the output (below). In the picture, the `remote origin/main` tag moves onto your new station, and the header reads `level with origin/main`.
 4. Run `git ls-remote --heads origin`. The server's `main` now shows your commit's ID.

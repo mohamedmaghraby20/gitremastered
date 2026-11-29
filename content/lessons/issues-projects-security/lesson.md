@@ -142,7 +142,7 @@ head: main
 :::try-it
 1. Open a small issue of your own to close: run `gh issue create --title "The address is missing" --body "README.md does not say where the shop is." --label documentation`. Note the number at the end of the address `gh` prints.
 2. Run `echo "Find us at 12 Mill Lane." >> README.md`. In the picture, the `README.md` sheet in the working tree is marked as changed.
-3. Run `git commit -am "Add the bakery's address" -m "Fixes #<number>"` with your issue's number. In the picture, a new station "Add the bakery's address" appears, and the `branch main` tag and the `HEAD · you` pin move onto it. The `remote origin/main` tag stays one station behind.
+3. Run `git commit -am "Add the bakery's address" -m "Fixes #<number>"` with your issue's number. In the picture, a new station "Add the bakery's address" appears, and HEAD and the `main` label move onto it. The `remote origin/main` tag stays one station behind.
 4. Run `gh issue list`. The issue "The address is missing" is still open: the commit has not left your computer.
 5. Run `git push`. In the picture, the `remote origin/main` tag moves onto the new station.
 6. Run `gh issue list` again. The issue is gone from the list of open issues. `gh issue view <number>` says `Closed` on its second line. If the issue is still listed, wait a few seconds and look again: GitHub closes it just after the push.

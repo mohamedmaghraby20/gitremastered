@@ -63,7 +63,7 @@ The terminal on the right opens in a small practice project: a family's recipe c
 :::try-it
 1. Run `git --version`. Git prints its version, like `git version 2.55.0`. This only proves Git is installed and answering.
 2. Run `git status`. Git answers "nothing to commit, working tree clean": every file in the folder matches the last version Git recorded.
-3. Run `git log --oneline`. Git lists the project's history, newest first, one line per recorded version. In the picture, the history map shows the same thing drawn left to right: six stations, with a `HEAD · you` pin and a `branch main` tag on the newest one.
+3. Run `git log --oneline`. Git lists the project's history, newest first, one line per recorded version. In the picture, the history map shows the same thing drawn left to right: six stations, with the text `HEAD → main` above the newest one. That text marks where you are in the history; a later lesson explains it.
 :::
 
 ```console

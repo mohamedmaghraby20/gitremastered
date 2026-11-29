@@ -97,7 +97,7 @@ Read one line: the name, the newest commit, the upstream in square brackets, and
 
 :::try-it
 1. Run `git branch -vv`. Two branches are listed. `main` shows `[origin/main]`; `feature` shows no brackets.
-2. Look at the picture. The newest station on the top row carries two tags: `branch main` and `remote origin/main`. The header above the files desk reads `on branch main · level with origin/main`.
+2. Look at the picture. The newest station on the top row carries two labels: `main` and `remote origin/main`. The header above the files desk reads `on branch main · level with origin/main`.
 :::
 
 ### Publish a new branch: `git push -u`
@@ -109,7 +109,7 @@ A branch with no upstream is private. Nobody else can see it, and plain `git pus
 Practise on a branch of your own, so `feature` stays as it is for the first challenge at the end of this lesson.
 
 :::try-it
-1. Create a branch and a commit: `git switch -c try-colors`, then `echo "blue, green" > colors.txt`, `git add colors.txt` and `git commit -m "Add colors"`. In the picture, a new station appears with the `branch try-colors` tag and the `HEAD · you` pin.
+1. Create a branch and a commit: `git switch -c try-colors`, then `echo "blue, green" > colors.txt`, `git add colors.txt` and `git commit -m "Add colors"`. In the picture, a new station appears with `HEAD → try-colors` above it.
 2. Run `git push`. Git refuses: `fatal: The current branch try-colors has no upstream branch.` It does not know which server branch this one belongs to.
 3. Run `git push -u origin try-colors`. Git prints `* [new branch]      try-colors -> try-colors` and `branch 'try-colors' set up to track 'origin/try-colors'.` In the picture, a `remote origin/try-colors` tag appears on the same station, and the header reads `on branch try-colors · level with origin/try-colors`.
 4. Run `git branch -vv`. The line for `try-colors` now shows `[origin/try-colors]`.
@@ -158,9 +158,9 @@ answer: "Still `[origin/main]`, as if nothing happened. `git branch -vv` reads y
 :::
 
 :::try-it
-1. Run `git switch main`, then `git fetch`. Git prints the two lines above. In the picture, two new stations appear: "Point to the docs" and "Start search". The `remote origin/main` tag moves forward to "Point to the docs"; the `branch main` tag stays where it was. If the rows are hard to see, press "Expand" on the History panel.
+1. Run `git switch main`, then `git fetch`. Git prints the two lines above. In the picture, two new stations appear: "Point to the docs" and "Start search". The `remote origin/main` tag moves forward to "Point to the docs"; the `main` label stays where it was. If the rows are hard to see, press "Expand" on the History panel.
 2. Run `git status`. It says `Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.` The header in the picture reads `on branch main · 1 behind origin/main`.
-3. Run `git switch search`. Git creates your own `search` and says it tracks `origin/search`. In the picture, the "Start search" station now carries both `branch search` and `remote origin/search`.
+3. Run `git switch search`. Git creates your own `search` and says it tracks `origin/search`. In the picture, the "Start search" station now carries both the `search` label and `remote origin/search`.
 4. Run `git switch main` to go back.
 :::
 
@@ -199,7 +199,7 @@ and have 1 and 1 different commits each, respectively.
 The fix is the one from the previous lesson: pull, then push.
 
 :::try-it
-1. On `main`, make a commit: `echo "ship on Friday" > plan.txt`, `git add plan.txt`, `git commit -m "Add plan"`. In the picture, your new station goes on the top row with `branch main`, and "Point to the docs" with `remote origin/main` sits on a row below. The header reads `on branch main · 1 ahead, 1 behind origin/main`.
+1. On `main`, make a commit: `echo "ship on Friday" > plan.txt`, `git add plan.txt`, `git commit -m "Add plan"`. In the picture, your new station goes on the top row with the `main` label, and "Point to the docs" with `remote origin/main` sits on a row below. The header reads `on branch main · 1 ahead, 1 behind origin/main`.
 2. Run `git pull --no-edit`. Git fetches and merges `origin/main` into `main`; `--no-edit` accepts the ready-made merge message, so no editor opens. In the picture, a merge station joins the two rows, and the header reads `2 ahead of origin/main`: your commit and the merge commit.
 3. Run `git push`. No names needed: `main` has an upstream. The `remote origin/main` tag jumps onto the merge station, and the header reads `level with origin/main`.
 :::
@@ -270,10 +270,10 @@ From ../origin
 ```
 
 :::try-it
-1. Run `git push origin --delete try-colors`. In the picture, the `remote origin/try-colors` tag disappears; the `branch try-colors` tag stays.
+1. Run `git push origin --delete try-colors`. In the picture, the `remote origin/try-colors` tag disappears; the `try-colors` label stays.
 2. Play the teammate for one command: `git -C ../teammate push origin --delete search`. This runs Git inside the teammate's folder, next to yours, and deletes `search` on the server.
 3. Run `git fetch`, then `git branch -r` (`-r` lists remote-tracking branches). `origin/search` is still listed: the plain fetch did not remove it.
-4. Run `git fetch --prune`. Git prints `- [deleted]  (none) -> origin/search`, and the `remote origin/search` tag disappears from the picture. Your own `branch search` stays until you delete it.
+4. Run `git fetch --prune`. Git prints `- [deleted]  (none) -> origin/search`, and the `remote origin/search` tag disappears from the picture. Your own `search` label stays until you delete it.
 :::
 
 :::careful

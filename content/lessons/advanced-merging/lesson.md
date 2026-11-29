@@ -43,9 +43,9 @@ $ git log --oneline --graph --all
 Build a conflict that looks like a real one: the other branch has two commits, and only one of them clashes with yours.
 
 :::try-it
-1. Create a recipe and commit it: `printf 'Boil the water\nSteep for 3 minutes\nServe hot\n' > tea.txt`, then `git add tea.txt`, then `git commit -m "Add tea recipe"`. In the picture, a new station appears on the map with the `branch main` tag on it.
-2. Run `git switch -c try-strong`. Change the second line: `printf 'Boil the water\nSteep for 5 minutes\nServe hot\n' > tea.txt`, then `git commit -am "Steep the tea longer"`. In the picture, a station appears with the `branch try-strong` tag on it.
-3. Still on `try-strong`, add a fourth line: `echo "Add lemon" >> tea.txt`, then `git commit -am "Add lemon"`. The `branch try-strong` tag moves one station further.
+1. Create a recipe and commit it: `printf 'Boil the water\nSteep for 3 minutes\nServe hot\n' > tea.txt`, then `git add tea.txt`, then `git commit -m "Add tea recipe"`. In the picture, a new station appears on the map with the `main` label on it.
+2. Run `git switch -c try-strong`. Change the second line: `printf 'Boil the water\nSteep for 5 minutes\nServe hot\n' > tea.txt`, then `git commit -am "Steep the tea longer"`. In the picture, a station appears with the `try-strong` label on it.
+3. Still on `try-strong`, add a fourth line: `echo "Add lemon" >> tea.txt`, then `git commit -am "Add lemon"`. The `try-strong` label moves one station further.
 4. Run `git switch main`. Change the same second line in another way: `printf 'Boil the water\nSteep for 3 minutes with the lid on\nServe hot\n' > tea.txt`, then `git commit -am "Keep the lid on"`. In the picture, the two branches now run on two rows.
 5. Run `git merge try-strong`. Git prints `CONFLICT (content): Merge conflict in tea.txt`. In the picture, a banner reads "Merge stopped: 1 file has a conflict" and the `tea.txt` sheet is marked `conflict`.
 6. Run `cat tea.txt`. The second line is inside [conflict markers](term:conflict-marker). The line `Add lemon` is below them, with no markers: Git merged that part by itself.
@@ -391,7 +391,7 @@ Add lemon
 
 :::try-it
 1. Run `git config rerere.enabled true`. Nothing is printed; the setting is saved for this repository.
-2. Take back the merge from the last Try-it: `git reset --hard HEAD~`. Git prints `HEAD is now at …  Keep the lid on`. In the picture, the merge station leaves the map and the `branch main` tag is back on `Keep the lid on`.
+2. Take back the merge from the last Try-it: `git reset --hard HEAD~`. Git prints `HEAD is now at …  Keep the lid on`. In the picture, the merge station leaves the map and the `main` label is back on `Keep the lid on`.
 3. Run `git merge try-strong`. The conflict returns, and Git prints the new line `Recorded preimage for 'tea.txt'`.
 4. Resolve it once more: `printf 'Boil the water\nSteep for 5 minutes with the lid on\nServe hot\nAdd lemon\n' > tea.txt`, then `git add tea.txt`, then `git commit --no-edit`. Git prints `Recorded resolution for 'tea.txt'.` In the picture, the merge station is back.
 5. Take the merge back again: `git reset --hard HEAD~`. The merge station leaves the map a second time.

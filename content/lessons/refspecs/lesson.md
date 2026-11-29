@@ -174,10 +174,10 @@ answer: "Nothing. The refspec has no source, so nothing of yours is involved. On
 :::
 
 :::try-it
-1. Make a branch of your own to play with: `git branch scratch`. On the history map, a `branch scratch` tag appears on the same station as `main`.
+1. Make a branch of your own to play with: `git branch scratch`. On the history map, a `scratch` label appears on the same station as `main`.
 2. Run `git push origin scratch:tmp/scratch`. Git prints `* [new branch]      scratch -> tmp/scratch`. On the map, a `remote origin/tmp/scratch` tag appears on that station: a push updates your record of the server too.
 3. Run `git ls-remote origin`. This lists the refs on the server itself. The branch is there as `refs/heads/tmp/scratch`, and there is no `refs/heads/scratch`.
-4. Run `git push origin :tmp/scratch`. Git prints `- [deleted]         tmp/scratch`, and the `remote origin/tmp/scratch` tag leaves the map. The `branch scratch` tag stays.
+4. Run `git push origin :tmp/scratch`. Git prints `- [deleted]         tmp/scratch`, and the `remote origin/tmp/scratch` tag leaves the map. The `scratch` label stays.
 5. Remove your local branch too: `git branch -d scratch`.
 :::
 

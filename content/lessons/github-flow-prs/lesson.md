@@ -123,7 +123,7 @@ answer: "None of them. A pull request is only a request. main moves on GitHub wh
 :::
 
 :::try-it
-1. Create the branch and a commit: `git switch -c try-footer`, then `echo "Corner Cafe, 12 Mill Street" > footer.txt`, `git add footer.txt` and `git commit -m "Add footer"`. In the picture, a new station "Add footer" appears with the `branch try-footer` tag and the `HEAD · you` pin.
+1. Create the branch and a commit: `git switch -c try-footer`, then `echo "Corner Cafe, 12 Mill Street" > footer.txt`, `git add footer.txt` and `git commit -m "Add footer"`. In the picture, a new station "Add footer" appears with `HEAD → try-footer` above it.
 2. Run `git push -u origin try-footer`. Git prints `* [new branch]      try-footer -> try-footer`. GitHub adds a few `remote:` lines with a link for opening a pull request in the browser. In the picture, a `remote origin/try-footer` tag appears on the same station.
 3. Run `gh pr create --title "Add a footer" --body "Adds the address line for the bottom of every page."`. `gh` prints the address of the pull request. Nothing moves in the picture: no commit was made.
 4. Run `gh pr list`. One line appears: the number (`#1` in a new repository), the title "Add a footer" and the branch `try-footer`.
@@ -209,7 +209,7 @@ To https://github.com/your-name/gitremastered-practice-github-flow-prs.git
 Pro Git explains why teams add commits here, and do not replace the old ones: the page keeps the whole story. Someone who reads it a year later sees the first version, the comment and the fix, in order.
 
 :::try-it
-1. Run `echo "Phone 555 0100" >> footer.txt`, then `git commit -am "Add phone number to footer"`. In the picture, a second station appears on your branch; `branch try-footer` moves onto it and `remote origin/try-footer` stays one station behind.
+1. Run `echo "Phone 555 0100" >> footer.txt`, then `git commit -am "Add phone number to footer"`. In the picture, a second station appears on your branch; the `try-footer` label moves onto it and `remote origin/try-footer` stays one station behind.
 2. Run `git push`. Git prints `6620b76..4358609  try-footer -> try-footer` with your own IDs. In the picture, `remote origin/try-footer` catches up.
 3. Run `gh pr view`. The summary now reads "wants to merge 2 commits into main from try-footer".
 :::
@@ -320,8 +320,8 @@ Your teammate Tariq has a commit waiting in the folder next to yours. In the nex
 
 :::try-it
 1. Play the teammate for one command: `git -C ../teammate push`. This runs Git inside Tariq's folder and pushes his commit "Add scone to menu" to `main` on GitHub. Nothing moves in your picture: your repository has not asked GitHub yet.
-2. Run `git fetch origin`. Git prints `main -> origin/main`. In the picture, a new station "Add scone to menu" appears on its own row with the `remote origin/main` tag; `branch main` stays where it was.
-3. Run `git merge origin/main --no-edit`. `--no-edit` accepts the ready-made merge message, so no editor opens. In the picture, a merge station joins the two rows and `branch try-footer` moves onto it.
+2. Run `git fetch origin`. Git prints `main -> origin/main`. In the picture, a new station "Add scone to menu" appears on its own row with the `remote origin/main` tag; the `main` label stays where it was.
+3. Run `git merge origin/main --no-edit`. `--no-edit` accepts the ready-made merge message, so no editor opens. In the picture, a merge station joins the two rows and the `try-footer` label moves onto it.
 4. Run `git push`. In the picture, `remote origin/try-footer` moves onto the merge station.
 :::
 
@@ -384,7 +384,7 @@ head: main
 :::
 
 :::try-it
-1. Run `gh pr merge --merge --delete-branch`. `gh` prints the lines above. In the picture, a new station "Merge pull request #1 from your-name/try-footer" appears; `branch main`, `remote origin/main` and the `HEAD · you` pin sit on it, and the `branch try-footer` tag is gone.
+1. Run `gh pr merge --merge --delete-branch`. `gh` prints the lines above. In the picture, a new station "Merge pull request #1 from your-name/try-footer" appears; `HEAD → main` and `remote origin/main` sit on it, and the `try-footer` label is gone.
 2. Run `git log --oneline -3`. The newest commit is the merge commit GitHub made.
 3. Run `git branch -a`. Your local `try-footer` is gone, but `remotes/origin/try-footer` is still listed: that record is stale.
 4. Run `git fetch --prune`. Git prints `- [deleted]         (none)     -> origin/try-footer`, and the `remote origin/try-footer` tag leaves the picture.

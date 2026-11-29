@@ -164,9 +164,9 @@ Read the result line from the left. The `+` and `(forced update)` say the branch
 The practice project on the right is a small bakery website, connected to your practice repository on GitHub as `origin`. It is built when you start the first challenge. A second clone, `../teammate`, sits next to it, so you can play a teammate. The branch `add-menu` belongs to the challenges. For the Try-its, make a branch of your own.
 
 :::try-it
-1. Run `git switch -c try-notes main`, then `echo "flour" > notes.txt`, `git add notes.txt` and `git commit -m "Add notes"`. In the picture, a new station "Add notes" appears with the `branch try-notes` tag and the `HEAD · you` pin.
+1. Run `git switch -c try-notes main`, then `echo "flour" > notes.txt`, `git add notes.txt` and `git commit -m "Add notes"`. In the picture, a new station "Add notes" appears with `HEAD → try-notes` above it.
 2. Run `git push -u origin try-notes`. Git prints `* [new branch]      try-notes -> try-notes`. In the picture, a `remote origin/try-notes` tag appears on the same station.
-3. Rewrite the commit: `git commit --amend -m "Add shopping notes"`. In the picture, a new station "Add shopping notes" takes `branch try-notes`; the old station "Add notes" keeps `remote origin/try-notes` on a row below. The header reads `on branch try-notes · 1 ahead, 1 behind origin/try-notes`.
+3. Rewrite the commit: `git commit --amend -m "Add shopping notes"`. In the picture, a new station "Add shopping notes" takes the `try-notes` label; the old station "Add notes" keeps `remote origin/try-notes` on a row below. The header reads `on branch try-notes · 1 ahead, 1 behind origin/try-notes`.
 4. Run `git push`. Git answers `! [rejected]` with `(non-fast-forward)`: the server's commit "Add notes" is not in your branch's history.
 5. Run `git push --force-with-lease`. Git prints a line that starts with `+` and ends with `(forced update)`. In the picture, the `remote origin/try-notes` tag jumps onto your station "Add shopping notes". No branch reaches the old commit "Add notes" any more.
 6. Run `git status`. It says `Your branch is up to date with 'origin/try-notes'.`
@@ -237,7 +237,7 @@ Do not run `git rebase origin/try-notes` here. That replays your rewritten commi
 3. Back as yourself, rewrite your commit again: `git commit --amend -m "Add the shopping notes"`.
 4. Run `git push --force-with-lease`. Git answers `! [rejected]` with `(stale info)`. The teammate's commit is still on the server.
 5. Run `git fetch`. In the picture, a new station "Add eggs" appears with the `remote origin/try-notes` tag, on a row beside yours.
-6. Run `git cherry-pick origin/try-notes`. In the picture, a second station "Add eggs" appears on your row, and `branch try-notes` moves onto it.
+6. Run `git cherry-pick origin/try-notes`. In the picture, a second station "Add eggs" appears on your row, and the `try-notes` label moves onto it.
 7. Run `git push --force-with-lease`. Git prints `(forced update)`, and the `remote origin/try-notes` tag jumps onto your newest station. Run `git log --oneline -3`: "Add eggs" sits on top of "Add the shopping notes".
 :::
 
@@ -281,7 +281,7 @@ The setting does nothing to a normal push or to a plain `--force`. It only stren
 4. Ask what the plain lease would do, without doing it: `git push --force-with-lease --dry-run`. `--dry-run` prints the result and sends nothing. Git prints `(forced update)`: the lease would pass, and "Add milk" would be dropped.
 5. Run `git push --force-with-lease --force-if-includes`. Git answers `! [rejected]` with `(remote ref updated since checkout)`. "Add milk" is safe.
 6. Run `git cherry-pick origin/try-notes`. A station "Add milk" appears on your row.
-7. Run `git push --force-with-lease=try-notes:origin/try-notes`. Git prints `(forced update)`. In the picture, `remote origin/try-notes` and `branch try-notes` sit on the same station again.
+7. Run `git push --force-with-lease=try-notes:origin/try-notes`. Git prints `(forced update)`. In the picture, `remote origin/try-notes` and the `try-notes` label sit on the same station again.
 :::
 
 ### When a force push is fine, and when never

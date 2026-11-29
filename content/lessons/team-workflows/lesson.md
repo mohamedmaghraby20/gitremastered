@@ -170,10 +170,10 @@ head: main
 Nothing on `main` was ever at risk while you tried things. That is the whole point of a topic branch.
 
 :::try-it
-1. Run `git switch develop`, then `git switch -c try-labels`. Git prints `Switched to a new branch 'try-labels'`. In the picture, a `branch try-labels` tag appears on the same station as `branch develop`, and the `HEAD · you` pin belongs to it.
-2. Run `echo "Labels: work, home" > labels.txt`, then `git add labels.txt`, then `git commit -m "Add labels"`. In the picture, a new station appears and the `branch try-labels` tag moves onto it. The `branch develop` tag stays behind.
-3. Run `git switch develop`, then `git merge try-labels`. Git prints `Fast-forward`, because `develop` did not move while you worked. In the picture, the `branch develop` tag moves onto the `Add labels` station.
-4. Run `git branch -d try-labels`. Git prints `Deleted branch try-labels (was …)`. In the picture, the `branch try-labels` tag disappears and its station stays: the commit now belongs to `develop`.
+1. Run `git switch develop`, then `git switch -c try-labels`. Git prints `Switched to a new branch 'try-labels'`. In the picture, a `try-labels` label appears on the same station as the `develop` label, and the text above it reads `HEAD → try-labels`.
+2. Run `echo "Labels: work, home" > labels.txt`, then `git add labels.txt`, then `git commit -m "Add labels"`. In the picture, a new station appears and the `try-labels` label moves onto it. The `develop` label stays behind.
+3. Run `git switch develop`, then `git merge try-labels`. Git prints `Fast-forward`, because `develop` did not move while you worked. In the picture, the `develop` label moves onto the `Add labels` station.
+4. Run `git branch -d try-labels`. Git prints `Deleted branch try-labels (was …)`. In the picture, the `try-labels` label disappears and its station stays: the commit now belongs to `develop`.
 :::
 
 ### Long-running branches: levels of trust
@@ -211,7 +211,7 @@ answer: "A fast-forward: the main label moves to develop's newest commit and no 
 
 :::try-it
 1. Run `git switch main`, then `git log --oneline main..develop`. Git lists three commits, with your `Add labels` on top: this is the next release.
-2. Run `git merge --no-ff develop --no-edit`. Git prints `Merge made by the 'ort' strategy.` In the picture, a new station `Merge branch 'develop'` appears on the top row with the `branch main` tag on it, and a track from the `branch develop` station runs into it.
+2. Run `git merge --no-ff develop --no-edit`. Git prints `Merge made by the 'ort' strategy.` In the picture, a new station `Merge branch 'develop'` appears on the top row with the `main` label on it, and a track from the station with the `develop` label runs into it.
 3. Run `git log --oneline --graph`. The drawing shows `main` as the straight line on the left and the release as a loop that joins it.
 4. Run `git log --oneline main..develop`. Git prints nothing: everything on `develop` is released.
 :::

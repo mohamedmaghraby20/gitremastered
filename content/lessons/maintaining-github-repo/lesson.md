@@ -160,7 +160,7 @@ head: main
 :::
 
 :::try-it
-1. In the challenge you started, run `gh pr list` again and read the number. Then run `git fetch origin pull/<number>/head:look`, with your number in place of `<number>`. Git prints `refs/pull/<number>/head -> look`. In the picture, a new station "Add lentil soup" appears with the label `branch look` on it. The `branch main` label and the `HEAD · you` pin stay on the station before it.
+1. In the challenge you started, run `gh pr list` again and read the number. Then run `git fetch origin pull/<number>/head:look`, with your number in place of `<number>`. Git prints `refs/pull/<number>/head -> look`. In the picture, a new station "Add lentil soup" appears with the label `look` on it. HEAD and the `main` label stay on the station before it.
 2. Run `cat recipes.txt`. The file has two recipes and no lentil soup: you are still on `main`, and a fetch never changes your files.
 3. Run `git log --oneline main..look`. Git lists one commit, "Add lentil soup": what the branch `look` has and `main` does not.
 4. Run `git branch -D look`. Git answers `Deleted branch look`, and in the picture the label and its station disappear. The challenge asks for this fetch again later, under another branch name, so nothing is solved yet.
