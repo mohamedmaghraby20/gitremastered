@@ -14,6 +14,7 @@ At the release, each idea becomes a GitHub issue labelled `idea` or `after-1.0`,
 | F3 | "Ask AI" with the student's own AI account | idea | M |
 | F4 | Resources page for further study | planned | S |
 | F5 | Repository docs cleanup | planned | S |
+| F6 | First-run tour for new students | idea | S |
 
 ---
 
@@ -66,3 +67,12 @@ At the release, each idea becomes a GitHub issue labelled `idea` or `after-1.0`,
   - Fold the lesson rules from the phase briefs into `docs/writing-lessons.md` and the `lesson-writer` agent.
   - Rewrite `docs/SPEC.md` as `docs/architecture.md` (how the system works today), without the approval history.
   - Add the remaining community files: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, issue and pull request templates.
+
+## F6. First-run tour for new students
+
+- **Problem:** a student who opens the app for the first time doesn't know how it works or how to get around.
+- **Idea:** a short guided tour on first launch (an onboarding tour) that points out the side panel, search, course map, command index, the lesson screen (text, terminal, History, Files) and back/forward.
+- **Open questions:**
+  - Highlights on the real screens, or a few welcome slides?
+  - Skippable, and replayable from Settings?
+  - Wait for the design pass (proposal P5), so the tour shows the final screens.
