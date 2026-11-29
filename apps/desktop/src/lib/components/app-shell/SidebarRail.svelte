@@ -1,8 +1,8 @@
 <!--
   SidebarRail.svelte
   The folded, 56px-wide side panel used on lesson pages: per main link a 14px icon with a short
-  word under it (Home, Map, Index, Settings), so every icon says where it leads. A button at
-  the bottom opens the full side panel.
+  word under it (Home, Map, Index, Settings), so every icon says where it leads. The first item,
+  "Panel", opens the full side panel; a hairline separates it from the links.
   Inputs: currentPath (the path of the page on screen), onopen (opens the full panel).
 -->
 <script lang="ts">
@@ -24,8 +24,33 @@
 
 <nav
 	aria-label="Main"
-	class="flex w-14 shrink-0 flex-col items-center gap-1 border-r bg-surface-sunken py-3"
+	class="side-panel-enter flex w-14 shrink-0 flex-col items-center gap-1 border-r bg-surface-sunken py-3"
 >
+	<button
+		type="button"
+		onclick={onopen}
+		data-shape-toggle
+		aria-label="Open the side panel"
+		title="Open the side panel"
+		class="flex w-11.5 cursor-pointer flex-col items-center gap-0.5 rounded-medium border border-border py-1.5 text-ink-muted hover:border-border-strong hover:bg-surface hover:text-ink"
+	>
+		<svg
+			class="size-3.5"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<rect x="3" y="4" width="18" height="16" rx="2" />
+			<path d="M9 4v16M13 10l2 2-2 2" />
+		</svg>
+		<span class="type-label-small" aria-hidden="true">Panel</span>
+	</button>
+	<span class="my-1 h-px w-8 bg-border" aria-hidden="true"></span>
+
 	{#each mainLinks as link (link.href)}
 		{@const isActive = isLinkActive(currentPath, link.href)}
 		<a
@@ -42,26 +67,4 @@
 			<span class="type-label-small" aria-hidden="true">{shortLabels[link.icon]}</span>
 		</a>
 	{/each}
-	<button
-		type="button"
-		onclick={onopen}
-		data-shape-toggle
-		aria-label="Open the side panel"
-		title="Open the side panel"
-		class="mt-auto grid size-8 cursor-pointer place-items-center rounded-medium text-ink-muted hover:bg-surface hover:text-ink"
-	>
-		<svg
-			class="size-3.5"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.5"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			aria-hidden="true"
-		>
-			<rect x="3" y="4" width="18" height="16" rx="2" />
-			<path d="M9 4v16M13 10l2 2-2 2" />
-		</svg>
-	</button>
 </nav>

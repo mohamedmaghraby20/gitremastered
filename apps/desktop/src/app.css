@@ -185,3 +185,23 @@
 		outline-offset: 2px;
 	}
 }
+
+/*
+ * The side panel slides in a few pixels and fades in when it changes shape (full panel or
+ * rail), so the change reads as one panel folding, not a jump. Only transform and opacity
+ * move; with reduce motion on, duration-base is 0 and it simply appears.
+ */
+@keyframes side-panel-enter {
+	from {
+		opacity: 0;
+		transform: translateX(calc(-1 * var(--space-3)));
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.side-panel-enter {
+	animation: side-panel-enter var(--duration-base) ease-out;
+}

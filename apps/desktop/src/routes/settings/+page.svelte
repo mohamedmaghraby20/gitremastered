@@ -7,7 +7,7 @@
 -->
 <script lang="ts">
 	import { buildPageTitle } from '$lib/app-info/page-title';
-	import { applyTheme, readAppliedTheme, type ThemeChoice } from '$lib/theme/theme';
+	import { applyTheme, type ThemeChoice } from '$lib/theme/theme';
 	import { SegmentedSwitch, type SegmentedSwitchOption } from '$lib/components/ui/segmented-switch';
 	import SettingRow from '$lib/components/settings/SettingRow.svelte';
 	import LessonTextSizeRow from '$lib/components/settings/LessonTextSizeRow.svelte';
@@ -16,7 +16,7 @@
 	import GitHubSection from '$lib/components/settings/GitHubSection.svelte';
 	import ResetProgress from '$lib/components/settings/ResetProgress.svelte';
 	import AboutSection from '$lib/components/settings/AboutSection.svelte';
-	import { saveThemeChoice } from '$lib/stores/progress';
+	import { progress, saveThemeChoice } from '$lib/stores/progress';
 
 	const themeOptions: SegmentedSwitchOption<ThemeChoice>[] = [
 		{ value: 'light', label: 'Light' },
@@ -24,7 +24,8 @@
 		{ value: 'system', label: 'System' }
 	];
 
-	let chosenTheme: ThemeChoice = $state(readAppliedTheme());
+	// The saved choice, so the switch also follows the theme button in the top bar.
+	const chosenTheme: ThemeChoice = $derived($progress.theme);
 
 	/**
 	 * Applies the theme the student picked, shows it on the switch and saves it.
@@ -32,7 +33,6 @@
 	 */
 	function chooseTheme(newTheme: ThemeChoice): void {
 		applyTheme(newTheme);
-		chosenTheme = newTheme;
 		void saveThemeChoice(newTheme);
 	}
 </script>

@@ -36,6 +36,22 @@ export function applyTheme(
 }
 
 /**
+ * Works out the theme the quick switch in the top bar should change to: the opposite of what
+ * the student sees now. With "system", what they see depends on the computer's setting.
+ * @param appliedTheme - the choice applied now ("light", "dark" or "system")
+ * @param doesSystemPreferDark - true when the computer is set to a dark look
+ * @returns "light" or "dark", never "system", so the switch always gives a visible change
+ */
+export function findOppositeTheme(
+	appliedTheme: ThemeChoice,
+	doesSystemPreferDark: boolean
+): 'light' | 'dark' {
+	const visibleTheme =
+		appliedTheme === 'system' ? (doesSystemPreferDark ? 'dark' : 'light') : appliedTheme;
+	return visibleTheme === 'dark' ? 'light' : 'dark';
+}
+
+/**
  * Reads which theme is applied right now.
  * @param rootElement - the element to read; the <html> element in the app
  * @returns "light" or "dark" if one is set, otherwise "system"

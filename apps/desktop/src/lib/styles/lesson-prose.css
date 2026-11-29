@@ -42,11 +42,14 @@
 	font-weight: 600;
 }
 
-/* Inline code: small mono chip. */
+/*
+ * Inline code: small mono chip. The plain border token almost vanishes on white, so the edge
+ * mixes in border-strong: a clear outline that is still lighter than a button's edge.
+ */
 .lesson-prose :not(pre) > code,
 .lesson-lede code {
-	padding: 1px var(--space-1);
-	border: 1px solid var(--border);
+	padding: 1px calc(var(--space-1) * 1.5);
+	border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
 	border-radius: var(--radius-small);
 	background: var(--surface-sunken);
 	font-family: var(--type-code-family);

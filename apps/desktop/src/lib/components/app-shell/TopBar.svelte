@@ -2,7 +2,8 @@
   TopBar.svelte
   The 56px bar across the top of every screen (docs/DESIGN.md "Layout"): the wordmark (goes
   Home), Back and Forward through every page visited (Alt+← / Alt+→, the mouse's side buttons),
-  the search box (opens the quick search panel; Ctrl+K or Cmd+K from anywhere), and Settings.
+  the search box (opens the quick search panel; Ctrl+K or Cmd+K from anywhere), the light /
+  dark theme switch, and Settings.
   Input: currentPath, the path of the page on screen (to mark Settings when it is open).
 -->
 <script lang="ts">
@@ -11,6 +12,7 @@
 	import { isInsideTerminal, isSearchShortcut } from '$lib/navigation/keyboard-shortcuts';
 	import { findNeighbour, navigationHistory, travel } from '$lib/stores/navigation-history';
 	import SearchPanel from '$lib/components/search/SearchPanel.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 
 	let { currentPath }: { currentPath: string } = $props();
 
@@ -166,6 +168,8 @@
 			Ctrl K
 		</kbd>
 	</button>
+
+	<ThemeToggle />
 
 	<a
 		href={resolve('/settings')}

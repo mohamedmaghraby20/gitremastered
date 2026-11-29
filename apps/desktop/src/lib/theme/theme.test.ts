@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { applyTheme, readAppliedTheme, type ThemeTarget } from './theme';
+import { applyTheme, findOppositeTheme, readAppliedTheme, type ThemeTarget } from './theme';
 
 /**
  * Makes a stand-in for the <html> element that only remembers its attributes.
@@ -56,5 +56,17 @@ describe('readAppliedTheme', () => {
 		expect(readAppliedTheme(rootElement)).toBe('system');
 		rootElement.setAttribute('data-theme', 'purple');
 		expect(readAppliedTheme(rootElement)).toBe('system');
+	});
+});
+
+describe('findOppositeTheme', () => {
+	it('switches an explicit choice to the other theme', () => {
+		expect(findOppositeTheme('light', true)).toBe('dark');
+		expect(findOppositeTheme('dark', false)).toBe('light');
+	});
+
+	it('switches "system" away from what the computer shows', () => {
+		expect(findOppositeTheme('system', true)).toBe('light');
+		expect(findOppositeTheme('system', false)).toBe('dark');
 	});
 });

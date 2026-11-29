@@ -2,7 +2,7 @@
   SidebarFull.svelte
   The full, 248px-wide side panel: the main links with an icon and their text, progress along
   the chosen path ("Pro path" with a bar), the lessons of the module the student is in, and the
-  book credit. On lesson pages it has a button that folds it back to the rail.
+  book credit. On lesson pages a labeled "Hide panel" button at the top folds it back to the rail.
   Inputs: currentPath (the path of the page on screen),
           onfold (optional: folds the panel to the rail; no button without it).
 -->
@@ -27,8 +27,32 @@
 
 <nav
 	aria-label="Main"
-	class="flex w-62 shrink-0 flex-col gap-6 overflow-y-auto border-r bg-surface-sunken p-3"
+	class="side-panel-enter flex w-62 shrink-0 flex-col gap-6 overflow-y-auto border-r bg-surface-sunken p-3"
 >
+	{#if onfold !== undefined}
+		<button
+			type="button"
+			onclick={onfold}
+			data-shape-toggle
+			class="type-small -mb-3 flex h-8.5 cursor-pointer items-center gap-2.5 rounded-medium border border-border px-2.5 text-ink-muted hover:border-border-strong hover:bg-surface hover:text-ink"
+		>
+			<svg
+				class="size-4"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<rect x="3" y="4" width="18" height="16" rx="2" />
+				<path d="M9 4v16M15 10l-2 2 2 2" />
+			</svg>
+			Hide panel
+		</button>
+	{/if}
+
 	<ul class="flex flex-col gap-0.5">
 		{#each mainLinks as link (link.href)}
 			{@const isActive = isLinkActive(currentPath, link.href)}
@@ -62,31 +86,7 @@
 		<SidebarModuleLessons group={currentModule} {currentPath} />
 	{/if}
 
-	<div class="mt-auto flex items-center justify-between gap-2 px-2.5">
-		<p class="type-caption m-0 font-normal text-ink-muted">Built on Pro Git · CC BY-NC-SA</p>
-		{#if onfold !== undefined}
-			<button
-				type="button"
-				onclick={onfold}
-				data-shape-toggle
-				aria-label="Fold the side panel"
-				title="Fold the side panel"
-				class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-medium text-ink-muted hover:bg-surface hover:text-ink"
-			>
-				<svg
-					class="size-3.5"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.5"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<rect x="3" y="4" width="18" height="16" rx="2" />
-					<path d="M9 4v16M15 10l-2 2 2 2" />
-				</svg>
-			</button>
-		{/if}
-	</div>
+	<p class="type-caption m-0 mt-auto px-2.5 font-normal text-ink-muted">
+		Built on Pro Git · CC BY-NC-SA
+	</p>
 </nav>

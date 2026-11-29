@@ -43,6 +43,22 @@
 	margin: 0;
 }
 
+/*
+ * Breathing room around the dark command strips (on top of the step's space-1 row gap):
+ * space-3 between a strip group and the text before or after it, space-2 between two strips.
+ */
+.lesson-prose .try-step > .try-command {
+	margin-top: var(--space-2);
+}
+
+.lesson-prose .try-step > .try-command + .try-command {
+	margin-top: var(--space-1);
+}
+
+.lesson-prose .try-step > .try-command + :not(.try-command) {
+	margin-top: var(--space-2);
+}
+
 /* The one serif sentence of a step. */
 .lesson-prose .try-say {
 	font-family: var(--type-lesson-family);

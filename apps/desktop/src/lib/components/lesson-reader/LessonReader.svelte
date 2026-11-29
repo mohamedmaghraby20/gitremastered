@@ -149,13 +149,13 @@
 		<div class="flex flex-col gap-12 pt-6" hidden={activeLayerId !== 'mustKnow'}>
 			{@render afterText?.()}
 		</div>
-	</div>
 
-	<LessonPager
-		previousLesson={place?.previousLesson ?? null}
-		nextLesson={place?.nextLesson ?? null}
-		{isReadingMode}
-	/>
+		<!-- The pager scrolls with the text: it is only reached at the very end of the lesson. -->
+		<LessonPager
+			previousLesson={place?.previousLesson ?? null}
+			nextLesson={place?.nextLesson ?? null}
+		/>
+	</div>
 </article>
 
 <style>

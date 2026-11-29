@@ -89,7 +89,9 @@ describe('LessonReader', () => {
 	it('links to the previous lesson and has no next link on the last lesson', async () => {
 		await render(LessonReader, { lesson: sampleLesson, place: samplePlace });
 
-		await expect.element(page.getByRole('link', { name: /04 Start a repo/ })).toBeVisible();
-		await expect.element(page.getByRole('link', { name: /→/ })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('link', { name: /Previous lesson: 04, Start a repo/ }))
+			.toBeVisible();
+		await expect.element(page.getByRole('link', { name: /^Next lesson/ })).not.toBeInTheDocument();
 	});
 });
