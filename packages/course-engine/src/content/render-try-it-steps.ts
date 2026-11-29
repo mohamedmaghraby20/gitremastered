@@ -8,7 +8,7 @@
  *   a colon or a sentence start) becomes a dark terminal strip with a copy button;
  * - Git's reply (directly after "Git prints", "Git answers", ...) becomes plain output
  *   under a "Git prints" label;
- * - a picture label (`HEAD · you`, `HEAD → main`, `branch main`) is drawn like the picture:
+ * - a picture label (`HEAD`, `HEAD → main`, `branch main`) is drawn like the picture:
  *   a small highlight label or an outlined branch label;
  * - anything else (a file name, a setting) stays inline code.
  *
@@ -97,7 +97,7 @@ const copyIconSvg =
  * @returns the label as HTML, or null when the code is not a picture label
  */
 function drawPictureLabel(codeText: string, textAfter: string): string | null {
-	const headMatch = /^HEAD(?: · you| → (\S+))?$/.exec(codeText);
+	const headMatch = /^HEAD(?: → (\S+))?$/.exec(codeText);
 	if (headMatch !== null) {
 		const headLabel = '<span class="picture-head">HEAD</span>';
 		const branchName = headMatch[1];

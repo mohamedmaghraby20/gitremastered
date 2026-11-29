@@ -82,17 +82,16 @@ describe('LessonBlocks', () => {
 		await expect.element(tryIt.getByText('git version 2.55.0')).toBeVisible();
 	});
 
-	it('draws picture labels in "Try it" like the picture, without "you"', async () => {
+	it('draws picture labels in "Try it" like the picture', async () => {
 		const markdown = [
 			':::try-it',
-			'1. Run `git log`. The picture shows a `HEAD · you` pin on `branch main`.',
+			'1. Run `git log`. The picture shows `HEAD → main`.',
 			':::'
 		].join('\n');
 		await render(LessonBlocks, { markdown });
 		const tryIt = page.getByRole('region', { name: 'Try it' });
 		await expect.element(tryIt.getByText('HEAD', { exact: true })).toBeVisible();
 		await expect.element(tryIt.getByText('main', { exact: true })).toBeVisible();
-		await expect.element(tryIt.getByText(/you/)).not.toBeInTheDocument();
 	});
 
 	it('draws a console block as a small terminal window with the folder path', async () => {

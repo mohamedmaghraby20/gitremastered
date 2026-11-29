@@ -49,10 +49,11 @@ describe('renderTryItSteps', () => {
 		expect(html.indexOf('git log')).toBeLessThan(html.indexOf('In the picture'));
 	});
 
-	it('draws HEAD as a small highlight label without "you"', () => {
-		const html = renderTryItSteps('1. Run `git log`. The picture shows a `HEAD · you` pin.');
-		expect(html).toContain('<span class="picture-head">HEAD</span>');
-		expect(html).not.toContain('you');
+	it('draws HEAD → main as a highlight label and a branch label', () => {
+		const html = renderTryItSteps('1. Run `git log`. The picture shows `HEAD → main`.');
+		expect(html).toContain(
+			'<span class="picture-head">HEAD</span> → <span class="picture-branch">main</span>'
+		);
 	});
 
 	it('draws a branch name as an outlined branch label', () => {
