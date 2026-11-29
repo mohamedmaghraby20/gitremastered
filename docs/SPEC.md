@@ -86,6 +86,7 @@ Commands (screen asks, core answers):
 | `get_github_state` | practice repository name | `GitHubState` (branches, pull requests, issues, releases, rules, workflow runs) |
 | `get_github_consent`, `grant_github_consent`, `revoke_github_consent` | none | the consent; only Rust's own native dialog can grant it |
 | `list_practice_repositories`, `delete_practice_repositories` | the names the student chose (delete) | names; deleting asks again in a native dialog |
+| `get_install_kind` (phase 7) | none | `self_updating` or `linux_deb` (see 13.3) |
 
 Events (core announces, screens react):
 
@@ -450,3 +451,66 @@ A task is done only when all tests, type checks and lints pass.
 2. ~~App prototype~~ Approved: linked in `docs/DESIGN.md` (home, course map, lesson, small-window lesson, search, command index, settings).
 3. Component inventory: derived from the approved prototype during `/plan`, so the plan holds one task per reusable component; components are built after the plan.
 4. ~~Final content format~~ Settled after the pilot review (2026-11-25): §4 as written, unchanged in shape. The review changed the engine, not the format: `file-is-committed` now needs the file in the latest commit.
+
+## 13. Releases and updates (phase 7)
+
+Decided by the user on 2026-11-29. v1.0 ships installers for Windows, macOS and Linux, built by GitHub Actions, and updates itself.
+
+### 13.1 Installers
+
+| System | Files | Updates |
+|---|---|---|
+| Windows | NSIS installer (`.exe`) | Automatic (Tauri updater) |
+| macOS | `.dmg`, Apple Silicon and Intel | Automatic |
+| Linux | AppImage | Automatic |
+| Linux | `.deb` | Manual: the app shows "Version X is out" with a download link and the `sudo apt install ./<file>.deb` command |
+
+No `.msi` or `.rpm`. v1.0 is unsigned: Windows SmartScreen and macOS Gatekeeper show a warning, and the README explains how to open the app anyway.
+
+### 13.2 Update flow
+
+1. Every time the app opens, it checks GitHub once for a newer version.
+2. No newer version, no internet, or a failed check: nothing is shown. Update errors never bother the student.
+3. A newer version: a banner asks first, "Version X is available · See what's new · Update now · Later".
+   - **See what's new** opens the release page in the system browser.
+   - **Later** hides the banner until the next launch. Nothing is saved.
+   - **Update now** downloads with a progress bar while the student keeps working, then shows "Update ready · Restart to finish".
+4. A failed download shows a short message with "Try again".
+5. Linux `.deb`: the banner shows the version, a Download button and the `sudo apt install ./<file>.deb` command with a Copy button.
+6. Nothing downloads before the student clicks **Update now**.
+7. Progress and settings survive updates: they live in the app data folder, apart from the installed app.
+
+### 13.3 Code
+
+| Piece | Where | What |
+|---|---|---|
+| `tauri-plugin-updater` | Rust + `@tauri-apps/plugin-updater` | Checks, downloads and installs; verifies the update's signature with the public key |
+| `tauri-plugin-process` | Rust + `@tauri-apps/plugin-process` | Restarts the app after an update |
+| `get_install_kind` | new command (3.3) | Input: none. Output: `self_updating` (Windows, macOS, Linux AppImage) or `linux_deb` (Linux without the `APPIMAGE` environment variable) |
+| Update store | `apps/desktop/src/lib/updates/` | Runs the flow in 13.2; the updater is passed in, so tests use a fake |
+| `UpdateBanner` | `apps/desktop/src/lib/components/app-shell/` | Shows the store's state at the top of the app shell |
+
+Store states: `checking` → `up_to_date` | `available` (version, notes) | `manual_download` (.deb) → `downloading` (percent) → `ready_to_restart`; plus `failed` (download only).
+
+Permissions for the main window: the updater's check, download and install, the process restart, and the opener for `https://github.com/mohamedmaghraby20/gitremastered/releases/*`. Nothing wider.
+
+### 13.4 Release workflow
+
+- Pushing a tag `v*` starts `.github/workflows/release.yml`.
+- `tauri-apps/tauri-action` builds on Windows, macOS (Apple Silicon and Intel) and Ubuntu, signs the update files and creates a **draft** release with the installers, `.sig` files and `latest.json`.
+- A person checks the draft and publishes it. The updater reads `https://github.com/mohamedmaghraby20/gitremastered/releases/latest/download/latest.json`.
+- The version lives in four files (`tauri.conf.json`, `src-tauri/Cargo.toml`, both `package.json`); a check fails when they differ.
+
+### 13.5 The updater key
+
+- One key signs every update. Its private half is in the GitHub secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, with a backup in the maintainer's password manager. It is never in a tracked file.
+- Only the public half is in `tauri.conf.json`, so every install has it.
+- Losing the private key means old installs can never update again.
+
+### 13.6 Out of scope for v1.0
+
+| Idea | Why |
+|---|---|
+| OS code signing (Windows certificate, Apple notarization) | Costs money; v1.0 ships unsigned with README help |
+| An apt repository for `.deb` updates | Needs hosting; the banner gives the command instead |
+| Silent updates | The student is always asked first |
