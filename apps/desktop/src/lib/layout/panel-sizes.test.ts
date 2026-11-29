@@ -4,22 +4,22 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { clampShare, limitsForMinimumSizes, shareFromKey, shareFromPointer } from './panel-sizes';
+import { clampShare, limitsForMinimumSizes, shareFromDrag, shareFromKey } from './panel-sizes';
 
 const limits = { smallest: 25, largest: 70 };
 
-describe('shareFromPointer', () => {
-	it('turns the pointer position into the first panel share', () => {
-		expect(shareFromPointer(500, 100, 1000, limits)).toBe(40);
+describe('shareFromDrag', () => {
+	it('grows the first panel by exactly the distance the pointer moved', () => {
+		expect(shareFromDrag(300, 100, 1000)).toBe(40);
+		expect(shareFromDrag(300, -100, 1000)).toBe(20);
 	});
 
-	it('never lets a panel vanish: the share stays inside the limits', () => {
-		expect(shareFromPointer(110, 100, 1000, limits)).toBe(25);
-		expect(shareFromPointer(1090, 100, 1000, limits)).toBe(70);
+	it('reports the share asked for, even past 0 or 100, so a push can be spotted', () => {
+		expect(shareFromDrag(300, -400, 1000)).toBe(-10);
 	});
 
 	it('is safe when the space has no size yet', () => {
-		expect(shareFromPointer(500, 0, 0, limits)).toBe(25);
+		expect(shareFromDrag(300, 100, 0)).toBe(50);
 	});
 });
 

@@ -10,7 +10,8 @@ import {
 	resolveReadingMode,
 	showOnlyPanel,
 	toggleOnlyPanel,
-	foldFilesForTerminal,
+	foldPanelAboveTerminal,
+	openPanelAboveTerminal,
 	togglePanel
 } from './lesson-view';
 
@@ -45,9 +46,17 @@ describe('lesson view', () => {
 		expect(restored.expandState).toBeNull();
 	});
 
-	it('folds Files when the terminal is dragged past the History minimum, and only Files', () => {
-		expect(foldFilesForTerminal([])).toEqual(['files']);
-		expect(foldFilesForTerminal(['files'])).toEqual(['files']);
-		expect(foldFilesForTerminal(['history'])).toEqual(['history', 'files']);
+	it('folds Files, then History, when the terminal handle is pushed up', () => {
+		expect(foldPanelAboveTerminal([])).toEqual(['files']);
+		expect(foldPanelAboveTerminal(['files'])).toEqual(['files', 'history']);
+		expect(foldPanelAboveTerminal(['history'])).toEqual(['history', 'files']);
+		expect(foldPanelAboveTerminal(['files', 'history'])).toEqual(['files', 'history']);
+	});
+
+	it('opens History, then Files, when the terminal handle is pushed down', () => {
+		expect(openPanelAboveTerminal(['files', 'history'])).toEqual(['files']);
+		expect(openPanelAboveTerminal(['files'])).toEqual([]);
+		expect(openPanelAboveTerminal(['history'])).toEqual([]);
+		expect(openPanelAboveTerminal([])).toEqual([]);
 	});
 });

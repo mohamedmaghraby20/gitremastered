@@ -7,6 +7,8 @@
   never covers the history. A folded terminal is only hidden: its shell keeps running.
   When History and Terminal are both open, a drag handle between them sets how the height is
   split (arrow keys work too); the split is remembered per student and never lets either vanish.
+  The handle stays on the terminal whenever the terminal is open. One rule: dragging it up past
+  where it can go folds Files, then History; dragging it down opens History, then Files.
   The panels are the same in a small window; only their default folding differs there.
 
   Inputs: practiceId (the lesson ID), session (the lesson's practice session),
@@ -24,7 +26,8 @@
 	import { FoldingPanel } from '$lib/components/ui/folding-panel';
 	import { describeFilesSummary, describeHistorySummary } from '$lib/visualizer/panel-summaries';
 	import {
-		foldFilesForTerminal,
+		foldPanelAboveTerminal,
+		openPanelAboveTerminal,
 		toggleOnlyPanel,
 		togglePanel,
 		type ExpandState
@@ -79,10 +82,11 @@
 	const historyShare = $derived(
 		splitSpace === 0 ? 50 : clampShare((wantedHistoryHeight / splitSpace) * 100, historyLimits)
 	);
-	/** The handle only makes sense while both panels it splits are open. */
-	const canResizeTerminal = $derived(
-		!foldedPanels.includes('history') && !foldedPanels.includes('terminal')
-	);
+	const isHistoryFolded = $derived(foldedPanels.includes('history'));
+	/** What the last push on the terminal handle did, e.g. "Files folded", read out by screen readers. */
+	let foldMessage = $state('');
+	/** The handle is always on an open terminal, so the student always has something to drag. */
+	const showTerminalHandle = $derived(!foldedPanels.includes('terminal'));
 
 	/**
 	 * Turns History's share of the split back into its height in px.
@@ -111,16 +115,26 @@
 	}
 
 	/**
-	 * The student keeps dragging the terminal taller while History is at its minimum: fold Files
-	 * to make room (the one automatic fold, docs/DESIGN.md principle 6). Files never reopens
-	 * by itself when the drag goes back down.
-	 * @param edge - which limit the student pushed past
+	 * The student pushes the handle past where it can go: up folds Files, then History; down opens
+	 * History, then Files.
+	 * @param edge - "smallest" (pushed up) or "largest" (pushed down)
+	 * @returns true when a panel folded or opened
 	 */
-	function makeRoomForTerminal(edge: 'smallest' | 'largest'): void {
-		if (edge === 'smallest' && !foldedPanels.includes('files')) {
-			expandState = null;
-			onfoldchange(foldFilesForTerminal(foldedPanels));
+	function pushTerminalHandle(edge: 'smallest' | 'largest'): boolean {
+		const newFoldedPanels =
+			edge === 'smallest'
+				? foldPanelAboveTerminal(foldedPanels)
+				: openPanelAboveTerminal(foldedPanels);
+		if (newFoldedPanels.length === foldedPanels.length) {
+			return false;
 		}
+		expandState = null;
+		onfoldchange(newFoldedPanels);
+		// Screen readers hear what the push did (the handle's own value may not change).
+		const isHistoryChanged =
+			foldedPanels.includes('history') !== newFoldedPanels.includes('history');
+		foldMessage = `${isHistoryChanged ? 'History' : 'Files'} ${edge === 'smallest' ? 'folded' : 'opened'}`;
+		return true;
 	}
 
 	/** Goes back to the design's default History height (double-click on the handle). */
@@ -183,6 +197,7 @@
 </script>
 
 <section aria-label="Practice" class="flex h-full min-w-0 flex-1 flex-col gap-2 p-3">
+	<p class="sr-only" aria-live="polite">{foldMessage}</p>
 	<FoldingPanel
 		title="Files"
 		summary={describeFilesSummary(snapshot)}
@@ -209,15 +224,18 @@
 		>
 			<HistoryView {snapshot} />
 		</FoldingPanel>
-		{#if canResizeTerminal}
+		<!-- Always on an open terminal: up folds Files then History, down opens them again. -->
+		{#if showTerminalHandle}
 			<ResizeHandle
 				direction="rows"
 				label="Resize the History and Terminal panels"
+				hint="Drag up to fold Files, then History. Drag down to open them again. Double-click to reset."
 				limits={historyLimits}
+				isFixed={isHistoryFolded}
 				onresize={showHistoryShare}
 				onresizeend={saveHistoryShare}
 				onreset={resetHistoryShare}
-				onpushpastlimit={makeRoomForTerminal}
+				onpushpastlimit={pushTerminalHandle}
 			/>
 		{/if}
 		<FoldingPanel

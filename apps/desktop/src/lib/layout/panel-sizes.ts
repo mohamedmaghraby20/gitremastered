@@ -32,24 +32,19 @@ export function clampShare(share: number, limits: ShareLimits): number {
 }
 
 /**
- * Turns the pointer's position into the share of the first panel (left or top).
- * @param pointerPosition - the pointer's x (or y) in pixels
- * @param spaceStart - where the shared space starts, in pixels
- * @param spaceSize - the shared space's width (or height), in pixels
- * @param limits - the first panel's limits
- * @returns the first panel's share, rounded to one decimal, inside the limits
+ * Turns a drag into the share of the first panel (left or top): the panel grows by exactly as
+ * much as the pointer moved, so it never jumps, even when the panels around it shift.
+ * Example: a 300px panel in 1000px, dragged 100px further, asks for 40%.
+ * @param startSize - the first panel's size when the drag started, in pixels
+ * @param moved - how far the pointer moved since, in pixels (negative: left or up)
+ * @param spaceSize - the two panels' size together, in pixels
+ * @returns the share asked for, rounded to one decimal, before any limit (50 with no space)
  */
-export function shareFromPointer(
-	pointerPosition: number,
-	spaceStart: number,
-	spaceSize: number,
-	limits: ShareLimits
-): number {
+export function shareFromDrag(startSize: number, moved: number, spaceSize: number): number {
 	if (spaceSize <= 0) {
-		return limits.smallest;
+		return 50;
 	}
-	const share = ((pointerPosition - spaceStart) / spaceSize) * 100;
-	return clampShare(Math.round(share * 10) / 10, limits);
+	return Math.round(((startSize + moved) / spaceSize) * 1000) / 10;
 }
 
 /**
@@ -86,8 +81,8 @@ export function shareFromKey(
  */
 export const historyMinimumHeight = 220;
 
-/** The terminal keeps at least this height (px): a few lines of output and the prompt. */
-export const terminalMinimumHeight = 120;
+/** The terminal keeps at least this height (px): about eight lines of output and the prompt. */
+export const terminalMinimumHeight = 200;
 
 /**
  * Turns two panels' minimum heights into share limits for the space they split, so a drag,

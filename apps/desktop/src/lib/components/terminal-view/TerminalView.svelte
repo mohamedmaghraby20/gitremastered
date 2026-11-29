@@ -135,6 +135,27 @@
 		onFontSizeChange(newSize === designFontSize ? null : newSize);
 	}
 
+	/**
+	 * Refits the screen to its new size, but not while its panel folds or slides open: the shell
+	 * would get a resize every frame, down to one row. A sliding panel refits once it stops.
+	 * @param fitAddon - refits rows and columns to the new size
+	 */
+	function fitWhenSettled(fitAddon: FitAddon): void {
+		if (screenElement.closest('[inert]') !== null) {
+			return;
+		}
+		const slides = document
+			.getAnimations()
+			.filter((animation) => animation.effect instanceof KeyframeEffect)
+			.filter((animation) => (animation.effect as KeyframeEffect).target?.contains(screenElement));
+		if (slides.length > 0) {
+			const slidesEnded = Promise.all(slides.map((animation) => animation.finished));
+			slidesEnded.then(() => fitAddon.fit()).catch(() => {}); // a cancelled slide refits on its own
+			return;
+		}
+		fitAddon.fit();
+	}
+
 	$effect(() => {
 		const designFontSize = buildTerminalFont(readTokensFrom(screenElement)).fontSize;
 		// Read once, untracked: a later size change must not restart the shell.
@@ -173,7 +194,7 @@
 			terminal.write(`\r\nThe terminal could not start: ${String(error)}\r\n`);
 		});
 
-		const resizeObserver = new ResizeObserver(() => fitAddon.fit());
+		const resizeObserver = new ResizeObserver(() => fitWhenSettled(fitAddon));
 		resizeObserver.observe(screenElement);
 
 		return () => {

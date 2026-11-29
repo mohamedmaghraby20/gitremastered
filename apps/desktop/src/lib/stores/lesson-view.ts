@@ -109,12 +109,28 @@ export function toggleOnlyPanel(
 }
 
 /**
- * Makes room for the terminal when the student keeps dragging it taller and History is
- * already at its minimum: Files folds. This is the one automatic fold (docs/DESIGN.md
- * principle 6), caused directly by the student's drag; Files never reopens by itself.
+ * The student pushes the terminal's handle up past where it can go: the next panel above folds,
+ * Files first, then History (docs/DESIGN.md principle 6: caused directly by the student's drag).
  * @param foldedPanels - the panels folded now
- * @returns the folded panels with Files folded (unchanged when it already was)
+ * @returns the folded panels with one more folded (unchanged when both already were)
  */
-export function foldFilesForTerminal(foldedPanels: LessonPanelId[]): LessonPanelId[] {
-	return foldedPanels.includes('files') ? foldedPanels : [...foldedPanels, 'files'];
+export function foldPanelAboveTerminal(foldedPanels: LessonPanelId[]): LessonPanelId[] {
+	if (!foldedPanels.includes('files')) {
+		return [...foldedPanels, 'files'];
+	}
+	if (!foldedPanels.includes('history')) {
+		return [...foldedPanels, 'history'];
+	}
+	return foldedPanels;
+}
+
+/**
+ * The other way: the student pushes the handle down past where it can go, so the panels come
+ * back in the opposite order, History first, then Files.
+ * @param foldedPanels - the panels folded now
+ * @returns the folded panels with one fewer folded (unchanged when both are already open)
+ */
+export function openPanelAboveTerminal(foldedPanels: LessonPanelId[]): LessonPanelId[] {
+	const panelToOpen = foldedPanels.includes('history') ? 'history' : 'files';
+	return foldedPanels.filter((panelId) => panelId !== panelToOpen);
 }

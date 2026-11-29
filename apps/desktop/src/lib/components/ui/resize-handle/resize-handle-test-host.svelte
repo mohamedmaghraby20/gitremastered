@@ -3,7 +3,7 @@
   Test helper: two panels of 400px and 600px with a resize handle between them, so the handle
   has real neighbours to measure (40% for the first panel). Plain inline sizes, because
   component tests do not load the app's Tailwind styles.
-  Inputs: onresize, onresizeend, onreset, onpushpastlimit (passed to the handle).
+  Inputs: onresize, onresizeend, onreset, onpushpastlimit, isFixed (passed to the handle).
 -->
 <script lang="ts">
 	import ResizeHandle from './resize-handle.svelte';
@@ -12,12 +12,14 @@
 		onresize,
 		onresizeend,
 		onreset,
-		onpushpastlimit
+		onpushpastlimit,
+		isFixed = false
 	}: {
 		onresize: (share: number) => void;
 		onresizeend: (share: number) => void;
 		onreset: () => void;
 		onpushpastlimit?: (edge: 'smallest' | 'largest') => void;
+		isFixed?: boolean;
 	} = $props();
 </script>
 
@@ -31,6 +33,7 @@
 		{onresizeend}
 		{onreset}
 		{onpushpastlimit}
+		{isFixed}
 	/>
 	<div style="width: 600px; flex-shrink: 0;"></div>
 </div>
