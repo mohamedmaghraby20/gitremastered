@@ -1,9 +1,12 @@
 <!--
   PracticeColumn.svelte
   The right side of the lesson screen: three folding panels, Files, History and Terminal
-  (docs/DESIGN.md "Folding panels"). Each folds on its own; "only this" folds the two others.
+  (docs/DESIGN.md "Folding panels"). Each folds on its own. Files keeps one comfortable height and has no "only this" button;
+  on History and Terminal, "only this" folds the two others and is a toggle: pressed again, it brings back the saved layout (folded panels and terminal height).
   Folded panels shrink to their header, so the open ones share the height and the terminal
   never covers the history. A folded terminal is only hidden: its shell keeps running.
+  When History and Terminal are both open, a drag handle between them sets how the height is
+  split (arrow keys work too); the split is remembered per student and never lets either vanish.
   The panels are the same in a small window; only their default folding differs there.
 
   Inputs: practiceId (the lesson ID), session (the lesson's practice session),
@@ -20,7 +23,21 @@
 	import CaptionBar from '$lib/components/visualizer/CaptionBar.svelte';
 	import { FoldingPanel } from '$lib/components/ui/folding-panel';
 	import { describeFilesSummary, describeHistorySummary } from '$lib/visualizer/panel-summaries';
-	import { showOnlyPanel, togglePanel } from '$lib/stores/lesson-view';
+	import {
+		foldFilesForTerminal,
+		toggleOnlyPanel,
+		togglePanel,
+		type ExpandState
+	} from '$lib/stores/lesson-view';
+	import { progress, savePanelSizes } from '$lib/stores/progress';
+	import { ResizeHandle } from '$lib/components/ui/resize-handle';
+	import {
+		clampShare,
+		defaultHistoryHeight,
+		historyMinimumHeight,
+		limitsForMinimumSizes,
+		terminalMinimumHeight
+	} from '$lib/layout/panel-sizes';
 
 	let {
 		practiceId,
@@ -36,25 +53,124 @@
 		onfoldchange: (foldedPanels: LessonPanelId[]) => void;
 	} = $props();
 
-	/** Files keeps its own small height, unless it is the only open panel (then it fills). */
-	const isFilesAlone = $derived(
-		foldedPanels.includes('history') && foldedPanels.includes('terminal')
+	/** The panel opened with "only this" and the layout to bring back, or null. */
+	let expandState: ExpandState = $state(null);
+
+	/** History's height (px) while dragging; it starts from the saved height. */
+	let draggedHistoryHeight: number | undefined = $state(undefined);
+	/** The height of the area History, the handle and Terminal share. */
+	let splitAreaHeight = $state(0);
+	const handleGaps = 16;
+	/** The height History and Terminal split between them (px). */
+	const splitSpace = $derived(Math.max(0, splitAreaHeight - handleGaps));
+	/** History never gets shorter than its minimum, nor the terminal shorter than its own. */
+	const historyLimits = $derived(
+		limitsForMinimumSizes(splitSpace, historyMinimumHeight, terminalMinimumHeight)
 	);
+	/** History's height in px: the student's choice, or the comfortable default. */
+	const wantedHistoryHeight = $derived(
+		draggedHistoryHeight ?? $progress.historyHeight ?? defaultHistoryHeight
+	);
+	/*
+	 * The same height as a share, for the flex split and the handle. Clamped on every redraw
+	 * (first load, window resize, Files folding), so neither panel ever drops below its minimum.
+	 * Because History keeps its height in px, space freed by folding Files goes to the terminal.
+	 */
+	const historyShare = $derived(
+		splitSpace === 0 ? 50 : clampShare((wantedHistoryHeight / splitSpace) * 100, historyLimits)
+	);
+	/** The handle only makes sense while both panels it splits are open. */
+	const canResizeTerminal = $derived(
+		!foldedPanels.includes('history') && !foldedPanels.includes('terminal')
+	);
+
+	/**
+	 * Turns History's share of the split back into its height in px.
+	 * @param share - History's share in percent
+	 * @returns the height in pixels
+	 */
+	function heightFromShare(share: number): number {
+		return Math.round((share * splitSpace) / 100);
+	}
+
+	/**
+	 * Shows a new History / Terminal split while the handle moves.
+	 * @param share - History's share in percent
+	 */
+	function showHistoryShare(share: number): void {
+		draggedHistoryHeight = heightFromShare(share);
+	}
+
+	/**
+	 * Saves History's height once the drag or key press is done.
+	 * @param share - History's share in percent
+	 */
+	function saveHistoryShare(share: number): void {
+		draggedHistoryHeight = undefined;
+		void savePanelSizes({ historyHeight: heightFromShare(share) });
+	}
+
+	/**
+	 * The student keeps dragging the terminal taller while History is at its minimum: fold Files
+	 * to make room (the one automatic fold, docs/DESIGN.md principle 6). Files never reopens
+	 * by itself when the drag goes back down.
+	 * @param edge - which limit the student pushed past
+	 */
+	function makeRoomForTerminal(edge: 'smallest' | 'largest'): void {
+		if (edge === 'smallest' && !foldedPanels.includes('files')) {
+			expandState = null;
+			onfoldchange(foldFilesForTerminal(foldedPanels));
+		}
+	}
+
+	/** Goes back to the design's default History height (double-click on the handle). */
+	function resetHistoryShare(): void {
+		draggedHistoryHeight = undefined;
+		void savePanelSizes({ historyHeight: null });
+	}
+
+	// Not reactive on purpose: only remembers whether Files was folded, to spot the moment it folds.
+	// svelte-ignore state_referenced_locally
+	let wasFilesFolded = foldedPanels.includes('files');
+
+	// When Files folds, History first grows back to its comfortable height; the rest goes to the terminal.
+	$effect(() => {
+		const isFilesFolded = foldedPanels.includes('files');
+		const savedHeight = $progress.historyHeight;
+		if (
+			isFilesFolded &&
+			!wasFilesFolded &&
+			savedHeight !== null &&
+			savedHeight < defaultHistoryHeight
+		) {
+			void savePanelSizes({ historyHeight: defaultHistoryHeight });
+		}
+		wasFilesFolded = isFilesFolded;
+	});
 
 	/**
 	 * Folds or unfolds one panel.
 	 * @param panelId - the panel whose header was clicked
 	 */
 	function toggle(panelId: LessonPanelId): void {
+		// A manual fold or unfold is a new layout: there is nothing to bring back any more.
+		expandState = null;
 		onfoldchange(togglePanel(foldedPanels, panelId));
 	}
 
 	/**
-	 * Keeps one panel open and folds the others.
+	 * Presses a panel's "only this" button: opens only that panel, or, pressed again, brings back
+	 * the saved layout. The History height is restored too, and never overwritten.
 	 * @param panelId - the panel whose "only this" button was clicked
 	 */
 	function showOnly(panelId: LessonPanelId): void {
-		onfoldchange(showOnlyPanel(panelId));
+		const current = { foldedPanels, historyHeight: $progress.historyHeight };
+		const result = toggleOnlyPanel(current, expandState, panelId);
+		expandState = result.expandState;
+		onfoldchange(result.layout.foldedPanels);
+		if (result.layout.historyHeight !== $progress.historyHeight) {
+			void savePanelSizes({ historyHeight: result.layout.historyHeight });
+		}
 	}
 
 	/**
@@ -72,37 +188,55 @@
 		summary={describeFilesSummary(snapshot)}
 		isFolded={foldedPanels.includes('files')}
 		ontoggle={() => toggle('files')}
-		onshowonly={() => showOnly('files')}
-		grow={isFilesAlone ? 1 : null}
+		grow={null}
 	>
-		<FilesView {snapshot} lastCommandLine={session.lastCaption?.commandLine ?? null} />
-		<CaptionBar caption={session.lastCaption} />
+		<div class="flex min-h-full flex-col">
+			<FilesView {snapshot} lastCommandLine={session.lastCaption?.commandLine ?? null} />
+			<CaptionBar caption={session.lastCaption} />
+		</div>
 	</FoldingPanel>
-	<FoldingPanel
-		title="History"
-		summary={describeHistorySummary(snapshot)}
-		isFolded={foldedPanels.includes('history')}
-		ontoggle={() => toggle('history')}
-		onshowonly={() => showOnly('history')}
-		grow={1}
-	>
-		<HistoryView {snapshot} />
-	</FoldingPanel>
-	<FoldingPanel
-		title="Terminal"
-		summary={`~/practice/${practiceId}/project`}
-		isFolded={foldedPanels.includes('terminal')}
-		ontoggle={() => toggle('terminal')}
-		onshowonly={() => showOnly('terminal')}
-		grow={1.3}
-		tone="terminal"
-	>
-		<PracticeTerminal
-			{practiceId}
-			practiceFolderPath={session.practiceFolderPath}
-			statusMessage={session.statusMessage}
-			onCommand={recordCommand}
-			isEmbedded
-		/>
-	</FoldingPanel>
+	<!-- History and Terminal share this area; it is measured for the panels' minimum heights. -->
+	<div class="flex min-h-0 flex-1 flex-col gap-2" bind:clientHeight={splitAreaHeight}>
+		<FoldingPanel
+			title="History"
+			summary={describeHistorySummary(snapshot)}
+			isFolded={foldedPanels.includes('history')}
+			ontoggle={() => toggle('history')}
+			onshowonly={() => showOnly('history')}
+			isExpanded={expandState?.expandedPanel === 'history'}
+			grow={historyShare}
+			isBodyScrollable={false}
+		>
+			<HistoryView {snapshot} />
+		</FoldingPanel>
+		{#if canResizeTerminal}
+			<ResizeHandle
+				direction="rows"
+				label="Resize the History and Terminal panels"
+				limits={historyLimits}
+				onresize={showHistoryShare}
+				onresizeend={saveHistoryShare}
+				onreset={resetHistoryShare}
+				onpushpastlimit={makeRoomForTerminal}
+			/>
+		{/if}
+		<FoldingPanel
+			title="Terminal"
+			summary={`~/practice/${practiceId}/project`}
+			isFolded={foldedPanels.includes('terminal')}
+			ontoggle={() => toggle('terminal')}
+			onshowonly={() => showOnly('terminal')}
+			isExpanded={expandState?.expandedPanel === 'terminal'}
+			grow={100 - historyShare}
+			tone="terminal"
+		>
+			<PracticeTerminal
+				{practiceId}
+				practiceFolderPath={session.practiceFolderPath}
+				statusMessage={session.statusMessage}
+				onCommand={recordCommand}
+				isEmbedded
+			/>
+		</FoldingPanel>
+	</div>
 </section>

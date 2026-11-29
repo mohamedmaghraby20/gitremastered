@@ -77,14 +77,14 @@ describe('FilesView', () => {
 		await expect.element(chip).toHaveAttribute('title', `${longName} · new`);
 	});
 
-	it('shows the total and the newest three commits only', async () => {
+	it('shows the total and the newest four commits only', async () => {
 		await render(FilesView, { snapshot: snapshotWith({}) });
 
 		const repository = page.getByRole('region', { name: 'Repository' });
 		await expect.element(repository.getByText('5', { exact: true })).toBeVisible();
 		await expect.element(repository.getByText('Commit number 5')).toBeVisible();
-		await expect.element(repository.getByText('Commit number 3')).toBeVisible();
-		expect(repository.getByText('Commit number 2').elements()).toHaveLength(0);
+		await expect.element(repository.getByText('Commit number 2')).toBeVisible();
+		expect(repository.getByText('Commit number 1').elements()).toHaveLength(0);
 	});
 
 	it('marks a conflicted file in words and shows the merge banner', async () => {

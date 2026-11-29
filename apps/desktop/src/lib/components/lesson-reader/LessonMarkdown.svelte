@@ -5,6 +5,8 @@
   pause on hover or keyboard focus, every time (see hover-card-intent.ts); it closes 100ms after
   the pointer leaves the link and the card (the pointer can move onto the card), and Esc hides
   it at once. Clicking one opens its destination inside the app; the top bar's Back returns.
+  A "Try in terminal" button on a command strip (data-try-command) asks the practice terminal to
+  type the command (terminal-requests.ts).
   A copy button on a command strip (data-copy-command) copies that command, says "Copied" and
   announces it to screen readers.
 
@@ -20,6 +22,7 @@
 	import { describeCourseLink, type CourseLinkInfo } from '$lib/content/course-link-info';
 	import CourseLinkCard from './CourseLinkCard.svelte';
 	import { createHoverIntent } from './hover-card-intent';
+	import { requestTerminalTyping } from '$lib/stores/terminal-requests';
 	import './lesson-terminal.css';
 
 	let {
@@ -119,6 +122,23 @@
 	}
 
 	/**
+	 * Asks the practice terminal to type a strip's command ("Try in terminal"). The lesson
+	 * screen leaves Reading mode and unfolds the terminal; the student presses Enter themselves.
+	 * @param mouseEvent - the click inside the lesson text
+	 * @returns true when the click was on a "Try in terminal" button
+	 */
+	function tryCommandIfTryButton(mouseEvent: MouseEvent): boolean {
+		const tryButton = (mouseEvent.target as Element | null)?.closest<HTMLButtonElement>(
+			'[data-try-command]'
+		);
+		if (tryButton === null || tryButton === undefined) {
+			return false;
+		}
+		requestTerminalTyping(tryButton.dataset.tryCommand ?? '');
+		return true;
+	}
+
+	/**
 	 * Copies the command of a strip's copy button to the clipboard.
 	 * @param mouseEvent - a click inside the text
 	 * @returns true when the click was on a copy button
@@ -146,7 +166,7 @@
 	 * @param mouseEvent - a click inside the text
 	 */
 	function handleClick(mouseEvent: MouseEvent): void {
-		if (copyCommandIfCopyButton(mouseEvent)) {
+		if (tryCommandIfTryButton(mouseEvent) || copyCommandIfCopyButton(mouseEvent)) {
 			return;
 		}
 		const linkElement = findCourseLinkElement(mouseEvent);

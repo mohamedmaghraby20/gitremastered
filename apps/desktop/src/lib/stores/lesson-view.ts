@@ -74,3 +74,47 @@ export function showOnlyPanel(panelId: LessonPanelId): LessonPanelId[] {
 	const allPanels: LessonPanelId[] = ['files', 'history', 'terminal'];
 	return allPanels.filter((candidate) => candidate !== panelId);
 }
+
+/** The panel layout the student had: which panels were folded and the History height. */
+export type PanelLayout = { foldedPanels: LessonPanelId[]; historyHeight: number | null };
+
+/** "Only this" state: the expanded panel and the layout to bring back, or nothing expanded. */
+export type ExpandState = { expandedPanel: LessonPanelId; savedLayout: PanelLayout } | null;
+
+/**
+ * Presses a panel's "only this" button, which works as a toggle. The first press remembers the
+ * whole layout (folded panels and the History height) and opens only that panel; a
+ * second press on the same panel brings back exactly the remembered layout. Pressing another
+ * panel's button while one is expanded switches to that panel and keeps the first saved layout.
+ * The History height itself is never changed by expanding, so a custom terminal height is never
+ * lost.
+ * @param current - the layout on screen now
+ * @param expandState - what is expanded now, or null
+ * @param panelId - the panel whose button was pressed
+ * @returns the layout to show and the new expand state
+ */
+export function toggleOnlyPanel(
+	current: PanelLayout,
+	expandState: ExpandState,
+	panelId: LessonPanelId
+): { layout: PanelLayout; expandState: ExpandState } {
+	if (expandState !== null && expandState.expandedPanel === panelId) {
+		return { layout: expandState.savedLayout, expandState: null };
+	}
+	const savedLayout = expandState === null ? current : expandState.savedLayout;
+	return {
+		layout: { foldedPanels: showOnlyPanel(panelId), historyHeight: current.historyHeight },
+		expandState: { expandedPanel: panelId, savedLayout }
+	};
+}
+
+/**
+ * Makes room for the terminal when the student keeps dragging it taller and History is
+ * already at its minimum: Files folds. This is the one automatic fold (docs/DESIGN.md
+ * principle 6), caused directly by the student's drag; Files never reopens by itself.
+ * @param foldedPanels - the panels folded now
+ * @returns the folded panels with Files folded (unchanged when it already was)
+ */
+export function foldFilesForTerminal(foldedPanels: LessonPanelId[]): LessonPanelId[] {
+	return foldedPanels.includes('files') ? foldedPanels : [...foldedPanels, 'files'];
+}

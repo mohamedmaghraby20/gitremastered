@@ -79,11 +79,12 @@ describe('LessonReader', () => {
 		await expect.element(page.getByText('Challenge and quiz here')).toBeInTheDocument();
 	});
 
-	it('always shows the recap card', async () => {
+	it('shows the recap card only on Must know', async () => {
 		await render(LessonReader, { lesson: sampleLesson, place: samplePlace });
 
-		await page.getByRole('tab', { name: /Advanced/ }).click();
 		await expect.element(page.getByText('Recap point.')).toBeVisible();
+		await page.getByRole('tab', { name: /Advanced/ }).click();
+		await expect.element(page.getByText('Recap point.')).not.toBeInTheDocument();
 	});
 
 	it('links to the previous lesson and has no next link on the last lesson', async () => {

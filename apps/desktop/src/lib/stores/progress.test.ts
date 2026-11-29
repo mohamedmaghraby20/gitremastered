@@ -40,9 +40,12 @@ describe('progress', () => {
 			lessonTextSize: null,
 			isMotionReduced: false,
 			lessonColumnShare: null,
+			historyHeight: null,
 			isLessonSidebarOpen: false,
 			foldedLessonPanels: null,
-			isReadingMode: null
+			isReadingMode: null,
+			readingWidth: 'normal',
+			readingSpots: {}
 		});
 	});
 
@@ -108,9 +111,12 @@ describe('progress', () => {
 			lessonTextSize: null,
 			isMotionReduced: false,
 			lessonColumnShare: null,
+			historyHeight: null,
 			isLessonSidebarOpen: false,
 			foldedLessonPanels: null,
-			isReadingMode: null
+			isReadingMode: null,
+			readingWidth: 'normal',
+			readingSpots: {}
 		});
 	});
 
@@ -161,9 +167,12 @@ describe('progress', () => {
 			lessonTextSize: null,
 			isMotionReduced: false,
 			lessonColumnShare: null,
+			historyHeight: null,
 			isLessonSidebarOpen: false,
 			foldedLessonPanels: null,
-			isReadingMode: null
+			isReadingMode: null,
+			readingWidth: 'normal',
+			readingSpots: {}
 		});
 	});
 

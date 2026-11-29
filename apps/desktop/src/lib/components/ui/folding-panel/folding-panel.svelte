@@ -7,8 +7,10 @@
   shrinks to its header so the open panels share the space.
 
   Inputs: title (e.g. "History"), summary (e.g. "6 commits on main"), isFolded, ontoggle (fold or
-          unfold), onshowonly ("only this"), grow (how much of the free height it takes when
-          open; null = only its content's height), tone ("plain" or "terminal" for the dark
+          unfold), onshowonly (optional: "only this", a toggle; without it the panel has no such button), isExpanded (true while this panel is
+          the only one open through its button: the button shows pressed, "Show all panels"), grow (how much of the free height it takes when
+          open; null = only its content's height), isBodyScrollable (optional, true by default; false
+          clips the body instead, for content that fits itself, like the history map), tone ("plain" or "terminal" for the dark
           terminal panel), children (the panel's content).
 -->
 <script lang="ts">
@@ -20,7 +22,9 @@
 		isFolded,
 		ontoggle,
 		onshowonly,
+		isExpanded = false,
 		grow = 1,
+		isBodyScrollable = true,
 		tone = 'plain',
 		children
 	}: {
@@ -28,8 +32,10 @@
 		summary: string;
 		isFolded: boolean;
 		ontoggle: () => void;
-		onshowonly: () => void;
+		onshowonly?: () => void;
+		isExpanded?: boolean;
 		grow?: number | null;
+		isBodyScrollable?: boolean;
 		tone?: 'plain' | 'terminal';
 		children: Snippet;
 	} = $props();
@@ -85,37 +91,44 @@
 			<span class={['type-caption', isTerminal ? 'text-terminal-ink' : 'text-ink']}>{title}</span>
 			<span class="type-label-mono-small ml-auto truncate pl-2">{summary}</span>
 		</button>
-		<button
-			type="button"
-			onclick={onshowonly}
-			aria-label={`Show only ${title}`}
-			title={`Show only ${title}`}
-			class={[
-				'grid size-6.5 shrink-0 cursor-pointer place-items-center rounded-medium',
-				isTerminal
-					? 'terminal-focus hover:bg-terminal-bg hover:text-terminal-ink'
-					: 'hover:bg-surface-sunken hover:text-ink'
-			]}
-		>
-			<svg
-				class="size-3.5"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
+		{#if onshowonly !== undefined}
+			<button
+				type="button"
+				onclick={onshowonly}
+				aria-pressed={isExpanded}
+				aria-label={isExpanded ? 'Show all panels' : `Show only ${title}`}
+				title={isExpanded ? 'Show all panels' : `Show only ${title}`}
+				class={[
+					'grid size-6.5 shrink-0 cursor-pointer place-items-center rounded-medium',
+					isTerminal
+						? 'terminal-focus hover:bg-terminal-bg hover:text-terminal-ink'
+						: 'hover:bg-surface-sunken hover:text-ink'
+				]}
 			>
-				<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
-			</svg>
-		</button>
+				<svg
+					class="size-3.5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+				</svg>
+			</button>
+		{/if}
 	</div>
 	<!-- hidden, never removed: a folded terminal keeps its shell and history. -->
 	<div
 		id={bodyId}
 		hidden={isFolded}
-		class={['panel-body min-h-0 flex-1 overflow-auto', isTerminal ? 'flex flex-col' : 'border-t']}
+		class={[
+			'panel-body min-h-0 flex-1',
+			isBodyScrollable ? 'overflow-auto' : 'overflow-hidden',
+			isTerminal ? 'flex flex-col' : 'border-t'
+		]}
 	>
 		{@render children()}
 	</div>

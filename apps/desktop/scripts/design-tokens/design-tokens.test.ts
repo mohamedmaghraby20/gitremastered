@@ -38,7 +38,7 @@ describe('buildTokensCss', () => {
 
 	it('puts dark overrides in the dark theme block', () => {
 		const darkBlock = getBlock(tokensCss, "[data-theme='dark']");
-		expect(darkBlock).toContain('--canvas: #121212;');
+		expect(darkBlock).toContain('--canvas: #1c1c1e;');
 		expect(darkBlock).toContain('--primary: #faff69;');
 	});
 

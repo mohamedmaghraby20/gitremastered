@@ -31,6 +31,27 @@ describe('ResizeHandle', () => {
 		expect(onresizeend).toHaveBeenLastCalledWith(70);
 	});
 
+	it('stops at its limit and reports when the student keeps pushing past it', async () => {
+		const onresizeend = vi.fn();
+		const onpushpastlimit = vi.fn();
+		await render(ResizeHandleHost, {
+			onresize: vi.fn(),
+			onresizeend,
+			onreset: vi.fn(),
+			onpushpastlimit
+		});
+		const handle = page.getByRole('separator', { name: 'Resize the test panels' });
+		(handle.element() as HTMLElement).focus();
+
+		await userEvent.keyboard('{Home}');
+		expect(onresizeend).toHaveBeenLastCalledWith(25);
+		expect(onpushpastlimit).not.toHaveBeenCalled();
+
+		await userEvent.keyboard('{ArrowLeft}');
+		expect(onresizeend).toHaveBeenLastCalledWith(25);
+		expect(onpushpastlimit).toHaveBeenCalledWith('smallest');
+	});
+
 	it('asks to go back to the default on double-click', async () => {
 		const onreset = vi.fn();
 		await render(ResizeHandleHost, { onresize: vi.fn(), onresizeend: vi.fn(), onreset });

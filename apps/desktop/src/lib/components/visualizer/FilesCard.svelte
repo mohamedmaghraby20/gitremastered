@@ -38,7 +38,8 @@
 <section
 	aria-label={name}
 	class={[
-		'grid h-19 min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-1 rounded-medium px-2 py-1.5',
+		'grid min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-1 rounded-medium px-2 py-1.5',
+		'h-26',
 		toneClasses[tone]
 	]}
 >

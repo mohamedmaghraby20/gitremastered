@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { clampShare, shareFromKey, shareFromPointer } from './panel-sizes';
+import { clampShare, limitsForMinimumSizes, shareFromKey, shareFromPointer } from './panel-sizes';
 
 const limits = { smallest: 25, largest: 70 };
 
@@ -44,5 +44,15 @@ describe('clampShare', () => {
 	it('keeps a share inside its limits', () => {
 		expect(clampShare(10, limits)).toBe(25);
 		expect(clampShare(50, limits)).toBe(50);
+	});
+});
+
+describe('limitsForMinimumSizes', () => {
+	it('stops History at its minimum height and keeps the terminal above its own', () => {
+		expect(limitsForMinimumSizes(700, 140, 120)).toEqual({ smallest: 20, largest: 82 });
+	});
+
+	it('splits a space too small for both minimums in half', () => {
+		expect(limitsForMinimumSizes(200, 140, 120)).toEqual({ smallest: 50, largest: 50 });
 	});
 });

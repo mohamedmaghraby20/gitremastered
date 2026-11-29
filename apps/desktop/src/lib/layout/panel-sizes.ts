@@ -15,6 +15,12 @@ export const keyboardStep = 2;
 /** The lesson column's share of the lesson screen's width. */
 export const lessonColumnLimits: ShareLimits = { smallest: 25, largest: 70 };
 
+/** The range a saved History height (px) must fall in to be used at all. */
+export const savedHistoryHeightRange: ShareLimits = { smallest: 100, largest: 4000 };
+
+/** History's height (px, header included) before the student drags: comfortable for the map. */
+export const defaultHistoryHeight = 260;
+
 /**
  * Keeps a share between its limits.
  * @param share - any share, in percent
@@ -72,4 +78,35 @@ export function shareFromKey(
 		return limits.largest;
 	}
 	return null;
+}
+
+/**
+ * History keeps at least this height (px, its header included): the commit line, the labels
+ * and the zoom controls all fit with no scrollbar inside the panel.
+ */
+export const historyMinimumHeight = 220;
+
+/** The terminal keeps at least this height (px): a few lines of output and the prompt. */
+export const terminalMinimumHeight = 120;
+
+/**
+ * Turns two panels' minimum heights into share limits for the space they split, so a drag,
+ * a key press or a window resize can never squeeze either panel below its minimum.
+ * When the space is too small for both minimums, both panels get half.
+ * @param spaceSize - the height the two panels share, in pixels
+ * @param firstMinimum - the first panel's minimum height in pixels (History)
+ * @param secondMinimum - the second panel's minimum height in pixels (Terminal)
+ * @returns the first panel's smallest and largest share, in percent
+ */
+export function limitsForMinimumSizes(
+	spaceSize: number,
+	firstMinimum: number,
+	secondMinimum: number
+): ShareLimits {
+	if (spaceSize <= firstMinimum + secondMinimum) {
+		return { smallest: 50, largest: 50 };
+	}
+	const smallest = Math.ceil((firstMinimum / spaceSize) * 100);
+	const largest = Math.floor(100 - (secondMinimum / spaceSize) * 100);
+	return { smallest, largest };
 }

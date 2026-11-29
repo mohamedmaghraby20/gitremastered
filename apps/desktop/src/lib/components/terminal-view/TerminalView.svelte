@@ -16,6 +16,8 @@
 <script lang="ts">
 	import '@xterm/xterm/css/xterm.css';
 	import { untrack } from 'svelte';
+	import { get } from 'svelte/store';
+	import { terminalTypingRequest } from '$lib/stores/terminal-requests';
 	import { Terminal } from '@xterm/xterm';
 	import { FitAddon } from '@xterm/addon-fit';
 	import { buildTerminalFont, buildTerminalTheme, readTokensFrom } from './terminal-theme';
@@ -155,6 +157,18 @@
 			}
 		});
 		terminal.onResize((size) => connection.resize(size.cols, size.rows));
+
+		// "Try in terminal" on a lesson's command strip: paste the command at the prompt (no Enter),
+		// then focus the terminal once the lesson screen has shown it.
+		let lastHandledRequest = get(terminalTypingRequest)?.requestNumber ?? 0;
+		const stopListening = terminalTypingRequest.subscribe((request) => {
+			if (request === null || request.requestNumber <= lastHandledRequest) {
+				return;
+			}
+			lastHandledRequest = request.requestNumber;
+			terminal.paste(request.command);
+			requestAnimationFrame(() => requestAnimationFrame(() => terminal.focus()));
+		});
 		void connection.open(practiceFolderPath, terminal.cols, terminal.rows).catch((error) => {
 			terminal.write(`\r\nThe terminal could not start: ${String(error)}\r\n`);
 		});
@@ -163,6 +177,7 @@
 		resizeObserver.observe(screenElement);
 
 		return () => {
+			stopListening();
 			resizeObserver.disconnect();
 			void connection.close();
 			terminal.dispose();

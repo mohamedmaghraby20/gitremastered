@@ -1,10 +1,11 @@
 /**
  * ChallengesSection.svelte.test.ts
- * Component tests for the lesson's challenges, with the pilot's real challenges: the list with
- * levels and done marks, starting another challenge, and the active challenge's goals.
+ * Component tests for the lesson's challenges, with the pilot's real challenges: one tab per
+ * challenge with its level and state, starting another challenge from its tab, and the active
+ * challenge's goals.
  */
 
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { getLesson } from '$lib/content/course-content';
@@ -36,24 +37,31 @@ async function renderPilotChallenges(
 }
 
 describe('ChallengesSection', () => {
-	it('lists three challenges, easy to hard, with done marks in words', async () => {
-		await renderPilotChallenges('release-notes', ['release-notes']);
+	it('shows one tab per challenge, easy to hard, with states in words', async () => {
+		await renderPilotChallenges('release-notes', ['two-commits']);
 
 		await expect.element(page.getByRole('heading', { name: 'Challenges' })).toBeVisible();
-		const titles = page
-			.getByRole('heading', { level: 3 })
-			.elements()
-			.map((title) => title.textContent);
-		expect(titles).toEqual(pilotChallenges.map((challenge) => challenge.title));
-		expect(titles).toHaveLength(3);
-		await expect.element(page.getByText('Completed', { exact: true })).toBeVisible();
-		await expect.element(page.getByText(/Working on it/)).toBeVisible();
+		const tabs = page.getByRole('tab').elements();
+		expect(tabs).toHaveLength(3);
+		expect(tabs[0].textContent).toContain('1 · Easy');
+		expect(tabs[0].textContent).toContain('in progress');
+		expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+		expect(tabs[1].textContent).toContain('done');
+		await expect
+			.element(page.getByRole('heading', { level: 3, name: pilotChallenges[0].title }))
+			.toBeVisible();
 	});
 
-	it('starts another challenge from its button', async () => {
+	it('starts another challenge when its tab is picked, not when arrowed past', async () => {
 		const onstart = await renderPilotChallenges('release-notes', []);
 
-		await page.getByRole('button', { name: 'Start this challenge' }).first().click();
+		const firstTab = page.getByRole('tab').first();
+		await firstTab.click();
+		expect(onstart).not.toHaveBeenCalled();
+
+		await userEvent.keyboard('{ArrowRight}');
+		expect(onstart).not.toHaveBeenCalled();
+		await userEvent.keyboard('{Enter}');
 
 		expect(onstart).toHaveBeenCalledWith('two-commits');
 	});
@@ -64,6 +72,7 @@ describe('ChallengesSection', () => {
 		const activePanel = page.getByRole('region', { name: 'Active challenge' });
 		await expect.element(activePanel).toBeVisible();
 		await expect.element(page.getByText('Challenge 3 · Hard')).toBeVisible();
+		await expect.element(page.getByRole('tabpanel')).toBeVisible();
 		await expect.element(page.getByText(/secrets.env is out of the staging area/)).toBeVisible();
 	});
 });

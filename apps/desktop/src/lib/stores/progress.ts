@@ -15,6 +15,8 @@ import { isTauri } from '@tauri-apps/api/core';
 import type { ThemeChoice } from '$lib/theme/theme';
 import type { LessonLayerId } from '@gitremastered/course-engine/types/lesson';
 import { isFurtherLayer } from '$lib/progress/learning-summary';
+import { savedHistoryHeightRange, type ShareLimits } from '$lib/layout/panel-sizes';
+import { rememberReadingSpot, type ReadingSpot } from '$lib/reading/reading-mode';
 
 /** One saved quiz result. */
 export type QuizResult = { correctCount: number; questionCount: number };
@@ -24,6 +26,9 @@ export type CoursePathId = 'pro-path' | 'book-path';
 
 /** The three folding panels on the right of the lesson screen. */
 export type LessonPanelId = 'files' | 'history' | 'terminal';
+
+/** How wide the lesson text is in Reading mode. */
+export type ReadingWidth = 'normal' | 'wide';
 
 /** Everything the app remembers between sessions. */
 export type ProgressData = {
@@ -39,9 +44,12 @@ export type ProgressData = {
 	lessonTextSize: number | null; // pixels, from Settings; null = the design's size
 	isMotionReduced: boolean; // the app's own "Reduce motion" switch in Settings
 	lessonColumnShare: number | null; // percent of the lesson screen's width; null = default
+	historyHeight: number | null; // History panel's height in px, set by dragging; null = default
 	isLessonSidebarOpen: boolean; // the student opened the full side panel on lesson pages
 	foldedLessonPanels: LessonPanelId[] | null; // panels the student folded; null = the default
 	isReadingMode: boolean | null; // reading mode on the lesson screen; null = the default
+	readingWidth: ReadingWidth; // the text column's width in Reading mode
+	readingSpots: Record<string, ReadingSpot>; // by lesson ID, where the student was reading
 };
 
 /** The few storage actions this module needs (the Tauri store has them; tests pass a fake). */
@@ -71,9 +79,12 @@ export const emptyProgress: ProgressData = {
 	lessonTextSize: null,
 	isMotionReduced: false,
 	lessonColumnShare: null,
+	historyHeight: null,
 	isLessonSidebarOpen: false,
 	foldedLessonPanels: null,
-	isReadingMode: null
+	isReadingMode: null,
+	readingWidth: 'normal',
+	readingSpots: {}
 };
 
 const progressStore = writable<ProgressData>(emptyProgress);
@@ -133,6 +144,16 @@ function renameOldFields(saved: SavedProgress | undefined): Partial<ProgressData
 }
 
 /**
+ * Tells whether a saved value is a number inside its range.
+ * @param value - the saved value, of any type
+ * @param limits - the smallest and largest allowed value
+ * @returns true for a usable number
+ */
+function isNumberWithin(value: unknown, limits: ShareLimits): value is number {
+	return typeof value === 'number' && value >= limits.smallest && value <= limits.largest;
+}
+
+/**
  * Puts the lesson screen's saved choices back to their defaults when they are not what the app
  * expects (an old or hand-edited file), so a bad value can never break the lesson screen.
  * @param loaded - the progress after merging what was saved
@@ -147,7 +168,15 @@ function checkLessonViewFields(loaded: ProgressData): ProgressData {
 		...loaded,
 		foldedLessonPanels: isPanelList ? (panels as LessonPanelId[]) : null,
 		isReadingMode: typeof loaded.isReadingMode === 'boolean' ? loaded.isReadingMode : null,
-		isLessonSidebarOpen: loaded.isLessonSidebarOpen === true
+		historyHeight: isNumberWithin(loaded.historyHeight, savedHistoryHeightRange)
+			? loaded.historyHeight
+			: null,
+		isLessonSidebarOpen: loaded.isLessonSidebarOpen === true,
+		readingWidth: loaded.readingWidth === 'wide' ? 'wide' : 'normal',
+		readingSpots:
+			typeof loaded.readingSpots === 'object' && loaded.readingSpots !== null
+				? loaded.readingSpots
+				: {}
 	};
 }
 
@@ -244,12 +273,34 @@ export async function saveMotionReduced(isReduced: boolean): Promise<void> {
 
 /**
  * Remembers the panel sizes the student dragged on the lesson screen.
- * @param sizes - the lesson column's share in percent (null = default)
+ * @param sizes - the lesson column's share in percent and the History panel's height in
+ *                pixels (null = default)
  */
 export async function savePanelSizes(
-	sizes: Partial<Pick<ProgressData, 'lessonColumnShare'>>
+	sizes: Partial<Pick<ProgressData, 'lessonColumnShare' | 'historyHeight'>>
 ): Promise<void> {
 	await saveProgress({ ...get(progressStore), ...sizes });
+}
+
+/**
+ * Remembers how wide the lesson text is in Reading mode.
+ * @param width - "normal" or "wide"
+ */
+export async function saveReadingWidth(width: ReadingWidth): Promise<void> {
+	await saveProgress({ ...get(progressStore), readingWidth: width });
+}
+
+/**
+ * Remembers where the student is reading in a lesson, so reopening it returns there.
+ * @param lessonId - the lesson
+ * @param spot - its layer and the column's scroll position
+ */
+export async function saveReadingSpot(lessonId: string, spot: ReadingSpot): Promise<void> {
+	const current = get(progressStore);
+	await saveProgress({
+		...current,
+		readingSpots: rememberReadingSpot(current.readingSpots, lessonId, spot)
+	});
 }
 
 /**
@@ -323,9 +374,11 @@ export async function resetProgress(): Promise<void> {
 		lessonTextSize: current.lessonTextSize,
 		isMotionReduced: current.isMotionReduced,
 		lessonColumnShare: current.lessonColumnShare,
+		historyHeight: current.historyHeight,
 		isLessonSidebarOpen: current.isLessonSidebarOpen,
 		foldedLessonPanels: current.foldedLessonPanels,
-		isReadingMode: current.isReadingMode
+		isReadingMode: current.isReadingMode,
+		readingWidth: current.readingWidth
 	});
 }
 

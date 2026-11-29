@@ -5,9 +5,11 @@
   Inputs: title, lessonNumber (e.g. "05", or null if the lesson is in no path), moduleTitle,
           bookSection (e.g. "2.2 Recording Changes"), bookUrl (the online Pro Git section),
           isReadingMode (optional: true while only the lesson is shown),
-          onReadingModeToggle (optional: turns reading mode on or off; no button without it).
+          onReadingModeToggle (optional: turns reading mode on or off; no button without it),
+          readingTools (optional: shown under the eyebrow while reading mode is on).
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { handleExternalLinkClick } from '$lib/tauri/open-external';
 
 	let {
@@ -17,7 +19,8 @@
 		bookSection,
 		bookUrl,
 		isReadingMode = false,
-		onReadingModeToggle
+		onReadingModeToggle,
+		readingTools
 	}: {
 		title: string;
 		lessonNumber: string | null;
@@ -26,6 +29,7 @@
 		bookUrl: string;
 		isReadingMode?: boolean;
 		onReadingModeToggle?: () => void;
+		readingTools?: Snippet;
 	} = $props();
 </script>
 
@@ -85,5 +89,8 @@
 			</button>
 		{/if}
 	</div>
+	{#if isReadingMode && readingTools !== undefined}
+		{@render readingTools()}
+	{/if}
 	<h1 class="type-h1 m-0">{title}</h1>
 </header>

@@ -74,7 +74,7 @@
 	height: var(--space-8);
 	padding: 0 var(--space-1) 0 var(--space-3);
 	border-radius: var(--radius-medium);
-	background: var(--terminal-bg);
+	background: var(--terminal-snippet);
 	color: var(--terminal-ink);
 	font-family: var(--type-code-family);
 	font-size: var(--type-code-size);
@@ -232,7 +232,7 @@
 .lesson-prose .terminal-screen {
 	overflow-x: auto;
 	padding: var(--space-3) var(--space-4);
-	background: var(--terminal-bg);
+	background: var(--terminal-snippet);
 	color: var(--terminal-ink);
 	font-family: var(--type-code-family);
 	font-size: var(--type-code-size);
@@ -255,4 +255,9 @@
 /* Commit hashes in Git's yellow. */
 .lesson-prose .terminal-hash {
 	color: var(--terminal-hash);
+}
+
+/* "Try in terminal" sits before the copy button; it never shows "Copied". */
+.lesson-prose .try-run[data-copied]::after {
+	content: none;
 }

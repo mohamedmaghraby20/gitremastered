@@ -13,6 +13,8 @@
            limits (the first panel's smallest and largest share),
            onresize (called with the first panel's new share while dragging and after a key),
            onreset (called on double-click), onresizeend (called once a drag ends, to save),
+           onpushpastlimit (optional: called while the student keeps pushing past a limit, by
+           dragging beyond it or pressing toward it at the limit; gets "smallest" or "largest"),
            class (optional extra classes, e.g. to hide the handle in a small window).
 -->
 <script lang="ts">
@@ -25,6 +27,7 @@
 		onresize,
 		onresizeend,
 		onreset,
+		onpushpastlimit,
 		class: extraClasses = ''
 	}: {
 		direction: 'columns' | 'rows';
@@ -33,6 +36,7 @@
 		onresize: (firstShare: number) => void;
 		onresizeend: (firstShare: number) => void;
 		onreset: () => void;
+		onpushpastlimit?: (edge: 'smallest' | 'largest') => void;
 		class?: string;
 	} = $props();
 
@@ -97,6 +101,21 @@
 		const pointerPosition = direction === 'columns' ? pointerEvent.clientX : pointerEvent.clientY;
 		firstShare = shareFromPointer(pointerPosition, space.start, space.size, limits);
 		onresize(firstShare);
+		reportPushPastLimit(
+			shareFromPointer(pointerPosition, space.start, space.size, { smallest: 0, largest: 100 })
+		);
+	}
+
+	/**
+	 * Tells the parent when the student pushes beyond a limit, so it can make room.
+	 * @param wantedShare - the share the student is asking for, before the limits apply
+	 */
+	function reportPushPastLimit(wantedShare: number): void {
+		if (wantedShare < limits.smallest) {
+			onpushpastlimit?.('smallest');
+		} else if (wantedShare > limits.largest) {
+			onpushpastlimit?.('largest');
+		}
 	}
 
 	/**
@@ -121,6 +140,12 @@
 		const newShare = shareFromKey(firstShare, keyEvent.key, limits);
 		if (newShare === null) {
 			return;
+		}
+		const isTowardSmallest = ['ArrowLeft', 'ArrowUp', 'Home'].includes(keyEvent.key);
+		if (firstShare <= limits.smallest && isTowardSmallest) {
+			onpushpastlimit?.('smallest');
+		} else if (firstShare >= limits.largest && !isTowardSmallest) {
+			onpushpastlimit?.('largest');
 		}
 		keyEvent.preventDefault();
 		firstShare = newShare;

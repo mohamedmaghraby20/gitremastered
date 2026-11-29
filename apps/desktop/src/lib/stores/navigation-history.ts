@@ -130,6 +130,13 @@ const layerKeepers: LayerKeeper[] = [];
 /** A scroll position waiting for its page to finish drawing, or null. */
 let scrollToRestore: number | null = null;
 
+/**
+ * Where a new visit should start instead of the top, or null: the lesson reader registers one
+ * to return to the student's reading spot (it may also switch the layer). Back and Forward
+ * never use it; they restore their own remembered spot.
+ */
+let newVisitStart: (() => number | null) | null = null;
+
 /** True when the next navigation replaces the browser's entry instead of adding one. */
 let isNextNavigationReplace = false;
 
@@ -169,6 +176,21 @@ export function registerLayerKeeper(keeper: LayerKeeper): () => void {
 }
 
 /**
+ * Registers where a new visit to this page should start (the lesson's reading spot). Call the
+ * returned function when the page goes away.
+ * @param findStart - returns the scroll position to start at, or null for the top
+ * @returns a function that unregisters it
+ */
+export function registerNewVisitStart(findStart: () => number | null): () => void {
+	newVisitStart = findStart;
+	return () => {
+		if (newVisitStart === findStart) {
+			newVisitStart = null;
+		}
+	};
+}
+
+/**
  * Says that the next navigation replaces the page's address instead of visiting a new page
  * (call it just before goto(..., { replaceState: true })).
  */
@@ -191,7 +213,8 @@ export function rememberScrollPosition(): void {
 }
 
 /**
- * Follows a finished navigation: a replaced address, a new visit (which starts at the top), or
+ * Follows a finished navigation: a replaced address, a new visit (which starts at the top, or at
+ * the spot the page registered with registerNewVisitStart), or
  * a Back / Forward step through the history (which puts the layer and scroll position back).
  * @param kind - "popstate" for Back / Forward, anything else for a new visit
  * @param url - the address now on screen
@@ -217,7 +240,7 @@ export function followNavigation(kind: string, url: string, steps: number | unde
 	const before = get(historyStore);
 	historyStore.update((history) => recordVisit(history, url));
 	if (get(historyStore) !== before) {
-		scrollToRestore = 0;
+		scrollToRestore = newVisitStart?.() ?? 0;
 		restorePendingScroll();
 	}
 }
@@ -268,5 +291,6 @@ export function resetNavigationHistory(): void {
 	scrollAreas.length = 0;
 	layerKeepers.length = 0;
 	scrollToRestore = null;
+	newVisitStart = null;
 	isNextNavigationReplace = false;
 }

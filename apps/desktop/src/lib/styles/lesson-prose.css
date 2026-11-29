@@ -16,6 +16,22 @@
 	line-height: var(--type-lesson-line-height);
 }
 
+/*
+ * Dark theme: light text on dark glows a little (halation), so reading text gets a bit more
+ * room between lines and letters. 32px is the lesson line height plus space-1 / 2.
+ */
+[data-theme='dark'] .lesson-prose {
+	line-height: calc(var(--type-lesson-line-height) + var(--space-1) / 2);
+	letter-spacing: 0.01em;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .lesson-prose {
+		line-height: calc(var(--type-lesson-line-height) + var(--space-1) / 2);
+		letter-spacing: 0.01em;
+	}
+}
+
 .lesson-prose > * {
 	margin: 0;
 }
@@ -45,15 +61,16 @@
 /*
  * Inline code: small mono chip. The plain border token almost vanishes on white, so the edge
  * mixes in border-strong: a clear outline that is still lighter than a button's edge.
+ * Small (0.8em) with no vertical padding, so it sits inside the serif line, not like a button.
  */
 .lesson-prose :not(pre) > code,
 .lesson-lede code {
-	padding: 1px calc(var(--space-1) * 1.5);
+	padding: 0 var(--space-1);
 	border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
 	border-radius: var(--radius-small);
 	background: var(--surface-sunken);
 	font-family: var(--type-code-family);
-	font-size: 0.86em;
+	font-size: 0.8em;
 }
 
 /* Code blocks: a sunken well that scrolls sideways instead of wrapping commands. */

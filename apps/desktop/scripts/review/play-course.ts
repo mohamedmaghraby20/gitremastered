@@ -1,7 +1,7 @@
 /**
  * play-course.ts
  * Plays every challenge of the course in the real desktop app (the review copy), the way a
- * student would: it opens the lesson from the course map, presses "Start this challenge",
+ * student would: it opens the lesson from the course map, picks the challenge's tab,
  * types the challenge's reference solution into the real terminal, and waits for the goals
  * to tick themselves. A few challenges also check what the picture shows (a faded commit
  * after an amend, the Stash shelf, the distance to origin/main ...).
@@ -79,19 +79,19 @@ async function openLessonFromCourseMap(student: StudentActions, lessonId: string
 async function startChallenge(student: StudentActions, challenge: Challenge): Promise<void> {
 	// The lesson's own practice folder is still being built right after it opens: wait for it.
 	await student.waitForPrompt(30_000);
-	const card = `[...document.querySelectorAll('li')].find((item) => item.querySelector('h3')?.innerText === ${JSON.stringify(challenge.title)})`;
-	await student.waitUntil(`${card} !== undefined`);
-	const hasStartButton = await student.evaluate<boolean>(
-		`${card}.querySelector('button') !== null`
+	const tab = `document.querySelector('[role="tab"][data-challenge-id=${JSON.stringify(challenge.id)}]')`;
+	await student.waitUntil(`${tab} !== null`);
+	const isAlreadyActive = await student.evaluate<boolean>(
+		`${tab}.getAttribute('aria-selected') === 'true'`
 	);
-	if (hasStartButton) {
-		await student.evaluate(`${card}.querySelector('button').click()`);
-	} else {
+	if (isAlreadyActive) {
 		// Already the active challenge: reset it, so earlier typing cannot help or hurt.
 		await student.clickButton('Reset practice');
+	} else {
+		await student.evaluate(`${tab}.click()`);
 	}
 	await student.waitUntil(
-		`${card}.innerText.includes('Working on it') && ${ticket} !== null`,
+		`${tab}.getAttribute('aria-selected') === 'true' && ${ticket} !== null`,
 		20_000
 	);
 	if (challenge.github !== null) {

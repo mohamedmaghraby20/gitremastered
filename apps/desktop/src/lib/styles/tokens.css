@@ -38,6 +38,7 @@
 	--git-branch-alt: #8f8f99;
 	--git-remote: #6e6e80;
 	--terminal-bg: #141412;
+	--terminal-snippet: #262624;
 	--terminal-chrome: #232320;
 	--terminal-ink: #f1f0e4;
 	--terminal-muted: #8f8e82;
@@ -148,6 +149,7 @@
 	--space-12: 48px;
 	--space-16: 64px;
 	--reading-column-width: 680px;
+	--reading-column-width-wide: 840px;
 	--radius-small: 3px;
 	--radius-medium: 5px;
 	--radius-large: 8px;
@@ -160,17 +162,17 @@
 
 [data-theme='dark'] {
 	color-scheme: dark;
-	--canvas: #121212;
-	--surface: #1a1a1a;
-	--surface-sunken: #0d0d0d;
-	--border: #2a2a2a;
-	--border-strong: #6b6b6b;
-	--ink: #f2f2f2;
-	--ink-muted: #a3a3a3;
-	--ink-faint: #8a8a8a;
+	--canvas: #1c1c1e;
+	--surface: #242426;
+	--surface-sunken: #161618;
+	--border: #333336;
+	--border-strong: #77756f;
+	--ink: #d6d3cb;
+	--ink-muted: #a19e96;
+	--ink-faint: #8f8c86;
 	--primary: #faff69;
 	--primary-edge: #b8bc2e;
-	--on-primary: #121212;
+	--on-primary: #1c1c1e;
 	--on-highlight: #121212;
 	--highlight-soft: #4b4c1c;
 	--link: #9fb4ff;
@@ -180,12 +182,13 @@
 	--git-working: #7a7a7a;
 	--git-staging-wash: #24250f;
 	--git-staging-edge: #c9cc3f;
-	--git-repository: #f2f2f2;
-	--on-git-repository: #121212;
-	--git-branch: #f2f2f2;
+	--git-repository: #d6d3cb;
+	--on-git-repository: #1c1c1e;
+	--git-branch: #d6d3cb;
 	--git-branch-alt: #7a7a7a;
 	--git-remote: #a3a3a3;
 	--terminal-bg: #0b0b0a;
+	--terminal-snippet: #1c1c1a;
 	--terminal-chrome: #181816;
 	--shadow-floating: 0 6px 20px rgba(0, 0, 0, 0.50);
 	--shadow-window: 0 12px 32px rgba(0, 0, 0, 0.60);
@@ -194,17 +197,17 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) {
 		color-scheme: dark;
-		--canvas: #121212;
-		--surface: #1a1a1a;
-		--surface-sunken: #0d0d0d;
-		--border: #2a2a2a;
-		--border-strong: #6b6b6b;
-		--ink: #f2f2f2;
-		--ink-muted: #a3a3a3;
-		--ink-faint: #8a8a8a;
+		--canvas: #1c1c1e;
+		--surface: #242426;
+		--surface-sunken: #161618;
+		--border: #333336;
+		--border-strong: #77756f;
+		--ink: #d6d3cb;
+		--ink-muted: #a19e96;
+		--ink-faint: #8f8c86;
 		--primary: #faff69;
 		--primary-edge: #b8bc2e;
-		--on-primary: #121212;
+		--on-primary: #1c1c1e;
 		--on-highlight: #121212;
 		--highlight-soft: #4b4c1c;
 		--link: #9fb4ff;
@@ -214,12 +217,13 @@
 		--git-working: #7a7a7a;
 		--git-staging-wash: #24250f;
 		--git-staging-edge: #c9cc3f;
-		--git-repository: #f2f2f2;
-		--on-git-repository: #121212;
-		--git-branch: #f2f2f2;
+		--git-repository: #d6d3cb;
+		--on-git-repository: #1c1c1e;
+		--git-branch: #d6d3cb;
 		--git-branch-alt: #7a7a7a;
 		--git-remote: #a3a3a3;
 		--terminal-bg: #0b0b0a;
+		--terminal-snippet: #1c1c1a;
 		--terminal-chrome: #181816;
 		--shadow-floating: 0 6px 20px rgba(0, 0, 0, 0.50);
 		--shadow-window: 0 12px 32px rgba(0, 0, 0, 0.60);

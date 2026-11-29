@@ -79,6 +79,12 @@ const outputCuePattern =
 const outputCueSentencePattern = /(?:^|(?<=[.!?]\s+))Git [^.!?]*$/;
 
 /** The copy icon (two sheets), drawn inline so the button needs no icon font. */
+/** The "Try in terminal" button's icon: a small terminal prompt. */
+const tryIconSvg =
+	'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" ' +
+	'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+	'<path d="m5 8 4 4-4 4"/><path d="M12 16h7"/></svg>';
+
 const copyIconSvg =
 	'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" ' +
 	'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -207,6 +213,8 @@ function renderPart(part: StepPart): string {
 	return (
 		'<div class="try-command"><span class="try-prompt" aria-hidden="true">❯</span>' +
 		`<code>${text}</code>` +
+		`<button type="button" class="try-copy try-run" data-try-command="${text}" ` +
+		`aria-label="Try in terminal: ${text}" title="Try in terminal">${tryIconSvg}</button>` +
 		`<button type="button" class="try-copy" data-copy-command="${text}" ` +
 		`aria-label="Copy command: ${text}">${copyIconSvg}</button></div>`
 	);

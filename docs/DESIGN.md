@@ -17,7 +17,7 @@ Visual references (review copies, kept in sync with this file):
 3. **Mono means technical.** Headings, commands, file names, commit IDs and the terminal use mono. Paragraphs never do.
 4. **Color teaches Git.** The three areas follow one story everywhere: draft → highlighted → inked.
 5. **Flat and sharp.** Hairline borders, small corners, no card shadows. Only the terminal window and floating menus cast a shadow.
-6. **The student is in control.** Nothing folds, jumps or hides by itself. Back and forward work everywhere, and panels stay the way the student left them.
+6. **The student is in control.** Nothing folds, jumps or hides by itself. Back and forward work everywhere, and panels stay the way the student left them. One exception, caused directly by the student: dragging the terminal taller while History is at its minimum folds Files to make room; Files never reopens by itself.
 
 ## Color
 
@@ -25,17 +25,17 @@ Visual references (review copies, kept in sync with this file):
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `canvas` | `#fafafa` | `#121212` | App background |
-| `surface` | `#ffffff` | `#1a1a1a` | Lesson column, panels, cards |
-| `surface-sunken` | `#f2f2f0` | `#0d0d0d` | Sidebar, code wells, visualizer board |
-| `border` | `#e4e4e0` | `#2a2a2a` | 1px hairlines |
-| `border-strong` | `#8f8f99` | `#6b6b6b` | Secondary buttons, inputs, keycap edges |
-| `ink` | `#303055` | `#f2f2f2` | Headings and body text |
-| `ink-muted` | `#5a5a6e` | `#a3a3a3` | Secondary text, captions |
-| `ink-faint` | `#6e6e80` | `#8a8a8a` | Metadata, step numbers |
+| `canvas` | `#fafafa` | `#1c1c1e` | App background |
+| `surface` | `#ffffff` | `#242426` | Lesson column, panels, cards |
+| `surface-sunken` | `#f2f2f0` | `#161618` | Sidebar, code wells, visualizer board |
+| `border` | `#e4e4e0` | `#333336` | 1px hairlines |
+| `border-strong` | `#8f8f99` | `#77756f` | Secondary buttons, inputs, keycap edges |
+| `ink` | `#303055` | `#d6d3cb` | Headings and body text |
+| `ink-muted` | `#5a5a6e` | `#a19e96` | Secondary text, captions |
+| `ink-faint` | `#6e6e80` | `#8f8c86` | Metadata, step numbers |
 | `primary` | `#303055` | `#faff69` | Primary button, active tab, heading bar, focus ring |
 | `primary-edge` | `#16162e` | `#b8bc2e` | Keycap bottom edge of the primary button |
-| `on-primary` | `#ffffff` | `#121212` | Text on `primary` |
+| `on-primary` | `#ffffff` | `#1c1c1e` | Text on `primary` |
 | `highlight` | `#faff69` | `#faff69` | Highlighter: staged files, the current lesson's station, the wordmark, small labels; never a text color |
 | `on-highlight` | `#1a1a1a` | `#121212` | Text on `highlight` |
 | `highlight-soft` | `#f2f58a` | `#4b4c1c` | Soft marker: under key terms, under finished goals, under the word HEAD and as the halo on HEAD's commit |
@@ -43,6 +43,8 @@ Visual references (review copies, kept in sync with this file):
 | `success` / `warning` / `danger` | `#2f8f3a` / `#9a6a00` / `#b42318` | `#5cc46a` / `#e0b84a` / `#f06a5f` | Borders and status dots only, always with a word; never ✓ ✗ glyphs |
 
 **One meaning per yellow.** On a screen that shows the staging area, full `highlight` means "staged". HEAD therefore uses the paler `highlight-soft`, so a student never reads HEAD's commit as staged.
+
+**Dark mode is tuned against halation.** Bright white text on near-black seems to glow and blur, so dark mode uses a warm off-white `ink` on a softer charcoal: about 11:1 instead of 17:1, still far above 4.5:1. Lesson text in dark mode also gets 32px line height and +0.01em letter spacing.
 
 ### Git's three areas: draft → highlighted → inked
 
@@ -57,7 +59,7 @@ Visual references (review copies, kept in sync with this file):
 
 ### Terminal (dark in both themes)
 
-`terminal-chrome` frame and title bar, `terminal-bg` screen with faint scanlines, `terminal-ink` text, `terminal-prompt` for the `❯` prompt and block cursor with a `terminal-glow` halo, `terminal-green` / `terminal-red` for Git's colored output, `terminal-hash` for commit hashes in lesson output windows.
+`terminal-chrome` frame and title bar, `terminal-bg` screen with faint scanlines, `terminal-ink` text, `terminal-prompt` for the `❯` prompt and block cursor with a `terminal-glow` halo, `terminal-green` / `terminal-red` for Git's colored output, `terminal-hash` for commit hashes in lesson output windows. Command strips and output windows inside lesson text sit on the softer `terminal-snippet` (a warm dark gray), so lesson pages are not broken up by pure black; the live terminal keeps `terminal-bg`.
 
 ## Typography
 
@@ -82,7 +84,7 @@ All three are free and open source and are bundled inside the app.
 | `caption` | 13 / 16 | 500, +0.01em, sentence case | Labels and eyebrows, never uppercase |
 | `button` | 14 / 20 | 600 | Buttons and tabs |
 | `label-small` | 10 / 14 | 400 | Labels under the folded side panel's icons |
-| `code` | 14 / 22 | 400 | Code blocks; inline at ~0.86em |
+| `code` | 14 / 22 | 400 | Code blocks; inline at ~0.8em with no vertical padding |
 | `terminal` | 14 / 22 | 400 | Terminal output |
 | `label-mono` | 12 / 16 | 500 | Branch labels, keycap letters, counts |
 | `label-mono-small` | 10 / 14 | 400 | Commit hashes, Files card contents, arrow labels, course line module names |
@@ -103,8 +105,11 @@ Hierarchy comes from size and color, not from heavy weights: headings are 500, n
 - **Every screen:** a 56px top bar: wordmark → Home, Back and Forward arrows, the search box (30px tall, up to 560px wide, Search with Ctrl K), a sun / moon button that switches light and dark (the same saved setting as Settings), Settings. Below it, a 248px side panel: Home, Course map, Command index, Settings, path progress, and the current module's lessons drawn as a vertical commit line.
 - **Back and forward:** the arrows work across the whole app, remember every step (not one level), restore the scroll position, and name their destination on hover.
 - **Home:** title and the Pro / Book switch on one row; the course line (below) as the screen's one rich element; then one wide "continue" block (with the practice repo as one quiet line inside it) beside a narrow column with Up next and Quick review.
-- **Lesson screen:** the side panel starts folded to a 56px rail with an icon and a `label-small` word under each icon (14px icons); the student can open it, and it never folds by itself. The control sits at the top of the panel and says what it does: a bordered "Panel" item above a hairline on the rail, a bordered "Hide panel" button on the full panel. When the panel changes shape its content slides in `space-3` and fades in (`duration-base`, transform and opacity only). Lesson column (max 640px) on the left. On the right, three folding panels: Files, History, Terminal. A Reading mode button in the lesson header hides the rail and all three panels so the text has the whole window, in a centered `reading-column-width` (680px) column; the same button or Esc brings them back.
-- **Remembered state:** which panels are folded, Reading mode, and the side panel's open or folded state are saved per student, like the lesson text size.
+- **Lesson screen:** the side panel starts folded to a 56px rail with an icon and a `label-small` word under each icon (14px icons); the student can open it, and it never folds by itself. The control sits at the top of the panel and says what it does: a bordered "Panel" item above a hairline on the rail, a bordered "Hide panel" button on the full panel. When the panel changes shape its content slides in `space-3` and fades in (`duration-base`, transform and opacity only). Lesson column (max 640px) on the left. On the right, three folding panels: Files, History, Terminal. While History and Terminal are both open, a resize handle between them sets how they split the height (drag, or arrow keys; double-click resets). History keeps at least 140px (the commit line and its labels) and the terminal at least 120px, also when the window is resized; the terminal never covers History. Pushing the terminal further once History is at its minimum folds Files and the drag continues into the freed space; dragging back down never reopens Files. A Reading mode button in the lesson header hides the rail and all three panels so the text has the whole window, in a centered `reading-column-width` (680px) column; the same button or Esc brings them back.
+- **Reading mode tools:** a 2px `primary` progress line right under the top bar shows how far the lesson has been read (scaled with transform). The header adds "About N min left" (from the lesson's reading time and the scroll), A− / A+ for the lesson text size (the same setting as Settings), and a "Wide text" toggle that switches the column from `reading-column-width` (680px) to `reading-column-width-wide` (840px). When the window leaves room in the left margin, a section outline lists the layer's headings in `small` text, highlights the one being read and jumps to a section on click or Enter.
+- **Try in terminal:** each "Try it" command strip has a "Try in terminal" button beside copy. It leaves Reading mode, unfolds the terminal, focuses it and types the command at the prompt without pressing Enter.
+- **Reading spot:** each lesson remembers its layer and scroll position. Opening it again returns there; Back and Forward keep their own spot, and a link to a section goes to that section.
+- **Remembered state:** which panels are folded, the History height, Reading mode and its text width, the reading spot per lesson, and the side panel's open or folded state are saved per student, like the lesson text size.
 - **Next lesson:** at the very end of the lesson text, after the quiz; it scrolls with the text and is never sticky. One full-width card (`radius-medium`, hairline border, `space-4` / `space-6` padding, about 72px tall): "Next lesson" in `caption` `ink-muted` over "05 · Title" in `body` at 500, with a drawn chevron on the right. Under it (`space-3` gap), a quieter row about 44px tall with no border: a chevron on the left, "Previous" in `caption`, the title in `small`. No typed arrow characters. Hover: `border-strong` and the chevron nudges 2px; press: scale 0.99. Screen readers hear "Next lesson: 05, Title" / "Previous lesson: 03, Title".
 - **Below 1100px window width:** the three panels stack in the right column with Files and History folded by default, and Reading mode is the default view; sidenotes flow under the text.
 - **Navigation is never locked.** Any lesson opens from the course map, search or command index.
@@ -118,13 +123,15 @@ Hierarchy comes from size and color, not from heavy weights: headings are 500, n
 | Layer tabs | "1 Must know / 2 Under the hood / 3 Advanced", 2px `primary` underline on the active tab. |
 | Lesson text | Eyebrow (lesson number box + module + Pro Git section), `h1`, tabs, one `lede`, short `lesson` paragraphs, definition rows, "Try it" steps, "Use today / In the book" comparison, sidenotes. |
 | "Try it" steps | Numbered steps with no outer box. Each step: one serif sentence, then the command as a dark terminal strip (`space-8` tall, `❯` prompt, a copy button that shows "Copied"), then "Git prints" with the output in plain mono. Picture labels (HEAD, branch names) are drawn as they look in the picture, never as code chips. Kept compact: 12px between steps; inside a step, `space-3` between a group of strips and the text around it, `space-2` between two strips. Inline code in lesson text is a `surface-sunken` chip with an edge of `border-strong` mixed at 55%, so it shows on white. |
-| Output block | A small terminal window: title bar with the folder path, `❯` prompt line, dim output, commit hashes in Git's yellow. Never a plain grey box. |
+| Output block | A small terminal window on `terminal-snippet`: title bar with the folder path, `❯` prompt line, dim output, commit hashes in Git's yellow. Never a plain grey box. |
 | Progress marks | Commit stations, never ✓ or →: inked dot = done, `highlight` dot with an ink ring = current, hollow dot = not started. Finished challenge goals get the soft marker stroke plus the word "done". Quiz answers say "Correct" or "Not quite" in words. Lesson layers show as three short bars: inked = read, highlighter = next. |
 | Course line (Home) | The whole path, one station per lesson, in rows that break only between modules. Rows zigzag with `radius-medium` rounded turns, about 50px apart. Done part of the track inked, the rest `border-strong`. Module names under each module's first station in `label-mono-small`, ending in "…" when longer than their stretch. HEAD in the same style as the history. A small chevron on each turn points the way the line continues, so a right-to-left row still reads in order. No scrollbar at any width. |
+| Challenges | One tab per challenge, labeled with its number and level ("1 · Easy"), styled like the layer tabs. Arrow keys move focus; Enter, Space or a click picks a tab and starts that challenge (it rebuilds the practice folder, so arrowing past a tab never does). The selected tab shows a highlight station with an ink ring ("in progress"), a finished one an ink station ("done"). The tab panel shows the challenge title (`h3`) and its challenge panel. No separate challenge cards. |
+| Recap card | Sums up "Must know", so it shows only on the Must know tab. |
 | Challenge panel | Worksheet ticket: dashed separator under the header, goal in serif, checklist marked with stations and the soft marker, Check / Reset / Hint actions. |
 | Quiz | Scenario question in serif, answers lettered A–D on keycaps, feedback explaining why. |
-| Folding panels | Files, History and Terminal share one look: a 32px header (chevron, name in `caption`, a short summary in `label-mono-small`, an "only this" button). Clicking the header folds the panel; "only this" folds the others. |
-| Files panel | Fixed height. Three cards (Working tree, Staging area, Repository), each at most 128px wide, centered in the panel, joined by drawn arrows labeled "add" and "commit" (the full command on hover); the arrow lights up when its command runs. Each card: a small drawn icon, its name, a count. Files as small chips with long names ending in "…". Repository lists its total and the newest three commits. |
+| Folding panels | Files, History and Terminal share one look: a 32px header (chevron, name in `caption`, a short summary in `label-mono-small`, and on History and Terminal an "only this" button; Files has none). Clicking the header folds the panel. "Only this" is a toggle: it remembers the layout (folded panels and the History / Terminal split), opens only that panel and shows pressed with the label "Show all panels"; pressed again it brings back exactly that layout. It never changes the saved terminal height. Folding a panel by hand ends the expanded state. |
+| Files panel | One fixed, comfortable height; it never stretches. Three cards (Working tree, Staging area, Repository), each 104px tall; the three cards and arrows span about 80% of the panel width, centered (the cards share it equally and grow with the panel, at least 6rem each; on a narrow panel they take the full width), with `space-6` between the panel header and the cards and between the cards and the caption bar below; joined by drawn arrows labeled "add" and "commit" (the full command on hover); the arrow lights up when its command runs. Each card: a small drawn icon, its name, a count. Files as small chips with long names ending in "…". Repository lists its total and the newest four commits. Under the cards, the caption bar explains the last command: a hairline above, `space-2` padding, "Last" in `label-mono-small` and the sentence in `small` `ink-muted` (no italic). |
 | History panel | Drawn as described under Git's three areas: small stations, metro-turn branches, short hashes, HEAD as plain text. |
 | Hover cards | Glossary, command and lesson links show a card after a 400ms pause every time, also when moving straight from one link to the next, and close 100ms after the pointer leaves. A click opens the page; Back returns. |
 | Terminal | Retro-modern window as described under Color. |
@@ -183,15 +190,15 @@ Hierarchy comes from size and color, not from heavy weights: headings are 500, n
 }
 
 [data-theme="dark"] {
-  --canvas: #121212; --surface: #1a1a1a; --surface-sunken: #0d0d0d;
-  --border: #2a2a2a; --border-strong: #6b6b6b;
-  --ink: #f2f2f2; --ink-muted: #a3a3a3; --ink-faint: #8a8a8a;
-  --primary: #faff69; --primary-edge: #b8bc2e; --on-primary: #121212;
+  --canvas: #1c1c1e; --surface: #242426; --surface-sunken: #161618;
+  --border: #333336; --border-strong: #77756f;
+  --ink: #d6d3cb; --ink-muted: #a19e96; --ink-faint: #8f8c86;
+  --primary: #faff69; --primary-edge: #b8bc2e; --on-primary: #1c1c1e;
   --on-highlight: #121212; --highlight-soft: #4b4c1c; --link: #9fb4ff;
   --success: #5cc46a; --warning: #e0b84a; --danger: #f06a5f;
   --git-working: #7a7a7a; --git-staging-wash: #24250f; --git-staging-edge: #c9cc3f;
-  --git-repository: #f2f2f2; --on-git-repository: #121212;
-  --git-branch: #f2f2f2; --git-branch-alt: #7a7a7a; --git-remote: #a3a3a3;
+  --git-repository: #d6d3cb; --on-git-repository: #1c1c1e;
+  --git-branch: #d6d3cb; --git-branch-alt: #7a7a7a; --git-remote: #a3a3a3;
   --terminal-bg: #0b0b0a; --terminal-chrome: #181816;
 }
 ```

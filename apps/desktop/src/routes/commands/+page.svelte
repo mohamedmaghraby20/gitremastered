@@ -24,18 +24,21 @@
 			lessons that teach it. Pick one on the left, or switch to Terms for the words Git uses.
 		</p>
 	</div>
-	<ul class="m-0 flex list-none flex-col gap-3 p-0">
+	<!-- One row per group: the group name in a fixed left column, its commands wrapping in the right column. -->
+	<ul class="m-0 flex list-none flex-col p-0">
 		{#each commandGroups as group (group.name)}
-			<li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-				<span class="type-caption w-28 text-ink-muted">{group.name}</span>
-				{#each group.commands as commandPage (commandPage.id)}
-					<a
-						href={resolve('/commands/[commandId]', { commandId: commandPage.id })}
-						class="type-code"
-					>
-						{commandPage.command}
-					</a>
-				{/each}
+			<li class="grid grid-cols-[8rem_1fr] items-baseline gap-4 border-t border-border py-3">
+				<span class="type-caption text-ink-muted">{group.name}</span>
+				<div class="flex flex-wrap gap-x-4 gap-y-2">
+					{#each group.commands as commandPage (commandPage.id)}
+						<a
+							href={resolve('/commands/[commandId]', { commandId: commandPage.id })}
+							class="type-code whitespace-nowrap"
+						>
+							{commandPage.command}
+						</a>
+					{/each}
+				</div>
 			</li>
 		{/each}
 	</ul>

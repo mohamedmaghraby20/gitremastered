@@ -1,8 +1,9 @@
 <!--
   ChallengesSection.svelte
-  The lesson's "Challenges" part, before the quiz: three or more real jobs from easy to hard.
-  The student picks any one; starting it rebuilds the practice project in that challenge's
-  starting state. The active challenge's goals tick below the list as the repository changes.
+  The lesson's "Challenges" part, before the quiz: three or more real jobs from easy to hard,
+  one tab each ("1 · Easy"). Picking a tab starts that challenge, which rebuilds the practice
+  project in its starting state. The tab panel shows the active challenge's title, brief, goals
+  (they tick as the repository changes) and its Check / Reset / Hint actions.
 
   Inputs: challenges (the lesson's, easy to hard), activeChallengeId, finishedChallengeIds,
           snapshot (live repo state or null), onstart (start a challenge by ID),
@@ -16,7 +17,7 @@
 	import type { GitHubWatch } from '$lib/practice/github-watch.svelte';
 	import PartHeading from '$lib/components/lesson-reader/PartHeading.svelte';
 	import ChallengePanel from '$lib/components/challenges/ChallengePanel.svelte';
-	import ChallengeCard from './ChallengeCard.svelte';
+	import ChallengeTabs from './ChallengeTabs.svelte';
 
 	let {
 		challenges,
@@ -69,29 +70,33 @@
 	<PartHeading
 		headingId="challenges-heading"
 		title="Challenges"
-		description="Real jobs to do in the terminal, from easy to hard. Pick any one: starting it sets up the practice project for it."
+		description="Real jobs to do in the terminal, from easy to hard. Pick any tab: picking it sets up the practice project for that challenge."
 	/>
-	<ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-3 p-0">
-		{#each challenges as challenge, index (challenge.id)}
-			<ChallengeCard
-				{challenge}
-				number={index + 1}
-				isActive={index === activeIndex}
-				isDone={finishedChallengeIds.includes(challenge.id)}
-				onstart={() => onstart(challenge.id)}
+	<ChallengeTabs
+		{challenges}
+		activeChallengeId={activeChallenge.id}
+		{finishedChallengeIds}
+		panelId="challenge-panel"
+		onselect={onstart}
+	/>
+	<div
+		role="tabpanel"
+		id="challenge-panel"
+		aria-labelledby={`challenge-tab-${activeChallenge.id}`}
+		class="flex flex-col gap-3"
+	>
+		<h3 class="type-h3 m-0">{activeChallenge.title}</h3>
+		{#key activeChallenge.id}
+			<ChallengePanel
+				challenge={activeChallenge}
+				heading={describeActiveChallenge()}
+				{snapshot}
+				onReset={onreset}
+				onComplete={completeActiveChallenge}
+				{gitHubWatch}
+				{needsGitHubConsent}
+				{onGitHubConsent}
 			/>
-		{/each}
-	</ul>
-	{#key activeChallenge.id}
-		<ChallengePanel
-			challenge={activeChallenge}
-			heading={describeActiveChallenge()}
-			{snapshot}
-			onReset={onreset}
-			onComplete={completeActiveChallenge}
-			{gitHubWatch}
-			{needsGitHubConsent}
-			{onGitHubConsent}
-		/>
-	{/key}
+		{/key}
+	</div>
 </section>

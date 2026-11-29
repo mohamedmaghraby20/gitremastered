@@ -26,7 +26,7 @@ export type DeskZones = {
 };
 
 /** How many commit cards the repository zone shows; older ones are only counted. */
-const visibleCommitCount = 3;
+const visibleCommitCount = 4;
 
 /**
  * Sorts a snapshot into the desk's zones.

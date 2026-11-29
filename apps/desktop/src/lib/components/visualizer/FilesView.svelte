@@ -2,10 +2,11 @@
   FilesView.svelte
   The Files panel's content (docs/DESIGN.md "Files panel"): three narrow cards, Working tree →
   Staging area → Repository, joined by drawn arrows labeled "add" and "commit". The cards
-  have a fixed height and are centered, so the panel never jumps. Files are small chips: the
+  have a fixed height and, with the arrows, span about 80% of the panel, centered, so the panel
+  never jumps and the cards grow with it. Files are small chips: the
   name (ending in "…" when long, full name as the tooltip) and a muted word for what happened
   to it (edited, new, deleted, …); the Repository card shows the total
-  and the newest three commits. A file that just arrived in a card slides in once.
+  and the newest four commits. A file that just arrived in a card slides in once.
   While a merge or rebase waits, or work is stashed, a strip above the cards says so (WorkStatus).
   It has no header and no fold control: the lesson screen's folding panel provides those.
 
@@ -62,7 +63,9 @@
 <div class="files-view @container" role="group" aria-label="Files">
 	<WorkStatus {snapshot} />
 	<div
-		class="grid grid-cols-[minmax(0,8rem)_3rem_minmax(0,8rem)_3rem_minmax(0,8rem)] justify-center p-2 @max-[28rem]:grid-cols-[minmax(0,1fr)_2.25rem_minmax(0,1fr)_2.25rem_minmax(0,1fr)]"
+		class={[
+			'mx-auto grid w-4/5 grid-cols-[minmax(6rem,1fr)_3rem_minmax(6rem,1fr)_3rem_minmax(6rem,1fr)] px-2 py-6 @max-[36rem]:w-full @max-[36rem]:grid-cols-[minmax(0,1fr)_2.25rem_minmax(0,1fr)_2.25rem_minmax(0,1fr)]'
+		]}
 	>
 		<FilesCard
 			name="Working tree"

@@ -13,6 +13,8 @@
 	import type { Lesson } from '@gitremastered/course-engine/types/lesson';
 	import type { LessonPlace } from '@gitremastered/course-engine/content/lesson-navigation';
 	import { untrack } from 'svelte';
+	import { get } from 'svelte/store';
+	import { terminalTypingRequest } from '$lib/stores/terminal-requests';
 	import { PracticeSession } from '$lib/practice/practice-session.svelte';
 	import { GitHubWatch } from '$lib/practice/github-watch.svelte';
 	import {
@@ -68,6 +70,27 @@
 	function toggleReadingMode(): void {
 		void saveReadingMode(!isReadingMode);
 	}
+
+	// Not reactive on purpose: the request already seen, so only new "Try in terminal" clicks act.
+	let lastTerminalRequest = get(terminalTypingRequest)?.requestNumber ?? 0;
+
+	// "Try in terminal" on a command strip: leave reading mode and unfold the terminal, so the
+	// terminal (which types the command itself) is on screen.
+	$effect(() => {
+		const request = $terminalTypingRequest;
+		if (request === null || request.requestNumber <= lastTerminalRequest) {
+			return;
+		}
+		lastTerminalRequest = request.requestNumber;
+		untrack(() => {
+			if (isReadingMode) {
+				void saveReadingMode(false);
+			}
+			if (foldedPanels.includes('terminal')) {
+				void saveFoldedLessonPanels(foldedPanels.filter((panelId) => panelId !== 'terminal'));
+			}
+		});
+	});
 
 	/**
 	 * Tells whether an Esc was meant for something else: the terminal (Esc belongs to the

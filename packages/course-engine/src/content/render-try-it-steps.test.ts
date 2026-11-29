@@ -14,6 +14,8 @@ describe('renderTryItSteps', () => {
 		expect(html).toContain('<code>git status</code>');
 		expect(html).toContain('data-copy-command="git status"');
 		expect(html).toContain('aria-label="Copy command: git status"');
+		expect(html).toContain('aria-label="Try in terminal: git status"');
+		expect(html).toContain('data-try-command="git status"');
 	});
 
 	it('drops the "Run" and leaves no sentence when the step is only a command', () => {
