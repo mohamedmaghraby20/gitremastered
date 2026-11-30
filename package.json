@@ -1,6 +1,6 @@
 {
 	"name": "gitremastered",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"description": "GitRemastered: learn Git and GitHub with real commands, a live visualizer and the Pro Git book. Runs the apps in apps/ and the shared code in packages/.",
 	"private": true,
 	"license": "MIT",

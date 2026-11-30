@@ -1,7 +1,8 @@
 /**
  * app-version.ts
  * The app's version, read from package.json when the app is built, for Settings → About.
- * (tauri.conf.json carries the same number; the release task keeps the two in step.)
+ * (tauri.conf.json, Cargo.toml and the root package.json carry the same number;
+ * app-version.test.ts fails when they differ.)
  */
 
 import packageJson from '../../../package.json';

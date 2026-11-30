@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
 	"productName": "GitRemastered",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"identifier": "io.github.mohamedmaghraby20.gitremastered",
 	"build": {
 		"beforeDevCommand": "pnpm dev",
@@ -21,12 +21,22 @@
 			}
 		],
 		"security": {
-			"csp": null
+			"csp": {
+				"default-src": "'self'",
+				"connect-src": "ipc: http://ipc.localhost",
+				"img-src": "'self' data: blob:",
+				"style-src": "'self' 'unsafe-inline'",
+				"font-src": "'self' data:",
+				"base-uri": "'none'",
+				"form-action": "'none'"
+			},
+			"devCsp": null,
+			"dangerousDisableAssetCspModification": ["style-src"]
 		}
 	},
 	"bundle": {
 		"active": true,
-		"targets": "all",
+		"targets": ["nsis", "dmg", "appimage", "deb"],
 		"icon": [
 			"icons/32x32.png",
 			"icons/128x128.png",
