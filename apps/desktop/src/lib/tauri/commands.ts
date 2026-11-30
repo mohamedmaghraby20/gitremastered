@@ -174,3 +174,14 @@ export function listPracticeRepositories(): Promise<string[]> {
 export function deletePracticeRepositories(confirmedNames: string[]): Promise<string[]> {
 	return invoke<string[]>('delete_practice_repositories', { confirmedNames });
 }
+
+/** How this copy of the app was installed, as far as updates care (docs/SPEC.md 13.3). */
+export type InstallKind = 'self_updating' | 'linux_deb';
+
+/**
+ * Asks whether this install can update itself, or is a Linux .deb updated by hand.
+ * @returns 'self_updating' (Windows, macOS, AppImage) or 'linux_deb'
+ */
+export function getInstallKind(): Promise<InstallKind> {
+	return invoke<InstallKind>('get_install_kind');
+}

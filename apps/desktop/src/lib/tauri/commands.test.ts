@@ -10,6 +10,7 @@ import {
 	closeTerminalSession,
 	openPracticeRepo,
 	getGitVersion,
+	getInstallKind,
 	resizeTerminal,
 	sendTerminalInput
 } from './commands';
@@ -37,6 +38,17 @@ describe('getGitVersion', () => {
 		mockedInvoke.mockRejectedValue('Could not run Git. Is it installed?');
 
 		await expect(getGitVersion()).rejects.toBe('Could not run Git. Is it installed?');
+	});
+});
+
+describe('getInstallKind', () => {
+	it('calls get_install_kind and returns its answer', async () => {
+		mockedInvoke.mockResolvedValue('linux_deb');
+
+		const installKind = await getInstallKind();
+
+		expect(mockedInvoke).toHaveBeenCalledWith('get_install_kind');
+		expect(installKind).toBe('linux_deb');
 	});
 });
 

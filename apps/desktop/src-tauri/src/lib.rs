@@ -20,6 +20,8 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         // Native dialogs Rust shows itself: GitHub consent and deleting practice repositories.
         .plugin(tauri_plugin_dialog::init())
+        // Restarts the app after an update was installed (docs/SPEC.md 13.3).
+        .plugin(tauri_plugin_process::init())
         // Only one practice folder is built at a time.
         .manage(commands::practice::PracticeBuildLock::default())
         // One list of terminal sessions for the whole app; it stops every shell on exit.
@@ -35,6 +37,7 @@ pub fn run() {
             commands::github::get_github_consent,
             commands::github::grant_github_consent,
             commands::github::revoke_github_consent,
+            commands::install_kind::get_install_kind,
             commands::practice::find_github_challenge_start,
             commands::practice::open_practice_repo,
             commands::practice::find_practice_repo,

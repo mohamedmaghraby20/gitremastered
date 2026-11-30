@@ -6,6 +6,10 @@
 	"permissions": [
 		"core:default",
 		"store:default",
+		"updater:allow-check",
+		"updater:allow-download",
+		"updater:allow-install",
+		"process:allow-restart",
 		{
 			"identifier": "opener:allow-open-url",
 			"allow": [
@@ -14,6 +18,9 @@
 				},
 				{
 					"url": "https://docs.github.com/*"
+				},
+				{
+					"url": "https://github.com/mohamedmaghraby20/gitremastered/releases/*"
 				}
 			]
 		}
