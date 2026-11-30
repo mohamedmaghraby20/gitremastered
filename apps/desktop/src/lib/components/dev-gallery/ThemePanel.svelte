@@ -11,6 +11,7 @@
 	import ColorSwatches from './ColorSwatches.svelte';
 	import LessonBlockSamples from './LessonBlockSamples.svelte';
 	import TypeSpecimens from './TypeSpecimens.svelte';
+	import UpdateBannerSamples from './UpdateBannerSamples.svelte';
 	import VisualizerSample from './VisualizerSample.svelte';
 
 	let {
@@ -25,6 +26,8 @@
 	<h3 class="type-h3">Buttons and switches</h3>
 	<ButtonSamples />
 	<SwitchSamples />
+	<h3 class="type-h3">Update banner</h3>
+	<UpdateBannerSamples />
 	<h3 class="type-h3">Lesson blocks</h3>
 	<LessonBlockSamples />
 	<h3 class="type-h3">Visualizer</h3>

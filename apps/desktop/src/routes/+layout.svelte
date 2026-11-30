@@ -14,6 +14,7 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import TopBar from '$lib/components/app-shell/TopBar.svelte';
 	import Sidebar from '$lib/components/app-shell/Sidebar.svelte';
+	import UpdateBanner from '$lib/components/app-shell/UpdateBanner.svelte';
 	import { loadProgress, progress, saveLessonSidebarOpen } from '$lib/stores/progress';
 	import { applyTheme } from '$lib/theme/theme';
 	import { applyLessonTextSize, applyReducedMotion } from '$lib/settings/display-settings';
@@ -81,6 +82,7 @@
 <!-- Exactly the window height: the top bar stays put and each page scrolls inside <main>. -->
 <div class="flex h-screen flex-col">
 	<TopBar {currentPath} />
+	<UpdateBanner />
 	<div class="flex min-h-0 flex-1">
 		{#if !isReadingMode}
 			<Sidebar
@@ -90,7 +92,12 @@
 				onfoldchange={setLessonSidebarOpen}
 			/>
 		{/if}
-		<main bind:this={mainArea} class="min-h-0 min-w-0 flex-1 overflow-y-auto">
+		<!-- tabindex -1: the update banner moves focus here when it closes. -->
+		<main
+			bind:this={mainArea}
+			tabindex="-1"
+			class="min-h-0 min-w-0 flex-1 overflow-y-auto focus:outline-none"
+		>
 			{@render children()}
 		</main>
 	</div>
