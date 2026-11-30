@@ -63,6 +63,17 @@ Before the first component test run on a new PC, download the test browser once:
 
 GitHub runs all of these on every push (`.github/workflows/ci.yml`).
 
+## Making a release
+
+1. Set the new version in four files: `apps/desktop/src-tauri/tauri.conf.json`, `apps/desktop/src-tauri/Cargo.toml`, `apps/desktop/package.json` and the root `package.json`. `pnpm test` fails if they differ.
+2. Add the version's entry to `CHANGELOG.md`.
+3. Commit, push to `main`, and wait for CI to pass.
+4. Tag and push the tag: `git tag v1.2.0` then `git push origin v1.2.0`. A tag with a dash (`v1.2.0-rc.1`) makes a pre-release.
+5. `.github/workflows/release.yml` builds Windows, macOS (Apple chip and Intel) and Linux (AppImage and `.deb`) and puts them in a **draft** release with `.sig` files and `latest.json`.
+6. Check the draft has every file, then publish it. Installed apps see the update the next time they open.
+
+**The updater key.** Every update is signed with one private key. It lives in the repository secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, with a backup in the maintainer's password manager. Only the public half is in `tauri.conf.json`. If the private key is lost, installed apps can never update again: every student would have to download the new version by hand.
+
 ## License
 
 App code is MIT ([`LICENSE`](LICENSE)). Course content in `content/` is CC BY-NC-SA 3.0, the same license as Pro Git.

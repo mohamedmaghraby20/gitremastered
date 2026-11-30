@@ -2,7 +2,7 @@
 
 What changed in each version, for people who use the app. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - not released yet
+## [1.0.0] - not released yet
 
 The first release.
 
@@ -16,3 +16,5 @@ The first release.
 - GitHub lessons that use your own account through the `gh` command-line tool. The app never stores your token.
 - Command pages and a glossary.
 - Light and dark themes.
+- Installers for Windows, macOS (Apple chip and Intel) and Linux (AppImage and `.deb`).
+- Updates: the app checks for a new version when it opens and asks before downloading.

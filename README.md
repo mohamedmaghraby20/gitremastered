@@ -32,7 +32,19 @@ The course follows [Pro Git, 2nd edition](https://git-scm.com/book), by Scott Ch
 
 ## Download
 
-When the first version is out, download the installer for Windows, macOS or Linux from the [Releases page](https://github.com/mohamedmaghraby20/gitremastered/releases). You don't need this repository to use the app: it holds the source code, for people who want to change or improve the course.
+Get the newest version from the [Releases page](https://github.com/mohamedmaghraby20/gitremastered/releases/latest). You don't need this repository to use the app: it holds the source code, for people who want to change or improve the course. The app needs [Git](https://git-scm.com/downloads) installed.
+
+| Your computer | Download | How to open it the first time |
+| --- | --- | --- |
+| Windows | `GitRemastered_<version>_x64-setup.exe` | Run it. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. |
+| Mac with Apple chip (M1 or newer) | `GitRemastered_<version>_aarch64.dmg` | Open the `.dmg` and drag the app to Applications. The first time, right-click the app and choose **Open**. If macOS still blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**. |
+| Mac with Intel chip | `GitRemastered_<version>_x64.dmg` | Same as above. |
+| Linux (any) | `GitRemastered_<version>_amd64.AppImage` | `chmod +x GitRemastered_*.AppImage`, then run it. |
+| Linux (Debian, Ubuntu) | `GitRemastered_<version>_amd64.deb` | `sudo apt install ./GitRemastered_<version>_amd64.deb` |
+
+Why the warnings? The app isn't signed with a paid Windows or Apple certificate yet. The code is all here for you to check.
+
+**Updates.** Each time the app opens, it checks for a newer version and asks before downloading. Your progress is kept. The `.deb` can't update itself: the app shows the file to download and the command to install it.
 
 ## Get the source code
 
