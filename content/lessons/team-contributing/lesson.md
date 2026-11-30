@@ -509,7 +509,7 @@ A related option, `git merge --no-commit`, also stops before the commit, and sti
 
 ### `gh` and two remotes
 
-With both `origin` and `upstream` in place, `gh` has to know which repository you mean when you run `gh pr create` or `gh pr list`. In a terminal it may ask you which repository is the base. `gh repo set-default` asks the same question on its own, and `gh repo set-default --view` prints the answer it remembered. For a contribution, the base is the project, not your fork.
+With both `origin` and `upstream` in place, `gh` has to know which repository you mean when you run `gh pr create` or `gh pr list`. It does not guess: it stops with "No default remote repository has been set". Tell it once with `gh repo set-default upstream` (a remote's name is enough). `gh` remembers the answer in this repository's settings, and `gh repo set-default --view` prints it. For a contribution, the default is the project, not your fork.
 
 `gh repo fork --clone` does the whole setup for a real project: it creates the fork, clones it, and adds the project as the remote `upstream`.
 

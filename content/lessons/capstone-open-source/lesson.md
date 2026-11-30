@@ -127,7 +127,7 @@ From the lessons [Forks, GitHub Flow and pull requests](lesson:github-flow-prs) 
 | `gh pr view <branch> --web` | Open its page in the browser |
 | `gh pr status` | The pull requests that concern you |
 
-With both `origin` and `upstream` set up, `gh` works on the project, `upstream`. `gh repo set-default --view` prints the repository it uses.
+With both `origin` and `upstream` set up, tell `gh` once to work on the project: `gh repo set-default upstream`. Without it, `gh pr create` stops with "No default remote repository has been set". `gh repo set-default --view` prints the repository it uses.
 
 A good pull request is small, does one thing, and says why. Writing `Fixes #12` in its text closes issue 12 when the pull request is merged.
 

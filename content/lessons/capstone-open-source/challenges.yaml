@@ -70,6 +70,7 @@ challenges:
       - git add forest-path.md
       - git commit -q -m "Add forest path"
       - git push -q -u upstream add-forest-path
+      - gh repo set-default upstream
       - gh pr create --base main --head add-forest-path --title "Add forest path" --body "A short, shady walk for hot days."
 
   - id: answer-the-review
@@ -108,6 +109,8 @@ challenges:
       - git branch -q --set-upstream-to=origin/main main
       - git remote add upstream "$PRACTICE_GITHUB_UPSTREAM_URL"
       - git fetch -q upstream
+      # What "gh repo set-default upstream" saved in the first challenge:
+      - git config remote.upstream.gh-resolved base
       # Your contribution, already pushed to the project (the teammate steps open its pull request):
       - git switch -q -c add-forest-path
       - printf 'Forest path\nDistance, 40 km\nShady all the way, good for hot days.\n' > forest-path.md
@@ -203,6 +206,8 @@ challenges:
       - git branch -q --set-upstream-to=origin/main main
       - git remote add upstream "$PRACTICE_GITHUB_UPSTREAM_URL"
       - git fetch -q upstream
+      # What "gh repo set-default upstream" saved in the first challenge:
+      - git config remote.upstream.gh-resolved base
       # A contributor pushes a branch (in a real project it would sit in her fork);
       # the teammate step above then opens its pull request.
       - git clone -q -c core.autocrlf=false "$PRACTICE_GITHUB_UPSTREAM_URL" ../contributor

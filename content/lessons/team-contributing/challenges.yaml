@@ -200,9 +200,10 @@ challenges:
       - "On add-tea, run git rebase upstream/main. Your two commits are made again on top of the project's newest commit."
       - "A plain git push upstream add-tea is rejected now: the rebased commits are new ones, and the old add-tea on upstream is not their ancestor. Read \"After a rebase, the push needs force\" in Advanced."
       - "Run: git push --force-with-lease upstream add-tea"
-      - "Open the pull request: gh pr create --base main --head add-tea --title \"Add mint tea\" --body \"Rebased on the current main\". If gh asks which repository is the base, pick the one whose name ends in -upstream."
+      - "Open the pull request on the project. With two remotes, gh first needs to know which one is the project: run gh repo set-default upstream once. Then: gh pr create --base main --head add-tea --title \"Add mint tea\" --body \"Rebased on the current main\""
     solution:
       - git fetch -q upstream
       - git rebase -q upstream/main
       - git push -q --force-with-lease upstream add-tea
+      - gh repo set-default upstream
       - gh pr create --base main --head add-tea --title "Add mint tea" --body "A mint tea recipe, rebased on the current main."
