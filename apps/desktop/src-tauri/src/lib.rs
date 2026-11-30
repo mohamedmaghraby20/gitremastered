@@ -20,6 +20,9 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         // Native dialogs Rust shows itself: GitHub consent and deleting practice repositories.
         .plugin(tauri_plugin_dialog::init())
+        // Checks GitHub for a newer version and installs it; every download must carry a valid
+        // signature from the updater key, and that signature must name the same version (13.5).
+        .plugin(tauri_plugin_updater::Builder::new().build())
         // Restarts the app after an update was installed (docs/SPEC.md 13.3).
         .plugin(tauri_plugin_process::init())
         // Only one practice folder is built at a time.
