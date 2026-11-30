@@ -11,8 +11,11 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-/** The port the web view listens on for remote control. */
-export const debuggingPort = 9333;
+/**
+ * The port the web view listens on for remote control. Set REVIEW_DEBUG_PORT to use another
+ * one, for example when a dev copy of the app already holds 9333.
+ */
+export const debuggingPort = Number(process.env.REVIEW_DEBUG_PORT ?? 9333);
 
 /** Where the release build puts the program. */
 const programPath = fileURLToPath(
