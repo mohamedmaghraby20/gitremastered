@@ -1,0 +1,126 @@
+# release.yml: builds the installers and makes a draft GitHub release when a version tag is pushed
+# (docs/SPEC.md section 13.4). Start it with:  git tag v1.0.0  then  git push origin v1.0.0
+# A person checks the draft and publishes it; the app's updater only sees published releases.
+#
+# Actions are pinned to a full commit (the tag is in the comment), because the build job holds
+# the updater's private key: a moved tag must not be able to run new code next to it.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  # One draft first, so the four builds below upload to it instead of racing to create four.
+  create-draft:
+    name: Create the draft release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          prerelease_flag=""
+          if [[ "$TAG" == *-* ]]; then prerelease_flag="--prerelease"; fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft $prerelease_flag \
+            --title "GitRemastered $TAG" \
+            --notes "What changed: see CHANGELOG.md. Which file to download: see the README."
+
+  build-installers:
+    name: Installers (${{ matrix.name }})
+    needs: create-draft
+    # The signing secrets live in this environment; add a required reviewer to it on GitHub.
+    environment: release
+    permissions:
+      # Needed to upload the installers to the draft.
+      contents: write
+    strategy:
+      # One system failing must not cancel the others; the draft shows what is missing.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            platform: windows-latest
+            args: ''
+          - name: macOS Apple Silicon
+            platform: macos-latest
+            args: '--target aarch64-apple-darwin'
+          - name: macOS Intel
+            platform: macos-latest
+            args: '--target x86_64-apple-darwin'
+          - name: Linux
+            platform: ubuntu-22.04
+            args: ''
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # No write token left on disk while dependencies install and build scripts run.
+          persist-credentials: false
+
+      # Without the updater's public key and endpoint, installed apps could never update again.
+      - name: Refuse to build without the updater settings
+        shell: bash
+        run: |
+          node -e '
+            const config = require("./apps/desktop/src-tauri/tauri.conf.json");
+            const updater = config.plugins?.updater;
+            if (!config.bundle?.createUpdaterArtifacts || !updater?.pubkey || !updater?.endpoints?.length) {
+              console.error("tauri.conf.json needs bundle.createUpdaterArtifacts and plugins.updater (pubkey, endpoints). See docs/SPEC.md 13.5.");
+              process.exit(1);
+            }
+          '
+
+      # Same libraries as ci.yml, plus patchelf, which the AppImage bundler needs.
+      - name: Install Tauri's Linux libraries
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # The macOS runner builds both chips, so it needs both Rust targets.
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Reuse compiled Rust libraries
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Install JavaScript libraries
+        run: pnpm install --frozen-lockfile
+
+      # Builds, signs the update files with the updater key (secrets, never printed), and uploads
+      # everything plus latest.json to the draft made above (found by its tag).
+      - name: Build and upload to the draft release
+        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: apps/desktop
+          tauriScript: pnpm tauri
+          tagName: ${{ github.ref_name }}
+          releaseDraft: true
+          updaterJsonPreferNsis: true
+          args: ${{ matrix.args }}
