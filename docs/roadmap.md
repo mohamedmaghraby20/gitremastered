@@ -15,6 +15,7 @@ At the release, each idea becomes a GitHub issue labelled `idea` or `after-1.0`,
 | F4 | Resources page for further study | planned | S |
 | F5 | Repository docs cleanup | planned | S |
 | F6 | First-run tour for new students | idea | S |
+| F7 | Branches, pull requests and a leaner CI | idea | S |
 
 ---
 
@@ -76,3 +77,16 @@ At the release, each idea becomes a GitHub issue labelled `idea` or `after-1.0`,
   - Highlights on the real screens, or a few welcome slides?
   - Skippable, and replayable from Settings?
   - Wait for the design pass (proposal P5), so the tour shows the final screens.
+
+## F7. Branches, pull requests and a leaner CI
+
+- **Problem:** everything is pushed straight to `main`, and CI runs one long job for every change. Until 2026-12-03 it also ran on every tag and every doc edit (fixed then: CI now runs only on pull requests and `main`, skips doc-only changes and cancels older runs).
+- **Idea:** GitHub flow, what most teams use today. `main` is always releasable; every change comes through a short-lived branch and a pull request that CI checks first; releases stay a tag on `main` with an approval.
+  1. Protect `main`: no direct pushes, pull requests only, CI must pass before merging.
+  2. Branch names: `feat/…`, `fix/…`, `content/…` (lessons), `docs/…`. Written in CONTRIBUTING.md.
+  3. Squash merge, so each pull request is one commit on `main`.
+  4. Split CI: a fast job (lint, types, unit tests) always; the Rust build and tests only when `src-tauri/` changes; the challenge runner only when `content/` or the course engine changes.
+- **Open questions:**
+  - A permanent `dev` branch (git flow) or feature branches straight into `main`? Your call.
+  - Turn on step 1 only after v1.0.0 is published, since the release still needs pushes to `main`.
+  - Step 4 when the web version (F2) starts, as it adds its own build.
