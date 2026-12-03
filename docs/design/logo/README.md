@@ -23,7 +23,7 @@
 | GitHub avatar, any platform that crops to a circle | `social/avatar-512.png` |
 | GitHub social preview, link previews | `social/social-preview-light.png`, `-dark.png`, `-yellow.png` |
 
-Every SVG in `svg/` has a PNG copy in `png/` with a transparent background.
+The SVGs in `svg/` are the source. Need a PNG? Export it from the SVG at the size you need, with a transparent background.
 
 The small-size symbol is the same drawing with the G enlarged inside the square and a slightly bigger commit hole, so it stays sharp at 16 px.
 
@@ -44,8 +44,7 @@ Each kit has four files: `gitremastered-mark-…` (G only), `-horizontal-…`, `
 
 ## 4. Contrast: what to use on each background
 
-Tested with the WCAG 2 contrast ratio (1 to 21). Every recommended pairing below scores 8 or higher; 7 is the strictest standard level. Full numbers are in `tests/contrast.md` and `tests/contrast-sheet.png`.
-
+Tested with the WCAG 2 contrast ratio (1 to 21). Every recommended pairing below scores 8 or higher; 7 is the strictest standard level.
 | Background | Use | Never use |
 |---|---|---|
 | White, paper, light grey | Colour, Indigo, Black | White, Yellow, Colour-dark |
@@ -68,7 +67,7 @@ Inside the colour symbol, the indigo G on the yellow square is 11.7 : 1.
 
 ## 5. Small sizes
 
-Checked pixel by pixel at 16 and 32 px on white, a light tab, a dark tab and black: see `tests/small-size-sheet.png`.
+Checked pixel by pixel at 16 and 32 px on white, a light tab, a dark tab and black.
 
 | Version | Recommended minimum |
 |---|---|
@@ -104,14 +103,11 @@ Russo One Regular, by Jovanny Lemonad, SIL Open Font License 1.1: free for comme
 
 ## 10. For developers
 
-- `scripts/build.py` rebuilds every SVG. It needs only Python.
-- `scripts/export.py` re-renders the PNG and ICO files. It needs Chrome and the logo-design skill's `render_png.py`.
-- `scripts/tests.py` recalculates the contrast table and the two test sheets.
+- The desktop app's icons in `apps/desktop/src-tauri/icons/` come from `app/`: `pnpm tauri icon app/icon-1024.png` for the PNG sizes, the `.icns` from `app/icon-macos-1024.png`, and `app/gitremastered.ico` and `app/icon-32.png` copied as they are (hand-tuned for small sizes).
 - `web/head-snippet.html` has the `<link>` tags for a website; `web/site.webmanifest` lists the installable icons.
 
 ## 11. Not done
 
-- No `.icns` file for macOS: build it from `app/icon-macos-1024.png` with Xcode or `iconutil` on a Mac.
 - No print files (PDF, CMYK).
 - No trademark search.
 - Tested by rendering in Chrome, not on physical phones or in the installed desktop app.

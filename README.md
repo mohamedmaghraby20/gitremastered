@@ -486,7 +486,7 @@ goal:
 |---|---|
 | [docs/SPEC.md](docs/SPEC.md) | Architecture, data shapes, Tauri commands, content format, releases |
 | [docs/DESIGN.md](docs/DESIGN.md) | The design system: colors, type, spacing, every screen |
-| [docs/design/logo/](docs/design/logo) | The logo kit: which file goes where, colors, contrast and small-size tests |
+| [docs/design/logo/](docs/design/logo) | The logo kit: which file goes where, colors, contrast and small sizes |
 | [docs/writing-lessons.md](docs/writing-lessons.md) | How to write and audit a lesson |
 | [docs/course-map.md](docs/course-map.md) | Learning outcomes and how the paths are built |
 | [docs/measurements.md](docs/measurements.md) | Speed and memory measurements |
