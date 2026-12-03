@@ -67,11 +67,13 @@
 	}
 </script>
 
-<!-- The group listens for A–D so letters work from any answer button inside it. -->
+<!-- The group listens for A–D so letters work from any answer button inside it.
+     wrap-anywhere lets long words like required_approving_review_count break instead of
+     spilling out of a narrow card. -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <section
 	aria-label={`Question ${questionNumber}`}
-	class="flex flex-col gap-3 rounded-medium border bg-surface px-5 py-4"
+	class="flex flex-col gap-3 rounded-medium border bg-surface px-5 py-4 wrap-anywhere"
 	onkeydown={handleKeydown}
 	role="group"
 >

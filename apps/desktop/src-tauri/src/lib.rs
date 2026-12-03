@@ -8,12 +8,22 @@ pub mod github;
 pub mod models;
 pub mod repo_inspector;
 
+use tauri::Manager;
+
 /// Starts the desktop app and keeps it running until the window closes.
 ///
 /// Inputs: none. Output: none; it panics with a message if Tauri cannot start.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // Only one copy of the app runs: two copies would share the practice folders, and one
+        // copy's rebuild would delete the folder under the other's terminal. Opening the app
+        // again brings the open window to the front instead. Must be the first plugin.
+        .plugin(tauri_plugin_single_instance::init(
+            |app, _arguments, _working_folder| {
+                show_main_window(app);
+            },
+        ))
         // Saves progress (finished lessons and challenges, quiz results, theme) in a JSON file.
         .plugin(tauri_plugin_store::Builder::default().build())
         // Opens the Pro Git citation links in the system browser (https:// only, see capabilities).
@@ -53,6 +63,18 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running the GitRemastered app");
+}
+
+/// Brings the main window to the front, restoring it if it was minimized.
+///
+/// Input: the app handle. Output: none; a window that is already gone is left alone.
+fn show_main_window(app: &tauri::AppHandle) {
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+    let _ = window.unminimize();
+    let _ = window.show();
+    let _ = window.set_focus();
 }
 
 #[cfg(test)]

@@ -28,6 +28,9 @@ pub enum PracticeError {
     InvalidPracticeId(String),
     /// A path from the screens is not inside the practice root.
     OutsidePracticeRoot(PathBuf),
+    /// A practice folder that should be there is gone (deleted, or still being rebuilt).
+    /// Holds the short name the terminal title bar shows, e.g. `~/practice/three-areas/project`.
+    MissingPracticeFolder(String),
     /// Reset was asked for a practice folder that was never created.
     NoSavedSetup(String),
     /// A setup step exited with an error.
@@ -48,6 +51,10 @@ impl fmt::Display for PracticeError {
                 formatter,
                 "{} is outside the practice folders, so the app will not run commands there",
                 path.display()
+            ),
+            Self::MissingPracticeFolder(short_name) => write!(
+                formatter,
+                "The practice folder {short_name} is missing. Press \"Reset practice\" to build it again"
             ),
             Self::NoSavedSetup(practice_id) => write!(
                 formatter,
@@ -107,10 +114,24 @@ impl PracticeRoot {
         })
     }
 
-    /// Checks that a path from the screens is an existing folder inside the practice root.
+    /// Checks that a path from the screens is an existing folder inside the practice root,
+    /// and tells a missing practice folder apart from a path outside the root.
     ///
-    /// Input: any path. Output: the folder, or `OutsidePracticeRoot`.
+    /// Input: any path. Output: the folder, `MissingPracticeFolder` for a practice folder that
+    /// is gone, or `OutsidePracticeRoot`.
     pub fn check_inside(&self, path: &Path) -> Result<PracticeFolder, PracticeError> {
+        // A folder that does not exist cannot be resolved, so judge it by its written path.
+        // Only plain folder names count: a path with ".." is judged by the old check below.
+        if !path.exists()
+            && let Ok(inside_part) = path.strip_prefix(&self.root_path)
+            && inside_part
+                .components()
+                .all(|part| matches!(part, std::path::Component::Normal(_)))
+        {
+            return Err(PracticeError::MissingPracticeFolder(short_name(
+                inside_part,
+            )));
+        }
         let outside = || PracticeError::OutsidePracticeRoot(path.to_path_buf());
         let canonical = canonical_path(path).map_err(|_| outside())?;
         let is_strictly_inside =
@@ -339,6 +360,19 @@ fn remove_folder_with_retries(folder_path: &Path) -> Result<(), PracticeError> {
     Ok(())
 }
 
+/// Writes a path inside the practice root the way the terminal title bar shows it, so a
+/// student never sees the long app data path.
+///
+/// Input: the part after the practice root, e.g. `three-areas\project`.
+/// Output: e.g. `~/practice/three-areas/project`.
+fn short_name(inside_part: &Path) -> String {
+    let parts: Vec<String> = inside_part
+        .components()
+        .map(|part| part.as_os_str().to_string_lossy().into_owned())
+        .collect();
+    format!("~/practice/{}", parts.join("/"))
+}
+
 /// Checks a practice ID: lowercase letters, digits and hyphens only, not empty.
 ///
 /// Input: the ID. Output: true if it is safe to use as a folder name.
@@ -372,7 +406,38 @@ fn file_system_error(error: std::io::Error) -> PracticeError {
 
 #[cfg(test)]
 mod tests {
-    use super::is_valid_practice_id;
+    use super::{PracticeError, PracticeRoot, is_valid_practice_id};
+
+    /// A practice folder that is gone gets the honest "missing" error with the short name,
+    /// not "outside the practice folders" with the long path.
+    #[test]
+    fn missing_practice_folder_is_reported_as_missing() {
+        let data_folder = tempfile::tempdir().expect("a temporary folder");
+        let root = PracticeRoot::open(data_folder.path().join("practice")).expect("the root");
+        let gone_folder = root.folder_for("three-areas").expect("a valid ID");
+        let error = root.check_inside(gone_folder.path()).unwrap_err();
+        assert_eq!(
+            error,
+            PracticeError::MissingPracticeFolder("~/practice/three-areas/project".to_string())
+        );
+    }
+
+    /// A path outside the practice root is still refused, whether it exists or not.
+    #[test]
+    fn paths_outside_the_root_are_still_refused() {
+        let data_folder = tempfile::tempdir().expect("a temporary folder");
+        let root = PracticeRoot::open(data_folder.path().join("practice")).expect("the root");
+        let existing_outside = data_folder.path().to_path_buf();
+        let missing_outside = data_folder.path().join("not-practice").join("project");
+        let climbing_out = root.root_path.join("..").join("nope");
+        for outside_path in [existing_outside, missing_outside, climbing_out] {
+            let error = root.check_inside(&outside_path).unwrap_err();
+            assert!(
+                matches!(error, PracticeError::OutsidePracticeRoot(_)),
+                "{outside_path:?} should be refused"
+            );
+        }
+    }
 
     /// IDs that are plain folder names are accepted.
     #[test]
