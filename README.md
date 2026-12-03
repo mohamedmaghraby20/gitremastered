@@ -512,7 +512,7 @@ All commands run from the repository root:
 | Command | What it does |
 |---|---|
 | `pnpm tauri dev` | Open the app with hot reload |
-| `pnpm tauri build` | Build an installer for your system |
+| `pnpm installer` | Build an installer for your system |
 | `pnpm test` | All TypeScript and component tests |
 | `pnpm check` | Type checks (svelte-check and tsc) |
 | `pnpm lint` / `pnpm format` | Check / fix formatting and lint rules |

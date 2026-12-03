@@ -47,7 +47,7 @@ All run from the repository root.
 | Rust tests | `cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml` |
 | Rust lint | `cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings` |
 | Rust format | `cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml` |
-| Build installers | `pnpm tauri build` |
+| Build an installer for your system | `pnpm installer` (`pnpm tauri build` also makes signed update files, which needs the release key, so on your PC it ends with an error) |
 
 Every root command passes the work to the right project. To run one project only, filter it: `pnpm --filter @gitremastered/course-engine test` or `pnpm --filter @gitremastered/desktop test`.
 

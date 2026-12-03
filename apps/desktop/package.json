@@ -19,6 +19,7 @@
 		"lint": "svelte-kit sync && prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"tauri": "tauri",
+		"installer": "tauri build --config \"{\\\"bundle\\\":{\\\"createUpdaterArtifacts\\\":false}}\"",
 		"tokens": "node scripts/design-tokens/build-tokens.ts",
 		"review:build": "tauri build --no-bundle --config \"{\\\"identifier\\\":\\\"io.github.mohamedmaghraby20.gitremastered.review\\\"}\"",
 		"review:terminal": "node scripts/review/check-terminal.ts",

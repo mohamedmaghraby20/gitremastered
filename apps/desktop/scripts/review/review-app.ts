@@ -17,10 +17,13 @@ import { fileURLToPath } from 'node:url';
  */
 export const debuggingPort = Number(process.env.REVIEW_DEBUG_PORT ?? 9333);
 
-/** Where the release build puts the program. */
-const programPath = fileURLToPath(
-	new URL('../../src-tauri/target/release/gitremastered.exe', import.meta.url)
-);
+/**
+ * Where the release build puts the program. Set REVIEW_PROGRAM_PATH to play another copy, for
+ * example the app installed from the installer, as a student would run it.
+ */
+const programPath =
+	process.env.REVIEW_PROGRAM_PATH ??
+	fileURLToPath(new URL('../../src-tauri/target/release/gitremastered.exe', import.meta.url));
 
 /** How long to wait for the window to come up before giving up. */
 const startupTimeoutMilliseconds = 30_000;
