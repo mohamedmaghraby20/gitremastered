@@ -107,7 +107,7 @@ For other Linux distributions, see the system requirements page in the Tauri doc
 
 ```
 git clone --recurse-submodules https://github.com/mohamedmaghraby20/gitremastered.git
-cd gitremastered/app
+cd gitremastered
 pnpm install
 pnpm tauri dev
 ```

@@ -195,7 +195,7 @@ Multi-step scenarios with simulated teammates. No hints by default.
 | 61 | capstone-team-release | A team sprint: parallel branches, conflicts, rebase before review, release tag | O7, O8, O10 |
 | 62 | capstone-open-source | Contribute to an "open-source project": fork, PR, review feedback, keep the fork in sync, maintain a repo | O11, O12 |
 
-**Total: 62 lessons in 13 modules (59 lessons plus 3 capstones).**
+**Total: 62 lessons in 13 modules (59 lessons plus 3 capstones).** The course also has 11 module checkpoints (`checkpoint-*`), listed in `content/paths/pro-path.yaml`, so the app has 73 lessons in all.
 
 ## 4. Book path
 
