@@ -86,6 +86,7 @@ At the release, each idea becomes a GitHub issue labelled `idea` or `after-1.0`,
   2. Branch names: `feat/…`, `fix/…`, `content/…` (lessons), `docs/…`. Written in CONTRIBUTING.md.
   3. Squash merge, so each pull request is one commit on `main`.
   4. Split CI: a fast job (lint, types, unit tests) always; the Rust build and tests only when `src-tauri/` changes; the challenge runner only when `content/` or the course engine changes.
+  5. Time limits: give the Linux `apt-get` step (CI and release) `timeout-minutes: 15`. During the v1.0.0 release a GitHub runner hung there for 2.5 hours; with a limit it fails fast and "Re-run failed jobs" retries it.
 - **Open questions:**
   - A permanent `dev` branch (git flow) or feature branches straight into `main`? Your call.
   - Turn on step 1 only after v1.0.0 is published, since the release still needs pushes to `main`.
