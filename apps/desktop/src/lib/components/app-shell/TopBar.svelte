@@ -13,6 +13,8 @@
 	import { findNeighbour, navigationHistory, travel } from '$lib/stores/navigation-history';
 	import SearchPanel from '$lib/components/search/SearchPanel.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import logoForLightTheme from '$lib/assets/logo/gitremastered-horizontal.svg';
+	import logoForDarkTheme from '$lib/assets/logo/gitremastered-horizontal-dark.svg';
 
 	let { currentPath }: { currentPath: string } = $props();
 
@@ -124,8 +126,10 @@
 />
 
 <header class="flex h-14 shrink-0 items-center gap-3 border-b bg-surface px-5">
-	<a href={resolve('/')} class="type-h3 mr-2 whitespace-nowrap text-ink">
-		<span class="bg-highlight px-1 py-0.5 font-bold text-on-highlight">git</span>remastered
+	<!-- The logo goes Home. Only one of the two images shows, picked by the theme (styles below). -->
+	<a href={resolve('/')} class="mr-2 shrink-0 rounded-medium">
+		<img src={logoForLightTheme} alt="GitRemastered" class="logo-for-light-theme h-7 w-auto" />
+		<img src={logoForDarkTheme} alt="GitRemastered" class="logo-for-dark-theme h-7 w-auto" />
 	</a>
 
 	<div class="flex gap-0.5">
@@ -184,3 +188,55 @@
 </header>
 
 <SearchPanel isOpen={isSearchPanelOpen} onclose={closeSearchPanel} />
+
+<style>
+	/*
+	 * The logo guide says to use the -dark logo on dark backgrounds. The dark theme is either
+	 * chosen (data-theme="dark") or follows the computer when no theme is chosen.
+	 */
+	.logo-for-dark-theme {
+		display: none;
+	}
+
+	:global([data-theme='dark']) .logo-for-light-theme {
+		display: none;
+	}
+
+	:global([data-theme='dark']) .logo-for-dark-theme {
+		display: block;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme])) .logo-for-light-theme {
+			display: none;
+		}
+
+		:global(:root:not([data-theme])) .logo-for-dark-theme {
+			display: block;
+		}
+	}
+
+	/*
+	 * Windows high contrast paints the bar in its own colors but leaves images as they are, so
+	 * the logo follows the contrast theme, not the app theme (accessibility audit, 2026-12-03).
+	 */
+	@media (forced-colors: active) and (prefers-color-scheme: dark) {
+		:global(:root) .logo-for-light-theme {
+			display: none;
+		}
+
+		:global(:root) .logo-for-dark-theme {
+			display: block;
+		}
+	}
+
+	@media (forced-colors: active) and (prefers-color-scheme: light) {
+		:global(:root) .logo-for-light-theme {
+			display: block;
+		}
+
+		:global(:root) .logo-for-dark-theme {
+			display: none;
+		}
+	}
+</style>

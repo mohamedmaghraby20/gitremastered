@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">GitRemastered (full square, for platforms that crop)</title>
+  <g id="symbol">
+    <path fill="#faff69" d="M0 0 H256 V256 H0 Z"/>
+    <path fill="#303055" fill-rule="evenodd" d="M186.21 64.13 A61 61 0 0 0 146 49 H110 A61 61 0 0 0 49 110 V146 A61 61 0 0 0 110 207 H146 A61 61 0 0 0 207 146 V117 Q207 113 203 113 H150.45 A27 27 0 1 0 150.45 143 H169 Q177.5 143 176.32 152.45 A31 31 0 0 1 146 177 H110 A31 31 0 0 1 79 146 V110 A31 31 0 0 1 110 79 H146 A31 31 0 0 1 164.92 85.44 Q167.92 88.08 170.75 85.25 L186.3 69.7 Q189.13 66.87 186.21 64.13 Z M117 128 A11 11 0 1 0 139 128 A11 11 0 1 0 117 128 Z"/>
+  </g>
+</svg>

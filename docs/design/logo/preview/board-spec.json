@@ -1,0 +1,42 @@
+{
+  "brand": "GitRemastered",
+  "tagline": "Git and GitHub, from Pro Git, with a real terminal",
+  "brief": "A desktop course that teaches Git and GitHub from Pro Git, with a real terminal and a live picture of the repository.",
+  "adjectives": ["simple", "professional", "technical", "bold"],
+  "criteria": "One symbol that looks the same in every place, a capital G to match the name, clear at 16 px, strong contrast on light and dark.",
+  "industry": "software",
+  "mockups": ["readme", "app-icon", "website", "terminal", "favicon-tab", "sticker"],
+  "nav": ["Lessons", "Terminal", "Pro Git"],
+  "brand_color": "#303055",
+  "tile_color": "#faff69",
+  "greyscale": false,
+  "final": true,
+  "designer": "Logo kit",
+  "round": 12,
+  "concepts": [
+    {
+      "name": "Graph G",
+      "symbol": "../svg/gitremastered-icon.svg",
+      "lockup": "../svg/gitremastered-horizontal.svg",
+      "stacked": "../svg/gitremastered-stacked.svg",
+      "avatar": "../svg/gitremastered-icon.svg",
+      "symbol_on_tile": "../svg/gitremastered-mark-ink.svg",
+      "stacked_on_tile": "../svg/gitremastered-stacked-ink.svg",
+      "symbol_on_dark": "../svg/gitremastered-icon.svg",
+      "lockup_on_dark": "../svg/gitremastered-horizontal-dark.svg",
+      "stacked_on_dark": "../svg/gitremastered-stacked-dark.svg",
+      "idea": "A capital G drawn as a Git history line, ending in a commit.",
+      "rationale": [
+        "The capital G matches the capital G in the name",
+        "The bar of the G ends in a commit dot, so it says Git without a generic branch icon",
+        "One yellow square with an indigo G, identical in every place",
+        "Name set in Russo One, whose rounded square letters echo the symbol"
+      ]
+    }
+  ],
+  "recommendation": "Graph G is the approved direction. This board shows it in use.",
+  "next_steps": [
+    "Replace the old icons in the app with the files in app/ and web/",
+    "Run a trademark search before public launch"
+  ]
+}
