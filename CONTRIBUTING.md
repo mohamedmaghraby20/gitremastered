@@ -61,7 +61,7 @@ Every root command passes the work to the right project. To run one project only
 
 Before the first component test run on a new PC, download the test browser once: `pnpm --filter @gitremastered/desktop exec playwright install chromium`.
 
-GitHub runs all of these on every push (`.github/workflows/ci.yml`).
+GitHub runs all of these on every pull request and every push to `main`, except when only docs change (`.github/workflows/ci.yml`).
 
 ## Making a release
 

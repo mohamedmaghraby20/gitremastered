@@ -311,7 +311,7 @@ About 10,000 lines of TypeScript and 110 Svelte components, under `apps/desktop/
 | **End-to-end** | Our own driver over the Chrome DevTools Protocol | Plays the built app like a student |
 | **Lint and format** | ESLint 10 + typescript-eslint + eslint-plugin-svelte, Prettier 3, svelte-check, rustfmt, Clippy | Code style and errors caught before review |
 | **Package manager** | [pnpm](https://pnpm.io) workspace | `apps/desktop` and `packages/course-engine` in one repository |
-| **CI/CD** | GitHub Actions, [tauri-action](https://github.com/tauri-apps/tauri-action) | Checks on every push, installers for four targets on every version tag |
+| **CI/CD** | GitHub Actions, [tauri-action](https://github.com/tauri-apps/tauri-action) | Checks on pull requests and on `main` (skipped for doc-only changes), installers for four targets on every version tag |
 
 ## Why Rust and Tauri
 
@@ -539,7 +539,7 @@ flowchart LR
     E --> F[installed apps<br/>find the update]
 ```
 
-- **CI on every push and pull request**: lint, types, tests, production build, `cargo fmt --check`, Clippy with warnings as errors, Rust tests, and every challenge against real Git.
+- **CI on every pull request and push to `main`** (skipped when only docs change): lint, types, tests, production build, `cargo fmt --check`, Clippy with warnings as errors, Rust tests, and every challenge against real Git.
 - **Releases**: pushing a `v*` tag builds installers for four targets into a draft release. A tag with a dash (`v1.0.0-rc.1`) makes a pre-release. Signing keys live only in a protected environment that needs approval.
 - **Updates**: when the app opens, it checks `latest.json` once and asks before downloading. It shows progress, then **Restart to finish**. The `.deb` can't replace itself, so the app shows the file and the `apt` command instead.
 

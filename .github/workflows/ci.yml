@@ -1,12 +1,30 @@
-# ci.yml: runs every test and code check on GitHub for each push and pull request.
+# ci.yml: runs every test and code check on GitHub for pull requests and for pushes to main.
 # Same commands as on your PC (docs/SPEC.md section 6), so "green here" means "green there".
 # Everything runs from the repository root: the desktop app is in apps/desktop, shared code in packages/.
 
 name: CI
 
+# Not on tags (the tagged commit was already checked on main) and not when only docs change.
+# Lesson files in content/ are Markdown too, but they are not skipped: their challenges must run.
 on:
   push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - '.claude/**'
+      - '.github/ISSUE_TEMPLATE/**'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - '.claude/**'
+      - '.github/ISSUE_TEMPLATE/**'
+
+# A newer push to the same branch or pull request stops the older run: only the latest matters.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   checks:
