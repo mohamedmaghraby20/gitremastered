@@ -3,7 +3,7 @@
 Status: draft for review, 2026-11-24.
 
 Related documents:
-- `docs/course-map.md`: what the course teaches (62 lessons, two paths, outcomes)
+- `docs/course-map.md`: what the course teaches (62 lessons plus 11 checkpoints, two paths, outcomes)
 - `docs/decisions/0001-app-platform.md`: why this tech stack
 - `AGENTS.md`: project rules, how to write code, the workflow
 - `docs/DESIGN.md` + `docs/design/tokens.json`: look and feel (approved 2026-11-24)
@@ -461,7 +461,7 @@ Decided by the user on 2026-11-29. v1.0 ships installers for Windows, macOS and 
 | System | Files | Updates |
 |---|---|---|
 | Windows | NSIS installer (`.exe`) | Automatic (Tauri updater) |
-| macOS | `.dmg`, Apple Silicon and Intel | Automatic |
+| macOS | `.dmg`, Apple Silicon and Intel | Automatic, from `GitRemastered.app.tar.gz` (the `app` bundle target; without it the updater has nothing to download on macOS) |
 | Linux | AppImage | Automatic |
 | Linux | `.deb` | Manual: the app shows "Version X is out" with a download link and the `sudo apt install ./<file>.deb` command |
 

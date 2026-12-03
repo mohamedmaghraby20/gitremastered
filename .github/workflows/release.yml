@@ -76,6 +76,11 @@ jobs:
               console.error("tauri.conf.json needs bundle.createUpdaterArtifacts and plugins.updater (pubkey, endpoints). See docs/SPEC.md 13.5.");
               process.exit(1);
             }
+            // macOS updates come from the "app" target; the .dmg alone gives the updater nothing.
+            if (!config.bundle.targets?.includes("app")) {
+              console.error("tauri.conf.json bundle.targets needs \"app\", or macOS installs can never update. See docs/SPEC.md 13.1.");
+              process.exit(1);
+            }
           '
 
       # Same libraries as ci.yml, plus patchelf, which the AppImage bundler needs.
