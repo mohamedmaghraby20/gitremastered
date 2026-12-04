@@ -2,7 +2,7 @@
 
 name: Idea
 description: Suggest a new feature, lesson or improvement.
-labels: [idea]
+labels: [idea, needs triage]
 body:
   - type: textarea
     id: problem
