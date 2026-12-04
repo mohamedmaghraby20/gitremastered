@@ -1,11 +1,11 @@
-# Roadmap
+# Upcoming features
 
-Ideas for after the first release. Each one says the problem, the idea, open questions, a rough size and its status.
+Features that are not built yet. Each one says the problem, the idea, open questions, a rough size and its status. Each has a GitHub issue: discuss it there, and follow its progress on the [project board](https://github.com/users/mohamedmaghraby20/projects/2). This page keeps the longer reasoning.
 
-**Status:** `idea` (not decided) → `planned` (decided, not started) → `doing` → `done`.
+**Status:** `idea` (not decided) → `planned` (decided, not started) → `doing`.
 **Size:** S (days), M (one to two weeks), L (several weeks).
 
-Each idea has a GitHub issue; discuss it there. This page keeps the longer reasoning.
+**When a feature ships,** the pull request that finishes it removes its section from this page, and its issue closes. What was built stays on record in the [closed issues](https://github.com/mohamedmaghraby20/gitremastered/issues?q=is%3Aissue+is%3Aclosed) and, for changes students see, in [`CHANGELOG.md`](../CHANGELOG.md). Numbers are never reused: F7 (branches, pull requests and a leaner CI) shipped in December 2026.
 
 | # | Idea | Status | Size | Issue |
 |---|---|---|---|---|
@@ -15,7 +15,6 @@ Each idea has a GitHub issue; discuss it there. This page keeps the longer reaso
 | F4 | Resources page for further study | planned | S | [#5](https://github.com/mohamedmaghraby20/gitremastered/issues/5) |
 | F5 | Repository docs cleanup | planned | S | [#6](https://github.com/mohamedmaghraby20/gitremastered/issues/6) |
 | F6 | First-run tour for new students | idea | S | [#7](https://github.com/mohamedmaghraby20/gitremastered/issues/7) |
-| F7 | Branches, pull requests and a leaner CI | done | S | [#8](https://github.com/mohamedmaghraby20/gitremastered/issues/8) |
 
 ---
 
@@ -67,7 +66,6 @@ Each idea has a GitHub issue; discuss it there. This page keeps the longer reaso
 - **Idea, once development settles:**
   - Fold the lesson rules from the phase briefs into `docs/writing-lessons.md` and the `lesson-writer` agent.
   - Rewrite `docs/SPEC.md` as `docs/architecture.md` (how the system works today), without the approval history.
-  - Add the remaining community files: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, issue and pull request templates.
 
 ## F6. First-run tour for new students
 
@@ -78,16 +76,3 @@ Each idea has a GitHub issue; discuss it there. This page keeps the longer reaso
   - Skippable, and replayable from Settings?
   - Wait for the design pass (proposal P5), so the tour shows the final screens.
 
-## F7. Branches, pull requests and a leaner CI
-
-- **Problem:** everything is pushed straight to `main`, and CI runs one long job for every change. Until 2026-12-03 it also ran on every tag and every doc edit (fixed then: CI now runs only on pull requests and `main`, skips doc-only changes and cancels older runs).
-- **Idea:** GitHub flow, what most teams use today. `main` is always releasable; every change comes through a short-lived branch and a pull request that CI checks first; releases stay a tag on `main` with an approval.
-  1. Protect `main`: no direct pushes, pull requests only, CI must pass before merging.
-  2. Branch names: `feat/…`, `fix/…`, `content/…` (lessons), `docs/…`. Written in CONTRIBUTING.md.
-  3. Squash merge, so each pull request is one commit on `main`.
-  4. Split CI: a fast job (lint, types, unit tests) always; the Rust build and tests only when `src-tauri/` changes; the challenge runner only when `content/` or the course engine changes.
-  5. Time limits: give the Linux `apt-get` step (CI and release) `timeout-minutes: 15`. During the v1.0.0 release a GitHub runner hung there for 2.5 hours; with a limit it fails fast and "Re-run failed jobs" retries it.
-- **Open questions:**
-  - A permanent `dev` branch (git flow) or feature branches straight into `main`? Your call.
-  - Turn on step 1 only after v1.0.0 is published, since the release still needs pushes to `main`.
-  - Step 4 when the web version (F2) starts, as it adds its own build.

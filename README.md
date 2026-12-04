@@ -2,8 +2,8 @@
 
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/design/logo/svg/gitremastered-horizontal-dark.svg">
-    <img src="docs/design/logo/svg/gitremastered-horizontal.svg" alt="GitRemastered" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/svg/gitremastered-horizontal-dark.svg">
+    <img src="docs/assets/logo/svg/gitremastered-horizontal.svg" alt="GitRemastered" width="360">
   </picture>
 </h1>
 
@@ -38,7 +38,7 @@ An interactive desktop course built on the *Pro Git* book. You read a short less
 
 <br>
 
-<img src="docs/media/gitremastered-demo.gif" alt="GitRemastered: a lesson on branching and merging, with the real terminal and the live history map" width="900">
+<img src="docs/assets/media/gitremastered-demo.gif" alt="GitRemastered: a lesson on branching and merging, with the real terminal and the live history map" width="900">
 
 </div>
 
@@ -76,7 +76,7 @@ An interactive desktop course built on the *Pro Git* book. You read a short less
 - [Run it from source](#run-it-from-source)
 - [Releases and updates](#releases-and-updates)
 - [Contributing](#contributing)
-- [Roadmap](#roadmap)
+- [Upcoming features](#upcoming-features)
 - [License and credits](#license-and-credits)
 
 ## Why GitRemastered
@@ -319,7 +319,7 @@ About 10,000 lines of TypeScript and 110 Svelte components, under `apps/desktop/
 
 ## Why Rust and Tauri
 
-The hardest part of this app is the terminal: the course needs **real** Git (rebase, reflog, hooks, worktrees, submodules), and a browser can't start programs on your computer. So it had to be a desktop app. The full comparison is in [decision 0001](docs/decisions/0001-app-platform.md).
+The hardest part of this app is the terminal: the course needs **real** Git (rebase, reflog, hooks, worktrees, submodules), and a browser can't start programs on your computer. So it had to be a desktop app. The full comparison is in [decision 0001](docs/decisions/README.md).
 
 | Option | Real Git? | Memory | Download | Verdict |
 |---|---|---|---|---|
@@ -452,7 +452,7 @@ goal:
 | Practice | How |
 |---|---|
 | **Spec first** | Big changes start in [`docs/SPEC.md`](docs/SPEC.md): data shapes, commands, edge cases |
-| **Decision records** | Big choices are written down with the options compared ([`docs/decisions/`](docs/decisions)) |
+| **Decision records** | Big choices are written down with the options compared ([`docs/decisions/`](docs/decisions/README.md)) |
 | **Test first for bugs** | A bug is shown with a failing test before it's fixed |
 | **Measured, not guessed** | Speed and memory targets are measured in the release build and logged ([`docs/measurements.md`](docs/measurements.md)) |
 | **Readable code** | Full names, one step per line, a comment on every file and function, one job per function. Written so a learner can read every line ([AGENTS.md](AGENTS.md)) |
@@ -481,22 +481,23 @@ goal:
 │   ├── paths/                    pro-path.yaml and book-path.yaml
 │   ├── commands/                 one page per command
 │   └── glossary.yaml             Git terms
-├── docs/                         spec, design, writing guide, decisions, measurements, roadmap
+├── docs/                         spec, design, guides, decisions, upcoming features, assets
 ├── vendor/progit2/               the Pro Git source (Git submodule)
 └── .github/                      CI, release workflow, issue and PR templates
 ```
 
 | Document | What it covers |
 |---|---|
+| [docs/README.md](docs/README.md) | Index of every document, and where new ones go |
 | [docs/SPEC.md](docs/SPEC.md) | Architecture, data shapes, Tauri commands, content format, releases |
 | [docs/DESIGN.md](docs/DESIGN.md) | The design system: colors, type, spacing, every screen |
-| [docs/design/logo/](docs/design/logo) | The logo kit: which file goes where, colors, contrast and small sizes |
+| [docs/assets/logo/](docs/assets/logo) | The logo kit: which file goes where, colors, contrast and small sizes |
 | [docs/writing-lessons.md](docs/writing-lessons.md) | How to write and audit a lesson |
 | [docs/course-map.md](docs/course-map.md) | Learning outcomes and how the paths are built |
 | [docs/measurements.md](docs/measurements.md) | Speed and memory measurements |
-| [docs/decisions/](docs/decisions) | Why the big choices were made |
+| [docs/decisions/](docs/decisions/README.md) | Why the big choices were made |
 | [docs/setup.md](docs/setup.md) | Tools to install for each system |
-| [docs/roadmap.md](docs/roadmap.md) | Ideas for after 1.0 |
+| [docs/upcoming-features.md](docs/upcoming-features.md) | Features planned after 1.0, each linked to its issue |
 
 ## Run it from source
 
@@ -568,9 +569,9 @@ Before you open a pull request:
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Roadmap
+## Upcoming features
 
-Ideas for after 1.0, from [docs/roadmap.md](docs/roadmap.md):
+Ideas for after 1.0, from [docs/upcoming-features.md](docs/upcoming-features.md):
 
 - A website where you can read the lessons and quizzes in the browser
 - A resources page for further study

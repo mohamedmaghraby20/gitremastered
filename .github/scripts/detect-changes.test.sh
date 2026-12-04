@@ -25,7 +25,7 @@ expect() {
 	fi
 }
 
-expect "docs only" "false false false" docs/roadmap.md README.md .github/ISSUE_TEMPLATE/bug.yml
+expect "docs only" "false false false" docs/upcoming-features.md README.md .github/ISSUE_TEMPLATE/bug.yml
 expect "lesson" "true false true" content/lessons/01-what-is-git/lesson.md
 expect "screen" "true false false" apps/desktop/src/routes/+page.svelte
 expect "rust" "true true true" apps/desktop/src-tauri/src/lib.rs
