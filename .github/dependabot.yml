@@ -1,0 +1,42 @@
+# dependabot.yml: once a week, GitHub opens pull requests that update our libraries and actions.
+# Small updates (minor and patch) come grouped in one pull request per ecosystem; each major
+# update comes alone, because it can break things. Every update goes through normal CI and
+# review: nothing merges by itself.
+
+version: 2
+updates:
+  # JavaScript libraries for the whole pnpm workspace (one lockfile at the root).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      javascript-minor-and-patch:
+        update-types: [minor, patch]
+
+  # Rust libraries of the desktop core.
+  - package-ecosystem: cargo
+    directory: /apps/desktop/src-tauri
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      rust-minor-and-patch:
+        update-types: [minor, patch]
+
+  # GitHub Actions used by the workflows (pinned to full commits; Dependabot updates the pins).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

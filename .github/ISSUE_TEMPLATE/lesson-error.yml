@@ -2,7 +2,7 @@
 
 name: Lesson error
 description: A lesson, quiz or challenge is wrong, unclear or out of date.
-labels: [lesson]
+labels: [bug, content, needs triage]
 body:
   - type: input
     id: lesson
