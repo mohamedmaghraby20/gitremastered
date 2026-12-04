@@ -4,7 +4,7 @@ Status: draft for review, 2026-11-24.
 
 Related documents:
 - `docs/course-map.md`: what the course teaches (62 lessons plus 11 checkpoints, two paths, outcomes)
-- `docs/decisions/0001-app-platform.md`: why this tech stack
+- `docs/decisions/README.md` (decision 0001): why this tech stack
 - `AGENTS.md`: project rules, how to write code, the workflow
 - `docs/DESIGN.md` + `docs/design/tokens.json`: look and feel (approved 2026-11-24)
 

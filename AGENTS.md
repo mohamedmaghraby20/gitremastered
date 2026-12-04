@@ -13,7 +13,7 @@ GitRemastered is an interactive Git and GitHub course built on the Pro Git book:
 | `apps/desktop/` | The desktop app: screens in `src/` (Svelte + TypeScript), core in `src-tauri/` (Rust), its scripts and test runners |
 | `packages/course-engine/` | Course logic with no screens and no Tauri, shared by the apps; also the content checks |
 | `content/` | Lessons, paths, command pages, glossary |
-| `docs/` | Course map, lesson writing guide, design, decisions, roadmap |
+| `docs/` | Course map, lesson writing guide, design, decisions, upcoming features, assets (logo, media), archive |
 | `vendor/progit2/` | Pro Git source (Git submodule), the source every lesson follows |
 
 Architecture and contracts: `docs/SPEC.md`. Commands: `CONTRIBUTING.md`. All commands run from the repository root.
