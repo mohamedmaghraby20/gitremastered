@@ -36,6 +36,10 @@ An interactive desktop course built on the *Pro Git* book. You read a short less
 
 [Download](#download) · [Features](#features) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Performance](#performance) · [Contributing](#contributing)
 
+<br>
+
+<img src="docs/media/gitremastered-demo.gif" alt="GitRemastered: a lesson on branching and merging, with the real terminal and the live history map" width="900">
+
 </div>
 
 ---
