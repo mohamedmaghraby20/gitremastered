@@ -56,6 +56,13 @@ After each phase:
 2. Also run `accessibility-auditor` when screens are added or changed, and `security-auditor` when Rust, Tauri commands or file access change.
 3. Fix every real finding, re-run the failed check, then mark the phase done.
 
+Git and GitHub (full steps in `CONTRIBUTING.md`, "How a change gets in"):
+
+- Never commit to `main`. Work on a branch named `feat/`, `fix/`, `content/`, `docs/`, `refactor/`, `chore/` or `ci/`, with the issue number when there is one: `fix/31-terminal-resize`.
+- Pull request titles use Conventional Commits (`content: fix the typo in the rebase quiz`); the body links the issue with `Closes #31`.
+- AI tools may commit, push and open pull requests. The maintainer's own AI agent, signed in with the maintainer's GitHub account, may also squash merge a pull request once **CI Required** is green and the maintainer asked for it. AI tools never push a version tag, publish a release, change repository settings or bypass branch protection. The maintainer does those.
+- Changes to the shell, file access, Tauri permissions, workflows or signing need the maintainer's careful review: say so in the pull request.
+
 Working rules learned the hard way:
 
 - Writers working in parallel each use their own scratch folder, named after their lesson, so they never overwrite each other.

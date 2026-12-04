@@ -5,17 +5,17 @@ Ideas for after the first release. Each one says the problem, the idea, open que
 **Status:** `idea` (not decided) → `planned` (decided, not started) → `doing` → `done`.
 **Size:** S (days), M (one to two weeks), L (several weeks).
 
-At the release, each idea becomes a GitHub issue labelled `idea` or `after-1.0`, and this page links to it, so contributors can discuss it there.
+Each idea has a GitHub issue; discuss it there. This page keeps the longer reasoning.
 
-| # | Idea | Status | Size |
-|---|---|---|---|
-| F1 | Course content in a database | idea (leaning no) | M |
-| F2 | Website: read lessons and quizzes in the browser | planned | L |
-| F3 | "Ask AI" with the student's own AI account | idea | M |
-| F4 | Resources page for further study | planned | S |
-| F5 | Repository docs cleanup | planned | S |
-| F6 | First-run tour for new students | idea | S |
-| F7 | Branches, pull requests and a leaner CI | idea | S |
+| # | Idea | Status | Size | Issue |
+|---|---|---|---|---|
+| F1 | Course content in a database | idea (leaning no) | M | [#2](https://github.com/mohamedmaghraby20/gitremastered/issues/2) |
+| F2 | Website: read lessons and quizzes in the browser | planned | L | [#3](https://github.com/mohamedmaghraby20/gitremastered/issues/3) |
+| F3 | "Ask AI" with the student's own AI account | idea | M | [#4](https://github.com/mohamedmaghraby20/gitremastered/issues/4) |
+| F4 | Resources page for further study | planned | S | [#5](https://github.com/mohamedmaghraby20/gitremastered/issues/5) |
+| F5 | Repository docs cleanup | planned | S | [#6](https://github.com/mohamedmaghraby20/gitremastered/issues/6) |
+| F6 | First-run tour for new students | idea | S | [#7](https://github.com/mohamedmaghraby20/gitremastered/issues/7) |
+| F7 | Branches, pull requests and a leaner CI | doing | S | [#8](https://github.com/mohamedmaghraby20/gitremastered/issues/8) |
 
 ---
 
