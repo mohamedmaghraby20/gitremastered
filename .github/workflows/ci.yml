@@ -1,66 +1,93 @@
-# ci.yml: runs every test and code check on GitHub for pull requests and for pushes to main.
-# Same commands as on your PC (docs/SPEC.md section 6), so "green here" means "green there".
-# Everything runs from the repository root: the desktop app is in apps/desktop, shared code in packages/.
+# ci.yml: checks every pull request into main, running only the jobs its changed files need.
+# Same commands as on your PC (CONTRIBUTING.md), so "green here" means "green there".
+#
+# Jobs:
+#   changes   reads the changed files and decides which jobs run (.github/scripts/detect-changes.sh)
+#   web       lint, type check, tests and build of the screens and course engine
+#   core      Rust format, Clippy and tests, and every lesson's challenge with real Git
+#   required  "CI Required": the one check branch protection waits for
+#
+# Also runs everything on demand (Actions tab, "Run workflow"), and release.yml calls it
+# before building installers.
 
 name: CI
 
-# Not on tags (the tagged commit was already checked on main) and not when only docs change.
-# Lesson files in content/ are Markdown too, but they are not skipped: their challenges must run.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'docs/**'
-      - '*.md'
-      - '.claude/**'
-      - '.github/ISSUE_TEMPLATE/**'
   pull_request:
-    paths-ignore:
-      - 'docs/**'
-      - '*.md'
-      - '.claude/**'
-      - '.github/ISSUE_TEMPLATE/**'
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
+  workflow_dispatch:
+  workflow_call:
 
-# A newer push to the same branch or pull request stops the older run: only the latest matters.
+# Read-only: CI never writes to the repository.
+permissions:
+  contents: read
+
+# A newer push to the same pull request stops the older run: only the latest matters.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  checks:
-    name: Tests and code checks
+  changes:
+    name: Find what changed
+    # Drafts are not checked yet; "CI Required" fails until the pull request is ready.
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
-
+    timeout-minutes: 5
+    outputs:
+      web: ${{ steps.detect.outputs.web }}
+      rust: ${{ steps.detect.outputs.rust }}
+      challenges: ${{ steps.detect.outputs.challenges }}
     steps:
       - name: Get the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # The whole history, so the diff against main can find their common commit.
+          fetch-depth: 0
+          persist-credentials: false
 
-      # Linux libraries Tauri needs to compile (from the Tauri prerequisites guide).
-      - name: Install Tauri's Linux libraries
+      - name: Test the change detection rules
+        run: bash .github/scripts/detect-changes.test.sh
+
+      # Pull requests: check what they changed. Manual runs and releases: check everything.
+      - name: Decide which jobs run
+        id: detect
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            git diff --name-only "$BASE_SHA...$HEAD_SHA" > changed-files.txt
+            echo "Changed files:"
+            cat changed-files.txt
+            bash .github/scripts/detect-changes.sh < changed-files.txt >> "$GITHUB_OUTPUT"
+          else
+            echo "Not a pull request: running everything."
+            printf 'web=true\nrust=true\nchallenges=true\n' >> "$GITHUB_OUTPUT"
+          fi
+
+  web:
+    name: Screens and course engine
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       # Uses the pnpm version named in the root package.json ("packageManager").
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
-
-      - name: Install Rust with rustfmt and Clippy
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      # Keeps compiled Rust libraries between runs, so later runs take minutes, not ten.
-      - name: Reuse compiled Rust libraries
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: apps/desktop/src-tauri
 
       - name: Install JavaScript libraries
         run: pnpm install --frozen-lockfile
@@ -68,6 +95,7 @@ jobs:
       # Component tests run in a real headless Chromium.
       - name: Install the test browser
         working-directory: apps/desktop
+        timeout-minutes: 10
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Lint and format check (all projects)
@@ -79,19 +107,120 @@ jobs:
       - name: Tests (screens and course engine)
         run: pnpm test
 
-      # The Rust core embeds the built screens, so build them first.
+      # Also runs the content check (pnpm content:check) before building.
+      - name: Build the screens
+        run: pnpm build
+
+  core:
+    name: Rust core and challenges
+    needs: changes
+    if: needs.changes.outputs.rust == 'true' || needs.changes.outputs.challenges == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Get the code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # Linux libraries Tauri needs to compile (from the Tauri prerequisites guide).
+      # A time limit, because a GitHub runner once hung here for 2.5 hours.
+      - name: Install Tauri's Linux libraries
+        timeout-minutes: 15
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install Rust with rustfmt and Clippy
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+
+      # Keeps compiled Rust libraries between runs. The shared key matches rust-cache.yml,
+      # which saves a copy on main that every pull request can start from.
+      - name: Reuse compiled Rust libraries
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: apps/desktop/src-tauri
+          shared-key: desktop-core
+
+      - name: Install JavaScript libraries
+        run: pnpm install --frozen-lockfile
+
+      # The Rust core embeds the built screens, so it can't compile without them.
+      # Also runs the content check (pnpm content:check) first.
       - name: Build the screens
         run: pnpm build
 
       - name: Format check (Rust)
+        if: needs.changes.outputs.rust == 'true'
         run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check
 
       - name: Lint (Rust)
+        if: needs.changes.outputs.rust == 'true'
         run: cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
 
       - name: Tests (Rust)
+        if: needs.changes.outputs.rust == 'true'
         run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
 
       # Every lesson's challenge, run with real Git: setup + reference solution must reach every goal.
       - name: Challenge tests
+        if: needs.changes.outputs.challenges == 'true'
         run: pnpm test:challenges
+
+  required:
+    name: CI Required
+    needs: [changes, web, core]
+    # Always runs, so a failed or skipped job above can never look like a pass.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check every needed job passed
+        env:
+          IS_DRAFT: ${{ github.event.pull_request.draft == true }}
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          WEB_NEEDED: ${{ needs.changes.outputs.web }}
+          WEB_RESULT: ${{ needs.web.result }}
+          CORE_NEEDED: ${{ needs.changes.outputs.rust == 'true' || needs.changes.outputs.challenges == 'true' }}
+          CORE_RESULT: ${{ needs.core.result }}
+        # A needed job must have passed; a job that wasn't needed must have been skipped.
+        run: |
+          if [[ "$IS_DRAFT" == "true" ]]; then
+            echo "This pull request is a draft. Mark it ready for review to run the checks."
+            exit 1
+          fi
+          if [[ "$CHANGES_RESULT" != "success" ]]; then
+            echo "Finding what changed did not succeed ($CHANGES_RESULT)."
+            exit 1
+          fi
+          failed=false
+          for job in WEB CORE; do
+            needed_variable="${job}_NEEDED"
+            result_variable="${job}_RESULT"
+            needed="${!needed_variable}"
+            result="${!result_variable}"
+            if [[ "$needed" == "true" && "$result" != "success" ]]; then
+              echo "$job was needed but ended as: $result"
+              failed=true
+            elif [[ "$needed" != "true" && "$result" != "skipped" ]]; then
+              echo "$job was not needed but ended as: $result"
+              failed=true
+            else
+              echo "$job: needed=$needed, result=$result. OK."
+            fi
+          done
+          if [[ "$failed" == "true" ]]; then
+            exit 1
+          fi
