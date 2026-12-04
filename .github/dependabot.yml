@@ -1,7 +1,10 @@
-# dependabot.yml: once a week, GitHub opens pull requests that update our libraries and actions.
+# dependabot.yml: once a month, GitHub opens pull requests that update our libraries and actions.
 # Small updates (minor and patch) come grouped in one pull request per ecosystem; each major
 # update comes alone, because it can break things. Every update goes through normal CI and
 # review: nothing merges by itself.
+#
+# Security fixes are separate: when a library we use has a known security hole, Dependabot
+# opens a pull request right away (repository setting "Dependabot security updates").
 
 version: 2
 updates:
@@ -9,19 +12,23 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore
     groups:
       javascript-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # @types/node must match the Node.js version we run (24, see ci.yml), not the newest one.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   # Rust libraries of the desktop core.
   - package-ecosystem: cargo
     directory: /apps/desktop/src-tauri
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore
@@ -33,7 +40,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
     commit-message:
       prefix: ci
