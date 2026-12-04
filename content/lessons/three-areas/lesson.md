@@ -388,3 +388,4 @@ The "Undo" lessons cover discarding changes and fixing the last commit.
 - Edited after `git add`? Add again, or the new edit stays out of the commit.
 - `git commit -m "message"` records the staging area as one snapshot; without `-m`, an editor opens.
 - `git status -s`: left column staging area, right column working tree.
+
