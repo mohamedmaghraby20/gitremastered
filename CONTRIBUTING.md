@@ -31,7 +31,7 @@ Every change follows the same path, from the first idea to a release:
 8. **Review.** The maintainer reads every pull request, may ask for changes, then **squash merges** it. Your branch is deleted after the merge.
 9. **Release.** Merged changes ship in the next version (see [Making a release](#making-a-release)).
 
-**AI coding tools** may write code, make branches, commit, push and open pull requests. They never merge a pull request, push a version tag or publish a release: only the maintainer does that.
+**AI coding tools** may write code, make branches, commit, push and open pull requests. The maintainer's own AI agent may also squash merge a pull request when the maintainer asks and **CI Required** is green. Version tags and releases stay with the maintainer.
 
 ### Writing lessons without coding
 
