@@ -4,8 +4,15 @@
 # pull requests. CI no longer runs on main, so without this job every new pull request would
 # compile all the Rust libraries from scratch (about 10 minutes).
 #
-# Runs only when the Rust libraries change, or by hand (Actions tab, "Run workflow").
-# shortcut: GitHub deletes a cache nobody used for 7 days; after a quiet week, run this by hand.
+# When it runs:
+#   - The Rust libraries change on main: always rebuild.
+#   - A pull request's CI starts: rebuild only if main has no cache. GitHub deletes a cache
+#     nobody used for 7 days, so after a quiet week this brings it back without anyone asking.
+#     That first pull request is still slow; the ones after it are fast again.
+#   - By hand: Actions tab, "Run workflow".
+#
+# Safe for pull requests from forks: a workflow_run job runs main's own code, never the
+# pull request's, and its token can only read.
 
 name: Rust cache
 
@@ -16,6 +23,9 @@ on:
       - 'apps/desktop/src-tauri/Cargo.lock'
       - 'apps/desktop/src-tauri/Cargo.toml'
       - '.github/workflows/rust-cache.yml'
+  workflow_run:
+    workflows: [CI]
+    types: [requested]
   workflow_dispatch:
 
 permissions:
@@ -23,11 +33,42 @@ permissions:
 
 concurrency:
   group: rust-cache
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  check:
+    name: Check main has a Rust cache
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # Needed to list the caches.
+      actions: read
+    outputs:
+      rebuild: ${{ steps.look.outputs.rebuild }}
+    steps:
+      - name: Look for main's cache
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != "workflow_run" ]]; then
+            echo "Started by a push or by hand: rebuilding."
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cache_count="$(gh cache list --repo "$GITHUB_REPOSITORY" --ref refs/heads/main --key v0-rust-desktop-core --json key --jq length)"
+          if [[ "$cache_count" == "0" ]]; then
+            echo "Main has no Rust cache: rebuilding."
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Main has a Rust cache: nothing to do."
+            echo "rebuild=false" >> "$GITHUB_OUTPUT"
+          fi
+
   warm:
     name: Save compiled Rust libraries
+    needs: check
+    if: needs.check.outputs.rebuild == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
