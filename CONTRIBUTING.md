@@ -128,7 +128,8 @@ The last job, **CI Required**, passes only if every needed job passed. It fails 
 
 - **Run everything by hand:** Actions tab → **CI** → **Run workflow**.
 - **Never run by CI:** `pnpm test:github` (needs a GitHub account) and `pnpm review:*` (needs the built app). Run them on your PC.
-- CI doesn't run again after a merge: the pull request was already checked against the latest `main`. Only `.github/workflows/rust-cache.yml` runs on `main`, when the Rust libraries change, to save a compile cache for later pull requests.
+- CI doesn't run again after a merge: the pull request was already checked against the latest `main`.
+- **Rust cache:** compiling the Rust libraries from scratch takes about 10 minutes, so `.github/workflows/rust-cache.yml` keeps a compiled copy on `main` for pull requests to reuse. It rebuilds the copy when the Rust libraries change, and when a pull request finds it missing (GitHub deletes a cache nobody used for 7 days).
 
 ## Making a release
 
