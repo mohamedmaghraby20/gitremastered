@@ -27,7 +27,7 @@ The desktop app runs real commands on your computer, so these matter most:
 | Protection | What it does |
 |---|---|
 | Secret scanning and push protection | GitHub blocks a push that contains a password, key or token |
-| Dependabot security updates | When a library we use has a known security hole, GitHub opens a pull request with the fixed version right away. Regular updates come once a month |
+| Dependabot security updates | When a library we use has a known security hole, GitHub opens a pull request with the fixed version right away. Regular library updates are done by hand, as one planned task |
 | Read-only CI | Pull request checks can't write to the repository and never see any secret, including for pull requests from forks. No workflow uses `pull_request_target` |
 | Pinned actions | Every GitHub Action is pinned to a full commit, so a moved tag can't run new code |
 | Protected release environment | The signing key lives only in the `release` environment, which only version tags (`v*`) can use |

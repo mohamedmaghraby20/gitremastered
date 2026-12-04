@@ -1,10 +1,14 @@
-# dependabot.yml: once a month, GitHub opens pull requests that update our libraries and actions.
-# Small updates (minor and patch) come grouped in one pull request per ecosystem; each major
-# update comes alone, because it can break things. Every update goes through normal CI and
-# review: nothing merges by itself.
+# dependabot.yml: Dependabot opens pull requests for security fixes only.
 #
-# Security fixes are separate: when a library we use has a known security hole, Dependabot
-# opens a pull request right away (repository setting "Dependabot security updates").
+# Regular version updates are off (`open-pull-requests-limit: 0`). Library updates are done
+# by hand, as one planned task (for example before a release), so related packages move
+# together: Tauri's JavaScript and Rust halves must stay on the same version, and our CI does
+# not run the real Tauri build that would catch a mismatch.
+#
+# Security fixes still come right away: when a library we use has a known security hole,
+# Dependabot opens a pull request (repository setting "Dependabot security updates"). It goes
+# through normal CI and review: nothing merges by itself. This file sets the commit prefixes
+# those pull requests use.
 
 version: 2
 updates:
@@ -13,37 +17,24 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: chore
-    groups:
-      javascript-minor-and-patch:
-        update-types: [minor, patch]
-    ignore:
-      # @types/node must match the Node.js version we run (24, see ci.yml), not the newest one.
-      - dependency-name: '@types/node'
-        update-types: ['version-update:semver-major']
 
   # Rust libraries of the desktop core.
   - package-ecosystem: cargo
     directory: /apps/desktop/src-tauri
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: chore
-    groups:
-      rust-minor-and-patch:
-        update-types: [minor, patch]
 
-  # GitHub Actions used by the workflows (pinned to full commits; Dependabot updates the pins).
+  # GitHub Actions used by the workflows (pinned to full commits).
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: ci
-    groups:
-      actions:
-        patterns: ['*']
