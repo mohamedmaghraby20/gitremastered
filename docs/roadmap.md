@@ -15,7 +15,7 @@ Each idea has a GitHub issue; discuss it there. This page keeps the longer reaso
 | F4 | Resources page for further study | planned | S | [#5](https://github.com/mohamedmaghraby20/gitremastered/issues/5) |
 | F5 | Repository docs cleanup | planned | S | [#6](https://github.com/mohamedmaghraby20/gitremastered/issues/6) |
 | F6 | First-run tour for new students | idea | S | [#7](https://github.com/mohamedmaghraby20/gitremastered/issues/7) |
-| F7 | Branches, pull requests and a leaner CI | doing | S | [#8](https://github.com/mohamedmaghraby20/gitremastered/issues/8) |
+| F7 | Branches, pull requests and a leaner CI | done | S | [#8](https://github.com/mohamedmaghraby20/gitremastered/issues/8) |
 
 ---
 
