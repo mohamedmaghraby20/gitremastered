@@ -30,7 +30,7 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--space-6);
-		padding-block: 120px;
+		padding-block: var(--space-section);
 	}
 
 	.prompt {
@@ -47,7 +47,7 @@
 
 	.explanation {
 		margin: 0;
-		max-width: 560px;
+		max-width: var(--measure-lede);
 		font-family: var(--type-lesson-family);
 		font-size: var(--type-lesson-size);
 		line-height: var(--type-lesson-line-height);

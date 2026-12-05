@@ -36,18 +36,18 @@
 		position: relative;
 		display: flex;
 		justify-content: center;
-		padding-block: 160px;
+		padding-block: var(--space-section-tall);
 	}
 
 	.panic {
 		position: absolute;
-		inset: 40px 0;
+		inset: var(--space-10) 0;
 		overflow: hidden;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
 		font-family: var(--type-code-family);
-		font-size: 15px;
+		font-size: var(--type-body-small-size);
 		line-height: 1;
 		white-space: pre;
 		color: color-mix(in srgb, var(--ink) 9%, transparent);
@@ -72,7 +72,7 @@
 	.statement {
 		position: relative;
 		margin: 0;
-		max-width: 940px;
+		max-width: var(--measure-statement);
 		text-align: center;
 		font-family: var(--type-display-statement-family);
 		font-size: clamp(

@@ -43,7 +43,7 @@
 
 <style>
 	.moves-section {
-		padding-bottom: 120px;
+		padding-bottom: var(--space-section);
 	}
 
 	.moves-header {
@@ -73,7 +73,7 @@
 		grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.2fr) 280px;
 		gap: var(--space-6);
 		align-items: center;
-		padding: 28px var(--space-4);
+		padding: var(--space-7) var(--space-4);
 		border-bottom: 1.5px dashed var(--border-strong);
 		border-radius: var(--radius-card);
 		transition: background-color var(--duration-base) ease-out;
@@ -85,7 +85,7 @@
 
 	.move-number {
 		font-family: var(--type-display-section-family);
-		font-size: 28px;
+		font-size: var(--type-step-number-size);
 		font-weight: 500;
 		color: var(--border-strong);
 	}
@@ -93,7 +93,7 @@
 	.move-title {
 		margin: 0;
 		font-family: var(--type-h2-family);
-		font-size: 20px;
+		font-size: var(--type-step-title-size);
 		font-weight: var(--type-h2-weight);
 	}
 
@@ -106,13 +106,13 @@
 	.bar {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 6px;
+		gap: var(--space-2);
 	}
 
 	.segment {
 		height: 12px;
 		box-sizing: border-box;
-		border-radius: 999px;
+		border-radius: var(--radius-pill);
 		border: 1.5px dashed var(--border-strong);
 	}
 

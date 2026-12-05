@@ -70,7 +70,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-8);
-		padding-block: 120px; /* room above (after the ink band) and below */
+		padding-block: var(--space-section); /* room above (after the ink band) and below */
 	}
 
 	.header {
@@ -78,11 +78,11 @@
 		flex-wrap: wrap;
 		align-items: flex-end;
 		justify-content: space-between;
-		gap: 20px;
+		gap: var(--space-5);
 	}
 
 	.header h2 {
-		max-width: 680px;
+		max-width: var(--reading-column-width);
 	}
 
 	.path-switch {
@@ -95,7 +95,7 @@
 	}
 
 	.path-switch button {
-		padding: var(--space-2) 14px;
+		padding: var(--space-2) var(--space-3);
 		border: 0;
 		border-radius: var(--radius-large);
 		background: transparent;
@@ -114,7 +114,7 @@
 
 	.path-note {
 		margin: 0;
-		font-size: 15px;
+		font-size: var(--type-body-small-size);
 		color: var(--ink-faint);
 	}
 </style>

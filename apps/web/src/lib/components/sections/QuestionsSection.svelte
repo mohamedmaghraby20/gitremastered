@@ -26,7 +26,7 @@
 
 <style>
 	.questions-section {
-		padding-bottom: 120px;
+		padding-bottom: var(--space-section);
 	}
 
 	.heading {
@@ -83,7 +83,7 @@
 		inset: 50% 0 auto;
 		height: 2px;
 		margin-top: -1px;
-		border-radius: 999px;
+		border-radius: var(--radius-pill);
 		background: var(--ink);
 		transition: transform var(--duration-base) ease-out;
 	}
@@ -98,7 +98,7 @@
 
 	.answer {
 		margin: 0;
-		max-width: 720px;
+		max-width: var(--measure-section);
 		padding: 0 var(--space-4) var(--space-6);
 		font-family: var(--type-lesson-family);
 		font-size: var(--type-lesson-size);

@@ -46,7 +46,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-6);
-		padding-block: 120px;
+		padding-block: var(--space-section);
 		text-align: center;
 	}
 
@@ -60,7 +60,7 @@
 		display: inline-block;
 		width: 0.5em;
 		height: 0.9em;
-		margin-left: 6px;
+		margin-left: var(--space-2);
 		vertical-align: -0.08em;
 		background: var(--terminal-prompt);
 		animation: blink 1s steps(1) 5;

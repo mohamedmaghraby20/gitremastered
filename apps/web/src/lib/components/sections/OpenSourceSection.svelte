@@ -41,7 +41,7 @@
 
 <style>
 	.open-section {
-		padding-bottom: 120px; /* the course section above already leaves the gap */
+		padding-bottom: var(--space-section); /* the course section above already leaves the gap */
 	}
 
 	.open-card {
@@ -50,7 +50,7 @@
 		gap: var(--space-12);
 		align-items: center;
 		padding: var(--space-12);
-		border-radius: 28px;
+		border-radius: var(--radius-band);
 		background: var(--surface);
 	}
 
@@ -82,13 +82,13 @@
 
 	.commands {
 		margin: 0;
-		padding: 20px;
-		border-radius: 18px;
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
 		background: var(--terminal-bg);
 		color: var(--terminal-ink);
 		font-family: var(--type-terminal-family);
 		font-size: var(--type-caption-size);
-		line-height: 24px;
+		line-height: var(--type-body-line-height);
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 	}

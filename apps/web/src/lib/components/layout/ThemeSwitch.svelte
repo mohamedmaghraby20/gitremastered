@@ -84,8 +84,8 @@
 	.icon-button {
 		display: grid;
 		place-items: center;
-		width: 32px;
-		height: 32px;
+		width: var(--control-icon);
+		height: var(--control-icon);
 		padding: 0;
 		border: 0;
 		border-radius: var(--radius-large);

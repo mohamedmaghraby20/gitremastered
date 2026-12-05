@@ -37,7 +37,7 @@
 		flex-wrap: wrap;
 		justify-content: center;
 		align-items: center;
-		gap: 6px 14px;
+		gap: var(--space-2) var(--space-3);
 		margin: 0;
 		font-size: var(--type-caption-size);
 		color: var(--ink-faint);
@@ -46,7 +46,7 @@
 	.system-link {
 		display: inline-flex;
 		align-items: center;
-		gap: 5px;
+		gap: var(--space-1);
 		color: var(--ink-faint);
 		text-decoration: none;
 		transition: color var(--duration-base) ease-out;

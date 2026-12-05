@@ -67,7 +67,7 @@
 		grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.6fr) 96px;
 		gap: var(--space-4);
 		align-items: center;
-		padding: 14px 20px;
+		padding: var(--space-3) var(--space-5);
 		border: 0;
 		background: var(--canvas);
 		color: var(--ink);
@@ -93,7 +93,7 @@
 
 	.title {
 		font-family: var(--type-h3-family);
-		font-size: 15px;
+		font-size: var(--type-body-small-size);
 		font-weight: var(--type-h3-weight);
 	}
 

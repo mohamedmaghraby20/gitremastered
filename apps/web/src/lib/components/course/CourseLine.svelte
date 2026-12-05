@@ -62,7 +62,7 @@
 
 <style>
 	.line-card {
-		padding: 20px var(--space-4) var(--space-6);
+		padding: var(--space-5) var(--space-4) var(--space-6);
 		border-radius: var(--radius-card);
 		background: var(--surface);
 		border: 1px solid var(--border);
@@ -87,13 +87,13 @@
 		background: var(--highlight);
 		color: var(--on-highlight);
 		font-family: var(--type-display-section-family);
-		font-size: 22px;
+		font-size: var(--type-h2-size);
 		font-weight: 500;
 	}
 
 	.lit-title {
 		font-family: var(--type-h3-family);
-		font-size: 18px;
+		font-size: var(--type-card-title-size);
 		font-weight: var(--type-h3-weight);
 	}
 

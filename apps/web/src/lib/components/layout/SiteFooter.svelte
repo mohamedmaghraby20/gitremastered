@@ -24,7 +24,7 @@
 		justify-content: space-between;
 		align-items: center;
 		gap: var(--space-4);
-		padding-block: 40px var(--space-12);
+		padding-block: var(--space-10) var(--space-12);
 		font-size: var(--type-small-size);
 		color: var(--ink-muted);
 	}
@@ -36,7 +36,7 @@
 	.links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 20px;
+		gap: var(--space-5);
 		margin: 0;
 		padding: 0;
 		list-style: none;

@@ -55,7 +55,7 @@
 
 <style>
 	.history {
-		padding: var(--space-3) var(--space-3) 6px;
+		padding: var(--space-3) var(--space-3) var(--space-2);
 		border-radius: var(--radius-control);
 		border: 1px solid color-mix(in srgb, var(--terminal-ink) 8%, transparent);
 		background: color-mix(in srgb, var(--terminal-ink) 3%, var(--terminal-bg));
@@ -109,7 +109,7 @@
 
 	.station text {
 		font-family: var(--type-label-mono-family);
-		font-size: 10px;
+		font-size: var(--type-label-mono-small-size);
 		fill: var(--terminal-muted);
 		text-anchor: middle;
 	}
@@ -120,7 +120,7 @@
 
 	.label text {
 		font-family: var(--type-label-mono-family);
-		font-size: 11px;
+		font-size: var(--type-label-mono-size);
 		fill: var(--terminal-ink);
 		text-anchor: middle;
 	}

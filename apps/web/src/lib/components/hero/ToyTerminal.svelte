@@ -141,7 +141,7 @@
 
 	.output {
 		height: 236px;
-		padding: var(--space-4) 18px var(--space-1);
+		padding: var(--space-4) var(--space-4) var(--space-1);
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
@@ -149,7 +149,7 @@
 		overflow: hidden;
 		font-family: var(--type-terminal-family);
 		font-size: var(--type-terminal-size);
-		line-height: 24px;
+		line-height: var(--type-body-line-height);
 	}
 
 	.line {
@@ -179,7 +179,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		padding: var(--space-1) 18px 14px;
+		padding: var(--space-1) var(--space-4) var(--space-3);
 		font-family: var(--type-terminal-family);
 		font-size: var(--type-terminal-size);
 		color: var(--terminal-ink);
@@ -217,12 +217,12 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
-		padding: var(--space-3) 18px var(--space-4);
+		padding: var(--space-3) var(--space-4) var(--space-4);
 		border-top: 1px solid var(--terminal-snippet);
 	}
 
 	.chip {
-		padding: 7px var(--space-3);
+		padding: var(--space-2) var(--space-3);
 		border-radius: var(--radius-large);
 		background: none;
 		font-family: var(--type-label-mono-family);
@@ -277,7 +277,7 @@
 		.output {
 			height: 200px;
 			font-size: var(--type-label-mono-size);
-			line-height: 20px;
+			line-height: var(--type-small-line-height);
 		}
 	}
 </style>

@@ -58,7 +58,7 @@
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: var(--space-16);
 		align-items: center;
-		padding-block: 112px;
+		padding-block: var(--space-section);
 	}
 
 	.explanation {
@@ -91,14 +91,14 @@
 	/* The docket stays paper-light in both themes. */
 	.docket {
 		padding: var(--space-6);
-		border-radius: 18px;
+		border-radius: var(--radius-card);
 		background: var(--terminal-ink);
 		color: var(--terminal-bg);
 		box-shadow: var(--shadow-window);
 		transform: rotate(-2deg);
 		font-family: var(--type-label-mono-family);
 		font-size: var(--type-caption-size);
-		line-height: 20px;
+		line-height: var(--type-small-line-height);
 		transition:
 			transform 400ms ease-out,
 			box-shadow 400ms ease-out;
@@ -157,7 +157,7 @@
 
 	.goal-text {
 		font-family: var(--type-body-family);
-		font-size: 15px;
+		font-size: var(--type-body-small-size);
 	}
 
 	.state {

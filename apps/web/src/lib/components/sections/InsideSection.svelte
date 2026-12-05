@@ -61,11 +61,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-12);
-		padding-block: 112px;
+		padding-block: var(--space-section);
 	}
 
 	.heading {
-		max-width: 760px;
+		max-width: var(--measure-section);
 	}
 
 	.quiet {
@@ -86,7 +86,7 @@
 		border: 1.5px dashed color-mix(in srgb, var(--terminal-muted) 40%, transparent);
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: var(--space-3);
 		transition:
 			border-color 300ms ease-out,
 			transform 300ms ease-out;
@@ -107,14 +107,14 @@
 	.feature-title {
 		margin: 0;
 		font-family: var(--type-h3-family);
-		font-size: 18px;
+		font-size: var(--type-card-title-size);
 		font-weight: var(--type-h3-weight);
 	}
 
 	.feature-text {
 		margin: 0;
-		font-size: 15px;
-		line-height: 23px;
+		font-size: var(--type-body-small-size);
+		line-height: var(--type-body-small-line-height);
 		color: var(--terminal-muted);
 	}
 
@@ -139,7 +139,7 @@
 	}
 
 	.number-label {
-		font-size: 15px;
+		font-size: var(--type-body-small-size);
 		color: var(--terminal-muted);
 	}
 

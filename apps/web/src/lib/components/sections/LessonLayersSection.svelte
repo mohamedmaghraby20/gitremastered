@@ -57,13 +57,13 @@
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 		gap: var(--space-16);
 		align-items: center;
-		padding-bottom: 120px;
+		padding-bottom: var(--space-section);
 	}
 
 	/* Shown first, although the heading comes first in the page for screen readers. */
 	.layers-card {
 		order: -1;
-		padding: 10px;
+		padding: var(--space-3);
 		border-radius: var(--radius-card);
 		background: var(--terminal-bg);
 		box-shadow: var(--shadow-window);
@@ -71,8 +71,8 @@
 
 	.layer-tab {
 		display: block;
-		padding: 10px var(--space-3);
-		margin: 6px 0 0;
+		padding: var(--space-3) var(--space-3);
+		margin: var(--space-2) 0 0;
 		border-radius: var(--radius-control);
 		font-family: var(--type-button-family);
 		font-size: var(--type-caption-size);
@@ -95,16 +95,16 @@
 
 	/* The lesson page stays paper-light in both themes. */
 	.page {
-		margin-top: 6px;
+		margin-top: var(--space-2);
 		min-height: 190px;
 		box-sizing: border-box;
-		padding: 28px;
+		padding: var(--space-7);
 		border-radius: var(--radius-control);
 		background: var(--terminal-ink);
 		color: var(--terminal-bg);
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: var(--space-3);
 	}
 
 	.source {
@@ -123,7 +123,7 @@
 	.explanation {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
+		gap: var(--space-4);
 	}
 
 	.lead {
@@ -140,14 +140,14 @@
 		list-style: none;
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
-		font-size: 15px;
+		gap: var(--space-3);
+		font-size: var(--type-body-small-size);
 	}
 
 	.helpers li {
 		display: flex;
 		align-items: center;
-		gap: 10px;
+		gap: var(--space-3);
 	}
 
 	.square {

@@ -39,7 +39,7 @@ a {
 
 /* The centered column every section uses, with the page gutter. */
 .page-column {
-	max-width: 1240px;
+	max-width: var(--width-page);
 	margin: 0 auto;
 	padding-inline: var(--space-6);
 	box-sizing: border-box;
@@ -47,7 +47,7 @@ a {
 
 /* A dark or ink band, inset from the window edge (DESIGN.md, Website: Bands). */
 .band {
-	max-width: 1416px;
+	max-width: var(--width-band);
 	margin: 0 auto;
 	border-radius: var(--radius-band);
 }
@@ -100,7 +100,7 @@ a {
 
 /* The highlight: a marker stroke in light, a solid block in dark (light text on yellow is hard to read). */
 .mark {
-	padding: 0 4px;
+	padding: 0 var(--space-1);
 	background: linear-gradient(
 		transparent 58%,
 		var(--highlight) 58%,
@@ -130,9 +130,9 @@ a {
 .key {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
-	height: 52px;
-	padding: 0 22px;
+	gap: var(--space-3);
+	height: var(--control-large);
+	padding: 0 var(--space-5);
 	border: 0;
 	border-radius: var(--radius-control);
 	font-family: var(--type-button-family);
@@ -151,9 +151,9 @@ a {
 }
 
 .key-compact {
-	height: 34px;
-	padding: 0 12px;
-	gap: 7px;
+	height: var(--control-compact);
+	padding: 0 var(--space-3);
+	gap: var(--space-2);
 	font-size: var(--type-caption-size);
 	border-radius: var(--radius-large);
 }

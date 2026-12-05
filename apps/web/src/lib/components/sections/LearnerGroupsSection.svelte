@@ -67,8 +67,8 @@
 	.who {
 		display: flex;
 		flex-direction: column;
-		gap: 40px;
-		padding-block: 120px;
+		gap: var(--space-10);
+		padding-block: var(--space-section);
 	}
 
 	.heading {
@@ -84,7 +84,7 @@
 
 	.group-tab {
 		display: block;
-		padding: var(--space-4) 18px;
+		padding: var(--space-4) var(--space-4);
 		border-radius: var(--radius-control);
 		border: 1.5px dashed var(--border-strong);
 		transition:
@@ -130,7 +130,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 14px;
+		gap: var(--space-3);
 	}
 
 	.lesson-total {
@@ -142,12 +142,12 @@
 	.pitch-text {
 		margin: 0;
 		font-family: var(--type-lesson-family);
-		font-size: 24px;
-		line-height: 34px;
+		font-size: var(--type-pitch-size);
+		line-height: var(--type-pitch-line-height);
 	}
 
 	.course-link {
-		font-size: 15px;
+		font-size: var(--type-body-small-size);
 	}
 
 	.module-list {
@@ -156,7 +156,7 @@
 		list-style: none;
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: var(--space-3);
 	}
 
 	.module {
@@ -164,7 +164,7 @@
 		grid-template-columns: 36px minmax(0, 1fr) auto;
 		gap: var(--space-3);
 		align-items: center;
-		padding: 14px var(--space-4);
+		padding: var(--space-3) var(--space-4);
 		border-radius: var(--radius-control);
 	}
 
@@ -176,7 +176,7 @@
 
 	.module-title {
 		font-family: var(--type-h3-family);
-		font-size: 15px;
+		font-size: var(--type-body-small-size);
 		font-weight: var(--type-h3-weight);
 	}
 

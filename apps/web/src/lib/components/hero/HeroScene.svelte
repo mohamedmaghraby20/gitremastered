@@ -163,7 +163,7 @@
 	.scene {
 		position: relative;
 		width: 100%;
-		margin-top: 40px;
+		margin-top: var(--space-10);
 		border-radius: var(--radius-band);
 		overflow: hidden;
 		background: var(--terminal-bg);
@@ -175,7 +175,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 		gap: var(--space-6);
-		padding: 56px var(--space-12);
+		padding: var(--space-14) var(--space-12);
 		align-items: center;
 	}
 
@@ -188,7 +188,7 @@
 	.caption {
 		margin: 0;
 		font-size: var(--type-caption-size);
-		line-height: 18px;
+		line-height: var(--type-caption-line-height);
 		color: var(--terminal-muted);
 		text-align: left;
 	}

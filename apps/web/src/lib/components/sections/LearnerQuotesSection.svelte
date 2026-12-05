@@ -28,7 +28,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-8);
-		padding-bottom: 120px;
+		padding-bottom: var(--space-section);
 	}
 
 	.quotes {
@@ -49,8 +49,8 @@
 	blockquote {
 		margin: 0 0 var(--space-3);
 		font-family: var(--type-lesson-family);
-		font-size: 17px;
-		line-height: 27px;
+		font-size: var(--type-lesson-size);
+		line-height: var(--type-lesson-line-height);
 	}
 
 	figcaption {

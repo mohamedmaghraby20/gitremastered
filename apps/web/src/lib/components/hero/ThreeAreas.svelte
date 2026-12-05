@@ -33,7 +33,7 @@
 	.areas {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 10px;
+		gap: var(--space-3);
 	}
 
 	.area {
@@ -79,7 +79,7 @@
 	}
 
 	.file {
-		padding: 6px var(--space-2);
+		padding: var(--space-2) var(--space-2);
 		border-radius: var(--radius-medium);
 		animation: arrive var(--duration-visual) ease-out both;
 	}

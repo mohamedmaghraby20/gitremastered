@@ -65,14 +65,14 @@
 	}
 
 	.nav {
-		max-width: 1240px;
+		max-width: var(--width-page);
 		margin: 0 auto;
 		box-sizing: border-box;
 		display: grid;
 		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
 		gap: var(--space-4);
-		padding: var(--space-2) var(--space-2) var(--space-2) 20px;
+		padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
 		border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
 		border-radius: var(--radius-card);
 	}
@@ -83,7 +83,7 @@
 
 	.section-links {
 		display: flex;
-		gap: 28px;
+		gap: var(--space-7);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -112,15 +112,15 @@
 		justify-self: end;
 		display: flex;
 		align-items: center;
-		gap: 2px;
+		gap: var(--space-0-5);
 	}
 
 	.icon-link {
 		display: grid;
 		place-items: center;
-		width: 32px;
-		height: 32px;
-		margin-right: 10px;
+		width: var(--control-icon);
+		height: var(--control-icon);
+		margin-right: var(--space-3);
 		border-radius: var(--radius-large);
 		color: var(--ink);
 		opacity: 0.7;
@@ -161,7 +161,7 @@
 			grid-row: 2;
 			flex-wrap: wrap;
 			justify-content: center;
-			gap: var(--space-2) 20px;
+			gap: var(--space-2) var(--space-5);
 			padding-bottom: var(--space-1);
 		}
 

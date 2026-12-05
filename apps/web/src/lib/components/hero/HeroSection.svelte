@@ -34,14 +34,14 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-6);
-		padding-top: 88px;
+		padding-top: calc(var(--space-12) + var(--space-10));
 		text-align: center;
 	}
 
 	.book-pill {
-		padding: 6px var(--space-3);
+		padding: var(--space-2) var(--space-3);
 		border: 1.5px dashed var(--border-strong);
-		border-radius: 999px;
+		border-radius: var(--radius-pill);
 		font-family: var(--type-label-mono-family);
 		font-size: var(--type-caption-size);
 		color: var(--ink-muted);
@@ -58,12 +58,12 @@
 	}
 
 	.headline {
-		max-width: 860px;
+		max-width: var(--measure-heading);
 	}
 
 	.lede {
 		margin: 0;
-		max-width: 600px;
+		max-width: var(--measure-lede);
 		font-family: var(--type-lede-family);
 		font-size: var(--type-lede-size);
 		line-height: var(--type-lede-line-height);

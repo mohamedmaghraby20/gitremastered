@@ -99,7 +99,7 @@
 	.system-link {
 		display: inline-flex;
 		align-items: center;
-		gap: 5px;
+		gap: var(--space-1);
 		padding: 0;
 		border: 0;
 		background: none;
@@ -120,7 +120,7 @@
 		transform: translateX(-50%);
 		z-index: 3;
 		width: 248px;
-		padding: 6px;
+		padding: var(--space-2);
 		border-radius: var(--radius-control);
 		background: var(--surface);
 		border: 1px solid var(--border);
@@ -132,7 +132,7 @@
 
 	.menu-title,
 	.menu-note {
-		padding: var(--space-2) 10px 6px;
+		padding: var(--space-2) var(--space-3) var(--space-2);
 		font-size: var(--type-label-mono-size);
 		line-height: var(--type-label-mono-line-height);
 		color: var(--ink-faint);
@@ -147,7 +147,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-3);
-		padding: 10px;
+		padding: var(--space-3);
 		border-radius: var(--radius-large);
 		text-decoration: none;
 		transition: background-color var(--duration-base) ease-out;
@@ -160,7 +160,7 @@
 	.choice-text {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: var(--space-0-5);
 	}
 
 	.choice-name {
@@ -175,11 +175,11 @@
 	}
 
 	.yours {
-		padding: 3px 6px;
+		padding: var(--space-0-5) var(--space-2);
 		border-radius: var(--radius-medium);
 		background: var(--highlight);
 		color: var(--on-highlight);
 		font-family: var(--type-label-mono-family);
-		font-size: 11px;
+		font-size: var(--type-label-mono-size);
 	}
 </style>
