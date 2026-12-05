@@ -1,0 +1,31 @@
+# website-redeploy.yml: rebuilds the website on Cloudflare Pages when a release is published.
+# The download buttons link to the newest published release, read at build time
+# (apps/web/scripts/latest-release-version.ts), so the site must be rebuilt after each release.
+#
+# It runs on "published", not in release.yml: release.yml only makes a draft, and a person
+# publishes it later. Pre-releases are skipped, since GitHub's "latest release" ignores them.
+#
+# Needs the repository secret CLOUDFLARE_DEPLOY_HOOK_URL: a deploy hook for the production
+# branch (main), made in Cloudflare Pages > gitremastered > Settings > Builds > Deploy hooks.
+
+name: Website redeploy
+
+on:
+  release:
+    types: [published]
+
+# Reads nothing from the repository and writes nothing to it.
+permissions: {}
+
+jobs:
+  redeploy:
+    name: Rebuild the website
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The hook address works like a password, so it stays in a secret and is never printed.
+      - name: Ask Cloudflare Pages to rebuild main
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error --request POST "$DEPLOY_HOOK_URL" > /dev/null
