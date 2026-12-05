@@ -39,6 +39,9 @@ while IFS= read -r path; do
 	case "$path" in
 		# Docs and editor or agent settings: nothing in the app reads them.
 		docs/* | .claude/* | .agents/* | .vscode/* | LICENSE | .gitignore) ;;
+
+		# The website and its workflow: website.yml checks them; the desktop app never reads them.
+		apps/web/* | .github/workflows/website.yml) ;;
 		.github/ISSUE_TEMPLATE/* | .github/pull_request_template.md | .github/dependabot.yml) ;;
 
 		# Lessons: the app bundles them (screen tests read them) and their challenges must pass.

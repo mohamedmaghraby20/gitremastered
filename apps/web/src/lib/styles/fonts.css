@@ -1,0 +1,17 @@
+/**
+ * fonts.css
+ * Loads the three fonts from npm packages, so the site never calls a font service.
+ * Only the Latin letters and the weights the website uses, to keep pages light.
+ */
+
+/* Mono: headings, commands, labels (400 regular, 500 headings and labels). */
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+
+/* Serif: the statement and longer reading (400 regular). */
+@import '@fontsource/source-serif-4/latin-400.css';
+
+/* Sans: interface text (400 regular, 500 labels, 600 buttons). */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';

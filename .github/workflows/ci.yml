@@ -7,6 +7,9 @@
 #   core      Rust format, Clippy and tests, and every lesson's challenge with real Git
 #   required  "CI Required": the one check branch protection waits for
 #
+# The website (apps/web) has its own workflow, website.yml. A change only under apps/web runs none
+# of the jobs here; changes to content/ or the course engine run both, because both apps read them.
+#
 # Also runs everything on demand (Actions tab, "Run workflow"), and release.yml calls it
 # before building installers.
 
@@ -98,14 +101,16 @@ jobs:
         timeout-minutes: 10
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Lint and format check (all projects)
-        run: pnpm lint
+      # The website (apps/web) is left out here: website.yml checks it, so a website problem never
+      # fails a desktop pull request, and a desktop change never waits on the website.
+      - name: Lint and format check (desktop and course engine)
+        run: pnpm --recursive --filter '!@gitremastered/web' lint
 
-      - name: Type check (all projects)
-        run: pnpm check
+      - name: Type check (desktop and course engine)
+        run: pnpm --recursive --filter '!@gitremastered/web' check
 
       - name: Tests (screens and course engine)
-        run: pnpm test
+        run: pnpm --recursive --filter '!@gitremastered/web' test
 
       # Also runs the content check (pnpm content:check) before building.
       - name: Build the screens

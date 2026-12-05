@@ -5,7 +5,12 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildTokensCss, countCssVariables, type DesignTokens } from './design-tokens';
+import {
+	buildTokensCss,
+	countCssVariables,
+	tokensForAudience,
+	type DesignTokens
+} from './design-tokens';
 
 const tokensJsonPath = new URL('../../../../docs/design/tokens.json', import.meta.url);
 const tokensCssPath = new URL('../../src/lib/styles/tokens.css', import.meta.url);
@@ -73,12 +78,22 @@ describe('buildTokensCss', () => {
 		expect(tokensCss).toContain('.type-sidenote {');
 	});
 
-	it('creates one variable for every token in tokens.json', () => {
-		const colorCount = designTokens.color.tokens.length;
-		const spacingCount = designTokens.spacing.tokens.length;
-		const radiusCount = designTokens.radius.tokens.length;
-		const shadowCount = designTokens.shadow.tokens.length;
-		const durationCount = designTokens.duration.tokens.length;
+	it('keeps website-only tokens out of the app and puts them in the website file', () => {
+		expect(tokensCss).not.toContain('--radius-card:');
+		expect(tokensCss).not.toContain('--type-display-hero-size:');
+		const websiteCss = buildTokensCss(designTokens, 'website');
+		expect(websiteCss).toContain('--radius-card:');
+		expect(websiteCss).toContain('--type-display-hero-size:');
+		expect(websiteCss).toContain('--space-4: 16px;');
+	});
+
+	it('creates one variable for every shared token in tokens.json', () => {
+		const appTokens = tokensForAudience(designTokens, 'app');
+		const colorCount = appTokens.color.tokens.length;
+		const spacingCount = appTokens.spacing.tokens.length;
+		const radiusCount = appTokens.radius.tokens.length;
+		const shadowCount = appTokens.shadow.tokens.length;
+		const durationCount = appTokens.duration.tokens.length;
 		const expectedMinimum = colorCount + spacingCount + radiusCount + shadowCount + durationCount;
 
 		const lightBlock = getBlock(tokensCss, ':root,');

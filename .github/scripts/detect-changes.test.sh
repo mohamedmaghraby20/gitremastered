@@ -37,6 +37,8 @@ expect "unknown path" "true true true" some/new/folder/file.txt
 expect "nested markdown is not docs" "true true true" apps/desktop/NOTES.md
 expect "screen plus docs" "true false false" apps/desktop/src/app.css docs/DESIGN.md
 expect "empty list runs everything" "true true true" ""
+expect "website only" "false false false" apps/web/src/routes/+page.svelte .github/workflows/website.yml
+expect "website plus a screen" "true false false" apps/web/src/app.css apps/desktop/src/app.css
 
 if [[ "$failures" -gt 0 ]]; then
 	echo "$failures test(s) failed"

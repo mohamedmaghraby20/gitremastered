@@ -149,6 +149,24 @@ Hierarchy comes from size and color, not from heavy weights: headings are 500, n
 - Full keyboard use; F6 moves focus out of the terminal. Esc goes to the shell, because programs like Vim need it.
 - Reduce motion turns off visualizer animation and the cursor blink.
 
+## Website
+
+The website (`apps/web`) uses the same tokens, fonts and colors as the app. A landing page needs more air and larger type, so it adds a few website-only tokens and rules. Inside the app, nothing here applies.
+
+All tokens stay in one `tokens.json`. Website-only tokens and text groups carry `"scope": "website"`: `pnpm tokens` writes them into the website's `tokens.css` and leaves them out of the app's. Shared tokens (colors, fonts, spacing, the app's type) reach both, so the web course pages later look like the app.
+
+| Topic | Website rule |
+|---|---|
+| Type | Headings use the `display-*` styles: `display-hero` for the hero and the closing prompt, `display-section` for section headings, `display-number` for the big course numbers, `display-statement` (serif) for the one statement. They shrink on small screens to about 60% of their size |
+| Corners | `radius-control` (12px) for buttons, tabs and small cards; `radius-card` (20px) for cards; `radius-band` (32px) for the dark bands and the hero scene |
+| Buttons | The keycap: `radius-control`, the 3px `primary-edge` bottom edge, 16px `button` weight. Main action is `primary` (ink in light, yellow in dark and on dark bands); the second action is a 1px outline. Hover only deepens the color; pressing pushes the key down 2px. No lift, no shadow. A download button shows the visitor's system logo |
+| Draft to inked | The website's motif: a card starts with a dashed `border-strong` outline (a draft) and turns solid `ink` when you point at it, the way a change goes into Git |
+| Highlight | Light theme: the marker stroke under the word. Dark theme: a solid `highlight` block with `on-highlight` text, since light text on yellow is hard to read |
+| Bands | Sections alternate between the page and dark bands (`terminal-bg`) or ink bands (`primary` in light), inset 12px from the window edge |
+| Shadows | `shadow-card` for a card that lifts on hover and for the Mac chooser; `shadow-window` for the hero terminal and the challenge card |
+| Motion | Same durations and ease-out. Scroll-linked effects (the statement's words inking in) only where the browser supports them; with reduce motion everything is shown finished |
+| Plain px values | Spacing, widths, controls, type and corners always use tokens. Plain px is allowed only for: hairline and dashed borders (1px, 1.5px), the focus outline, keycap edges and press offsets, glows, screen-width breakpoints in `@media` (CSS variables don't work there), and the fixed size of one drawn part (window dots, checkboxes, station dots, a table's number column, the toy terminal's height). The app follows the same rule |
+
 ## Do and don't
 
 | Do | Don't |

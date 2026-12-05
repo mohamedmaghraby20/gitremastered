@@ -1,0 +1,66 @@
+# website.yml: checks and builds the website (apps/web) on pull requests that can change it.
+# Same commands as on your PC: pnpm --filter @gitremastered/web lint | check | test | build.
+#
+# Deploying is not done here: Cloudflare Pages watches the repository, builds main and gives
+# every pull request a preview link (docs/SPEC-website.md, "Deployment").
+
+name: Website
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      # The website itself, what it reads at build time (content, course engine, tokens) and this file.
+      - 'apps/web/**'
+      - 'content/**'
+      - 'packages/course-engine/**'
+      - 'docs/design/tokens.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+# Read-only: this workflow never writes to the repository.
+permissions:
+  contents: read
+
+# A newer push to the same pull request stops the older run.
+concurrency:
+  group: website-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    name: Website
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # Uses the pnpm version named in the root package.json ("packageManager").
+      - name: Install pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install JavaScript libraries
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint and format check
+        run: pnpm --filter @gitremastered/web lint
+
+      - name: Type check
+        run: pnpm --filter @gitremastered/web check
+
+      - name: Tests
+        run: pnpm --filter @gitremastered/web test
+
+      # Prerenders every page; fails if the course content can't be read.
+      - name: Build the site
+        run: pnpm web:build

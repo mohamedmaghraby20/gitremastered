@@ -92,8 +92,10 @@ All run from the repository root.
 | Check every lesson file | `pnpm content:check` |
 | Check one lesson while writing it | `pnpm lesson:check <lesson-id>` |
 | Run every challenge with real Git | `pnpm test:challenges` |
-| Rebuild `apps/desktop/src/lib/styles/tokens.css` after editing `docs/design/tokens.json` | `pnpm tokens` |
+| Rebuild both apps' `tokens.css` after editing `docs/design/tokens.json` | `pnpm tokens` |
 | Build the screens only (static files in `apps/desktop/build/`) | `pnpm build` |
+| Run the website locally (http://localhost:5180) | `pnpm web:dev` |
+| Build the website (static files in `apps/web/build/`) and serve the build | `pnpm web:build`, then `pnpm web:preview` |
 | Rust tests | `cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml` |
 | Rust lint | `cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings` |
 | Rust format | `cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml` |
