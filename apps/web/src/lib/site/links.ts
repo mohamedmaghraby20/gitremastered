@@ -7,8 +7,8 @@
 
 const releaseVersion = __LATEST_RELEASE_VERSION__;
 
-// The site's own address, for share images. Change it when a custom domain is bought.
-export const siteUrl = 'https://gitremastered.pages.dev';
+// The site's own address (canonical link, share images, sitemap). Turkish ISPs block *.pages.dev, so it is a custom domain.
+export const siteUrl = 'https://gitremastered.dpdns.org';
 
 export const repositoryUrl = 'https://github.com/mohamedmaghraby20/gitremastered';
 export const releasesUrl = `${repositoryUrl}/releases`;
