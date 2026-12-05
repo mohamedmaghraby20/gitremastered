@@ -1,0 +1,10 @@
+# Files Prettier must not format.
+
+# Lock files are written by the package manager.
+pnpm-lock.yaml
+
+# Static files are copied into the site as they are.
+/static/
+
+# Generated from tokens.json by `pnpm tokens`.
+/src/lib/styles/tokens.css

@@ -13,6 +13,18 @@
       "runtimeArgs": ["--dir", "apps/desktop", "exec", "vite", "dev", "--port", "1430"],
       "port": 1430,
       "autoPort": false
+    },
+    {
+      "name": "website",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["web:dev"],
+      "port": 5180
+    },
+    {
+      "name": "website-built",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["web:preview"],
+      "port": 4173
     }
   ]
 }
