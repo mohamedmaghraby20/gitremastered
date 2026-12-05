@@ -34,7 +34,7 @@ An interactive desktop course built on the *Pro Git* book. You read a short less
 [![App code: MIT](https://img.shields.io/badge/app_code-MIT-blue)](LICENSE)
 [![Content: CC BY-NC-SA 3.0](https://img.shields.io/badge/content-CC_BY--NC--SA_3.0-lightgrey)](content/LICENSE)
 
-[Download](#download) · [Features](#features) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Performance](#performance) · [Contributing](#contributing)
+[Website](https://gitremastered.dpdns.org) · [Download](#download) · [Features](#features) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Performance](#performance) · [Contributing](#contributing)
 
 <br>
 

@@ -26,7 +26,7 @@ One web page that shows what GitRemastered is and leads visitors to download the
 | Social proof | A "what people say" section (GitHub stars, testimonials) is designed and built now, but hidden by one setting until there is real proof. Only real quotes |
 | Screens review | Landing screens added as a new page in the app prototype artifact (linked in `docs/DESIGN.md`) before any code |
 | Build | The whole page in one pass, after the screens are approved |
-| Hosting | Cloudflare Pages, free plan, on its free `*.pages.dev` address (decided 2026-12-04). No domain bought yet |
+| Hosting | Cloudflare Pages, free plan (decided 2026-12-04), at the free DigitalPlat domain `gitremastered.dpdns.org` (2026-12-05), because Turkish ISPs block every `*.pages.dev` address. `siteUrl` in `apps/web/src/lib/site/links.ts` holds the address; change it when a paid domain or a VPS replaces this one |
 | Cycle 2 | Not in this spec |
 
 ## 3. Known conflicts between the landing skill and DESIGN.md
