@@ -1,6 +1,6 @@
 # Spec: GitRemastered website — cycle 1, landing page
 
-Status: draft for review, 2026-12-04.
+Status: done. Written 2026-12-04, launched 2026-12-05 at https://gitremastered.dpdns.org.
 
 This spec covers one change to the project: a landing page for GitRemastered. It does not replace `docs/SPEC.md`, which still describes the desktop app. The full course website (roadmap F2) is cycle 2 and gets its own spec after the landing page is released.
 
@@ -98,7 +98,7 @@ Same rules as `AGENTS.md`: readable names, file and function comments, one job p
 | 5 | Build | Whole page in one pass |
 | 6 | Check | The reviews in §7, every real finding fixed |
 | 7 | CI and hosting | Website workflow, host connected, preview link working |
-| 8 | Launch | Live on the free host address; README links to it |
+| 8 | Launch | Live on the site's domain (see Hosting); README links to it |
 
 ## 10. Boundaries
 

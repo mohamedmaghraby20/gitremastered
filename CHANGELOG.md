@@ -2,7 +2,7 @@
 
 What changed in each version, for people who use the app. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - not released yet
+## [1.0.0] - 2026-12-03
 
 The first release.
 
