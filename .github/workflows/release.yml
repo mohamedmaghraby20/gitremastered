@@ -174,37 +174,3 @@ jobs:
           releaseDraft: true
           updaterJsonPreferNsis: true
           args: ${{ matrix.args }}
-
-  # The website's download buttons link to github.com/.../releases/latest/download/<file>, which needs
-  # file names without the version. This adds a copy of each installer under such a name, for example
-  # GitRemastered_1.2.0_x64-setup.exe is also uploaded as GitRemastered_x64-setup.exe.
-  # Runs even if one system's build failed, so the others still get their copy.
-  add-version-free-names:
-    name: Add version-free file names
-    needs: build-installers
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      # Needed to upload the copies to the draft.
-      contents: write
-    steps:
-      - name: Copy each installer under a name without the version
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          mkdir installers
-          cd installers
-          # Each pattern matches one installer; the update signatures (.sig) are left alone.
-          for ending in _x64-setup.exe _aarch64.dmg _x64.dmg _amd64.AppImage _amd64.deb; do
-            if gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "GitRemastered_*${ending}"; then
-              downloaded="$(ls GitRemastered_*"${ending}" | head -n 1)"
-              cp "$downloaded" "GitRemastered${ending}"
-              gh release upload "$TAG" "GitRemastered${ending}" --repo "$GITHUB_REPOSITORY" --clobber
-              echo "Added GitRemastered${ending} (from $downloaded)"
-            else
-              echo "::warning::No installer ending in ${ending} on the draft; its website download button will not work for this release."
-            fi
-            rm -f GitRemastered_*
-          done

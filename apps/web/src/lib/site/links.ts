@@ -1,9 +1,11 @@
 /**
  * links.ts
  * Every outside address the website points to, in one place: the repository and the release files.
- * Release links use GitHub's "latest/download" address, which always serves the newest release,
- * so the release workflow must upload these files under these exact names (docs/SPEC-website.md).
+ * Release links point at the newest published release's exact files. Its version is read from
+ * GitHub when the site is built (scripts/latest-release-version.ts), so rebuild after each release.
  */
+
+const releaseVersion = __LATEST_RELEASE_VERSION__;
 
 // The site's own address, for share images. Change it when a custom domain is bought.
 export const siteUrl = 'https://gitremastered.pages.dev';
@@ -21,10 +23,10 @@ export type MacChip = 'apple' | 'intel' | 'unknown';
 
 /** The release file for each download choice. */
 export const releaseFiles = {
-	windows: 'GitRemastered_x64-setup.exe',
-	macAppleChip: 'GitRemastered_aarch64.dmg',
-	macIntel: 'GitRemastered_x64.dmg',
-	linux: 'GitRemastered_amd64.AppImage'
+	windows: `GitRemastered_${releaseVersion}_x64-setup.exe`,
+	macAppleChip: `GitRemastered_${releaseVersion}_aarch64.dmg`,
+	macIntel: `GitRemastered_${releaseVersion}_x64.dmg`,
+	linux: `GitRemastered_${releaseVersion}_amd64.AppImage`
 } as const;
 
 /**
@@ -33,7 +35,7 @@ export const releaseFiles = {
  * @returns the download address
  */
 export function releaseDownloadUrl(fileName: string): string {
-	return `${releasesUrl}/latest/download/${fileName}`;
+	return `${releasesUrl}/download/v${releaseVersion}/${fileName}`;
 }
 
 /**
