@@ -8,11 +8,12 @@ import type {
 	DesignTokens,
 	NamedToken,
 	ThemedValue,
+	TokenAudience,
 	TypeGroup,
 	TypeStyle
 } from '../../src/lib/types/design-tokens.ts';
 
-export type { DesignTokens };
+export type { DesignTokens, TokenAudience };
 
 const generatedFileNotice = `/**
  * tokens.css
@@ -212,11 +213,34 @@ function buildTypeClasses(groups: TypeGroup[]): string {
 }
 
 /**
- * Builds the whole tokens.css file.
+ * Keeps the tokens one app should get: shared tokens always, website-only tokens only for the website.
  * @param designTokens - the parsed tokens.json
+ * @param audience - the app the CSS is for
+ * @returns a copy of the tokens with the other app's tokens left out
+ */
+export function tokensForAudience(
+	designTokens: DesignTokens,
+	audience: TokenAudience
+): DesignTokens {
+	const keep = (item: { scope?: string }) => audience === 'website' || item.scope !== 'website';
+	return {
+		color: { tokens: designTokens.color.tokens.filter(keep) },
+		type: { families: designTokens.type.families, groups: designTokens.type.groups.filter(keep) },
+		spacing: { tokens: designTokens.spacing.tokens.filter(keep) },
+		radius: { tokens: designTokens.radius.tokens.filter(keep) },
+		shadow: { tokens: designTokens.shadow.tokens.filter(keep) },
+		duration: { tokens: designTokens.duration.tokens.filter(keep) }
+	};
+}
+
+/**
+ * Builds the whole tokens.css file for one app.
+ * @param allTokens - the parsed tokens.json
+ * @param audience - "app" (the default) leaves website-only tokens out; "website" keeps them
  * @returns the CSS text, ending with a newline
  */
-export function buildTokensCss(designTokens: DesignTokens): string {
+export function buildTokensCss(allTokens: DesignTokens, audience: TokenAudience = 'app'): string {
+	const designTokens = tokensForAudience(allTokens, audience);
 	const darkBlock = formatBlock("[data-theme='dark']", darkDeclarations(designTokens, '\t'));
 	const sections = [
 		generatedFileNotice,

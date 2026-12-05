@@ -1,0 +1,250 @@
+/**
+ * app.css
+ * The website's global stylesheet: the design tokens, the fonts, the page base, and the few looks
+ * every section shares (keycap buttons, the highlight, dashed draft cards, display headings).
+ * Every value comes from a token (docs/DESIGN.md, "Website"); section-only styles live in each component.
+ */
+
+@import './lib/styles/tokens.css';
+@import './lib/styles/fonts.css';
+
+/* Page base */
+
+body {
+	margin: 0;
+	background: var(--canvas);
+	color: var(--ink);
+	font-family: var(--type-body-family);
+	font-size: var(--type-body-size);
+	line-height: var(--type-body-line-height);
+	overflow-x: clip;
+	transition:
+		background-color var(--duration-base) ease-out,
+		color var(--duration-base) ease-out;
+}
+
+a {
+	color: var(--link);
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus-ring, var(--primary));
+	outline-offset: 3px;
+}
+
+/* Dark panels in the light theme set this, so the focus ring stays visible on them. */
+.on-dark-panel {
+	--focus-ring: var(--terminal-prompt);
+}
+
+/* The centered column every section uses, with the page gutter. */
+.page-column {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding-inline: var(--space-6);
+	box-sizing: border-box;
+}
+
+/* A dark or ink band, inset from the window edge (DESIGN.md, Website: Bands). */
+.band {
+	max-width: 1416px;
+	margin: 0 auto;
+	border-radius: var(--radius-band);
+}
+
+.band-outer {
+	padding-inline: var(--space-3);
+}
+
+/* Display headings: full size on wide screens, about 60% on phones. */
+
+.display-hero,
+.display-section,
+.display-number {
+	margin: 0;
+	font-family: var(--type-display-hero-family);
+	font-weight: var(--type-display-hero-weight);
+	text-wrap: balance;
+}
+
+.display-hero {
+	font-size: clamp(calc(var(--type-display-hero-size) * 0.52), 5vw, var(--type-display-hero-size));
+	line-height: 1.07;
+	letter-spacing: var(--type-display-hero-tracking);
+}
+
+.display-section {
+	font-size: clamp(
+		calc(var(--type-display-section-size) * 0.7),
+		3.2vw,
+		var(--type-display-section-size)
+	);
+	line-height: 1.1;
+	letter-spacing: var(--type-display-section-tracking);
+}
+
+.display-number {
+	font-size: clamp(
+		calc(var(--type-display-number-size) * 0.6),
+		6vw,
+		var(--type-display-number-size)
+	);
+	line-height: 1;
+	letter-spacing: var(--type-display-number-tracking);
+}
+
+/* The quiet second half of a two-tone heading. */
+.heading-quiet {
+	color: var(--border-strong);
+}
+
+/* The highlight: a marker stroke in light, a solid block in dark (light text on yellow is hard to read). */
+.mark {
+	padding: 0 4px;
+	background: linear-gradient(
+		transparent 58%,
+		var(--highlight) 58%,
+		var(--highlight) 92%,
+		transparent 92%
+	);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+:root[data-theme='dark'] .mark {
+	background: var(--highlight);
+	color: var(--on-highlight);
+	border-radius: var(--radius-medium);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .mark {
+		background: var(--highlight);
+		color: var(--on-highlight);
+		border-radius: var(--radius-medium);
+	}
+}
+
+/* Keycap buttons: one style for every button; pressing pushes the key down. */
+
+.key {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 52px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: var(--radius-control);
+	font-family: var(--type-button-family);
+	font-size: var(--type-body-size);
+	font-weight: var(--type-button-weight);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		transform var(--duration-fast) ease-out,
+		background-color var(--duration-base) ease-out,
+		border-color var(--duration-base) ease-out;
+}
+
+.key:active {
+	transform: translateY(2px);
+}
+
+.key-compact {
+	height: 34px;
+	padding: 0 12px;
+	gap: 7px;
+	font-size: var(--type-caption-size);
+	border-radius: var(--radius-large);
+}
+
+.key-primary {
+	background: var(--primary);
+	color: var(--on-primary);
+	box-shadow: inset 0 -3px 0 var(--primary-edge);
+}
+
+.key-primary:hover {
+	background: color-mix(in srgb, var(--primary) 88%, var(--canvas));
+	color: var(--on-primary);
+}
+
+.key-outline {
+	background: transparent;
+	color: var(--ink);
+	border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.key-outline:hover {
+	background: color-mix(in srgb, var(--ink) 5%, transparent);
+	color: var(--ink);
+}
+
+/* On a dark band the main key is always the yellow one. */
+.key-on-dark {
+	background: var(--highlight);
+	color: var(--on-highlight);
+	box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--highlight) 72%, var(--terminal-bg));
+}
+
+.key-on-dark:hover {
+	background: color-mix(in srgb, var(--highlight) 92%, var(--terminal-bg));
+	color: var(--on-highlight);
+}
+
+.key-outline-on-dark {
+	background: transparent;
+	color: var(--terminal-ink);
+	border: 1px solid color-mix(in srgb, var(--terminal-muted) 45%, transparent);
+}
+
+.key-outline-on-dark:hover {
+	background: color-mix(in srgb, var(--terminal-ink) 6%, transparent);
+	color: var(--terminal-ink);
+}
+
+/* The download arrow drops into its tray when you point at the button. */
+.download-arrow {
+	transition: transform 300ms ease-out;
+}
+
+.key:hover .download-arrow {
+	transform: translateY(2.5px);
+}
+
+/* Draft to inked: a dashed card turns solid and lifts when you point at it. */
+.draft {
+	border: 1.5px dashed var(--border-strong);
+	transition:
+		border-color 300ms ease-out,
+		transform 300ms ease-out,
+		box-shadow 300ms ease-out;
+}
+
+.draft:hover {
+	border-style: solid;
+	border-color: var(--ink);
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-card);
+}
+
+/* Text only screen readers hear. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.download-arrow,
+	.draft {
+		transition: none;
+	}
+
+	.draft:hover {
+		transform: none;
+	}
+}
