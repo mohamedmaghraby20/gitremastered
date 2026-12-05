@@ -50,7 +50,7 @@
 	.skip-link {
 		position: absolute;
 		left: var(--space-4);
-		top: -60px;
+		top: calc(-1 * var(--space-16));
 		z-index: 10;
 		padding: var(--space-2) var(--space-4);
 		border-radius: var(--radius-control);

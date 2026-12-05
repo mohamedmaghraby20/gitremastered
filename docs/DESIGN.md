@@ -165,6 +165,7 @@ All tokens stay in one `tokens.json`. Website-only tokens and text groups carry 
 | Bands | Sections alternate between the page and dark bands (`terminal-bg`) or ink bands (`primary` in light), inset 12px from the window edge |
 | Shadows | `shadow-card` for a card that lifts on hover and for the Mac chooser; `shadow-window` for the hero terminal and the challenge card |
 | Motion | Same durations and ease-out. Scroll-linked effects (the statement's words inking in) only where the browser supports them; with reduce motion everything is shown finished |
+| Plain px values | Spacing, widths, controls, type and corners always use tokens. Plain px is allowed only for: hairline and dashed borders (1px, 1.5px), the focus outline, keycap edges and press offsets, glows, screen-width breakpoints in `@media` (CSS variables don't work there), and the fixed size of one drawn part (window dots, checkboxes, station dots, a table's number column, the toy terminal's height). The app follows the same rule |
 
 ## Do and don't
 

@@ -64,7 +64,7 @@
 	.row {
 		width: 100%;
 		display: grid;
-		grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.6fr) 96px;
+		grid-template-columns: var(--space-12) minmax(0, 1fr) minmax(0, 1.6fr) 96px;
 		gap: var(--space-4);
 		align-items: center;
 		padding: var(--space-3) var(--space-5);

@@ -123,7 +123,7 @@
 
 	@media (max-width: 900px) {
 		.move {
-			grid-template-columns: 48px minmax(0, 1fr);
+			grid-template-columns: var(--space-12) minmax(0, 1fr);
 		}
 
 		.move-text,

@@ -115,7 +115,7 @@
 
 	.menu {
 		position: absolute;
-		top: calc(100% + 10px);
+		top: calc(100% + var(--space-2));
 		left: 50%;
 		transform: translateX(-50%);
 		z-index: 3;
